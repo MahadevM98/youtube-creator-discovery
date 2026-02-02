@@ -505,7 +505,7 @@ export default function Dashboard() {
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 <div className="flex items-center">
                                                     <div className="h-10 w-10 flex-shrink-0">
-                                                        <img className="h-10 w-10 rounded-lg object-cover border border-gray-100 group-hover:border-primary/20 transition-colors" src={r.thumbnailUrl} alt="" />
+                                                        <img loading="lazy" className="h-10 w-10 rounded-lg object-cover border border-gray-100 group-hover:border-primary/20 transition-colors" src={r.thumbnailUrl} alt="" />
                                                     </div>
                                                     <div className="ml-4">
                                                         <div className="text-sm font-bold text-slate-800 group-hover:text-primary transition-colors">
