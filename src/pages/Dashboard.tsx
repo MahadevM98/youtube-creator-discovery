@@ -153,6 +153,7 @@ export default function Dashboard() {
                     if (searchData) {
                         const resultsToInsert = data.map(ch => ({
                             search_id: searchData.id,
+                            user_id: user.id,
                             channel_name: ch.title,
                             channel_url: `https://www.youtube.com/${ch.customUrl || 'channel/' + ch.id}`,
                             subscriber_count: parseInt(ch.statistics?.subscriberCount || '0'),
@@ -170,7 +171,7 @@ export default function Dashboard() {
                     }
                 } catch (err) {
                     console.error('Failed to save search history:', err);
-                    // Don't block the UI for history saving errors
+                    alert('Failed to save search history. Please try again.');
                 }
             }
         } catch (err: any) {
