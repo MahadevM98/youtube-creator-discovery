@@ -7,18 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#0B0E14", // Dark Mode Base
-        surface: "rgba(255, 255, 255, 0.05)",
-        border: "rgba(255, 255, 255, 0.1)",
-        primary: "#F97316", // Sunset Orange
-        secondary: "#F8FAFC", // Light text for dark mode
-        muted: "#94A3B8",   // Slate 400
+        background: "#F8FAFC", // Slate 50 - Light Mode Base
+        surface: "#FFFFFF",    // White - Card Background
+        border: "#E2E8F0",     // Slate 200 - Borders
+        primary: "#F97316",    // Sunset Orange (Kept as accent)
+        secondary: "#334155",  // Slate 700 - Secondary text
+        muted: "#64748B",      // Slate 500 - Muted text
         accent: "#F97316",
-        foreground: "#F8FAFC",
-        "deep-violet": "#2E1065",
-        "cyber-teal": "#0D9488",
+        foreground: "#0F172A", // Slate 900 - Main text color
+        "deep-violet": "#2E1065", // Kept for branding accents if needed
+        "cyber-teal": "#0D9488",  // Kept for branding accents if needed
         "sunset-orange": "#F97316",
-        "glass-border": "rgba(255, 255, 255, 0.1)",
+        "glass-border": "#E2E8F0", // Re-mapped to solid light border
       },
       fontFamily: {
         mono: ["'JetBrains Mono'", "monospace"],
@@ -32,7 +32,7 @@ export default {
         '2xl': "1.5rem",
       },
       backgroundImage: {
-        'mesh-gradient': 'radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%)',
+        'mesh-gradient': 'none', // Removed dark gradient
       }
     },
   },

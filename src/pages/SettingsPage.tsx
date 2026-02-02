@@ -158,8 +158,8 @@ export default function SettingsPage() {
             className="space-y-8 pb-10"
         >
             <motion.div variants={itemVariants}>
-                <h2 className="text-3xl font-bold tracking-tight text-white">Settings</h2>
-                <p className="text-slate-400 text-sm">Manage system preferences</p>
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900">Settings</h2>
+                <p className="text-slate-500 text-sm">Manage system preferences</p>
             </motion.div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -168,12 +168,12 @@ export default function SettingsPage() {
 
                     {/* Account Status */}
                     <motion.div variants={itemVariants} className="glass-panel rounded-xl overflow-hidden">
-                        <div className="border-b border-white/10 bg-white/5 px-4 py-3 md:px-6 md:py-4 flex items-center justify-between">
-                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                        <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 md:px-6 md:py-4 flex items-center justify-between">
+                            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                                 <Shield className="h-4 w-4 text-primary" />
                                 Subscription Status
                             </h3>
-                            <span className={`inline-flex items-center border px-2.5 py-0.5 text-xs font-bold rounded-lg ${isActive ? 'bg-primary/20 text-primary border-primary/20' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
+                            <span className={`inline-flex items-center border px-2.5 py-0.5 text-xs font-bold rounded-lg ${isActive ? 'bg-orange-50 text-orange-600 border-orange-200' : 'bg-slate-100 text-slate-500 border-slate-200'}`}>
                                 {isActive ? 'Active' : 'Activation Required'}
                             </span>
                         </div>
@@ -182,11 +182,11 @@ export default function SettingsPage() {
                                 <ActivationPlaceholder />
                             ) : (
                                 <div className="text-center py-6">
-                                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-primary/20 bg-primary/10 mb-4">
+                                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-orange-200 bg-orange-50 mb-4">
                                         <Shield className="h-8 w-8 text-primary" />
                                     </div>
-                                    <h3 className="text-lg font-bold text-white">Premium Account Active</h3>
-                                    <p className="text-slate-400 mt-2 text-sm">Full system access granted</p>
+                                    <h3 className="text-lg font-bold text-slate-900">Premium Account Active</h3>
+                                    <p className="text-slate-500 mt-2 text-sm">Full system access granted</p>
                                 </div>
                             )}
                         </div>
@@ -194,8 +194,8 @@ export default function SettingsPage() {
 
                     {/* Profile Settings */}
                     <motion.div variants={itemVariants} className="glass-panel rounded-xl overflow-hidden">
-                        <div className="border-b border-white/10 bg-white/5 px-6 py-4">
-                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                        <div className="border-b border-slate-200 bg-slate-50 px-6 py-4">
+                            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                                 <User className="h-4 w-4 text-primary" />
                                 Profile Information
                             </h3>
@@ -203,22 +203,22 @@ export default function SettingsPage() {
                         <div className="p-6">
                             <form onSubmit={handleUpdateProfile} className="space-y-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-2">Display Name</label>
+                                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Display Name</label>
                                     <input
                                         type="text"
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
-                                        className="glass-input block w-full rounded-lg py-2.5 px-4 text-white placeholder-slate-500 focus:outline-none focus:ring-1 text-sm"
+                                        className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
                                         placeholder="Enter your name"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-2">Email Address</label>
+                                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Email Address</label>
                                     <input
                                         type="email"
                                         value={user?.email}
                                         disabled
-                                        className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-400 cursor-not-allowed opacity-60 text-sm"
+                                        className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-400 cursor-not-allowed opacity-60 text-sm bg-slate-50"
                                     />
                                 </div>
 
@@ -229,7 +229,7 @@ export default function SettingsPage() {
                                                 initial={{ opacity: 0, height: 0 }}
                                                 animate={{ opacity: 1, height: 'auto' }}
                                                 exit={{ opacity: 0, height: 0 }}
-                                                className={`mb-4 p-3 border text-xs font-bold rounded-lg ${profileMessage.type === 'success' ? 'border-green-500/20 bg-green-500/10 text-green-400' : 'border-red-500/20 bg-red-500/10 text-red-400'}`}
+                                                className={`mb-4 p-3 border text-xs font-bold rounded-lg ${profileMessage.type === 'success' ? 'border-green-200 bg-green-50 text-green-700' : 'border-red-200 bg-red-50 text-red-700'}`}
                                             >
                                                 {profileMessage.text}
                                             </motion.div>
@@ -240,7 +240,7 @@ export default function SettingsPage() {
                                         whileTap={{ scale: 0.98 }}
                                         type="submit"
                                         disabled={updatingProfile}
-                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-lg hover:bg-primary/90 transition-all disabled:opacity-50"
+                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-md hover:bg-primary/90 transition-all disabled:opacity-50"
                                     >
                                         {updatingProfile ? 'Saving...' : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
                                     </motion.button>
@@ -251,25 +251,25 @@ export default function SettingsPage() {
 
                     {/* API Key Settings */}
                     <motion.div variants={itemVariants} className="glass-panel rounded-xl overflow-hidden">
-                        <div className="border-b border-white/10 bg-white/5 px-6 py-4">
-                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                        <div className="border-b border-slate-200 bg-slate-50 px-6 py-4">
+                            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                                 <Key className="h-4 w-4 text-primary" />
                                 YouTube Data API Key
                             </h3>
                         </div>
                         <div className="p-6">
-                            <p className="text-xs text-slate-400 mb-6">
-                                Required for search operations. Obtain key from <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="text-primary underline hover:text-white transition-colors">Google Cloud Console</a>.
+                            <p className="text-xs text-slate-500 mb-6">
+                                Required for search operations. Obtain key from <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="text-primary underline hover:text-orange-700 transition-colors">Google Cloud Console</a>.
                             </p>
 
                             <form onSubmit={handleSaveKey} className="space-y-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-2">API Key</label>
+                                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">API Key</label>
                                     <input
                                         type="text"
                                         value={apiKey}
                                         onChange={(e) => setApiKey(e.target.value)}
-                                        className="glass-input block w-full rounded-lg py-2.5 px-4 text-white placeholder-slate-500 focus:outline-none focus:ring-1 text-sm"
+                                        className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
                                         placeholder="AIzaVy..."
                                     />
                                 </div>
@@ -280,7 +280,7 @@ export default function SettingsPage() {
                                         whileTap={{ scale: 0.98 }}
                                         type="submit"
                                         disabled={keyLoading}
-                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-lg hover:bg-primary/90 transition-all disabled:opacity-50"
+                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-md hover:bg-primary/90 transition-all disabled:opacity-50"
                                     >
                                         {keyLoading ? 'Saving...' : <><Save className="mr-2 h-4 w-4" /> Save API Key</>}
                                     </motion.button>
@@ -292,7 +292,7 @@ export default function SettingsPage() {
                                             type="button"
                                             onClick={handleDeleteKey}
                                             disabled={keyLoading}
-                                            className="flex items-center justify-center border border-red-500/20 bg-red-500/10 rounded-lg px-4 py-2.5 text-sm font-semibold text-red-400 hover:bg-red-500/20 transition-all disabled:opacity-50"
+                                            className="flex items-center justify-center border border-red-200 bg-red-50 rounded-lg px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 transition-all disabled:opacity-50"
                                         >
                                             <Trash2 className="mr-2 h-4 w-4" /> Delete Key
                                         </motion.button>
@@ -304,7 +304,7 @@ export default function SettingsPage() {
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
                                             exit={{ opacity: 0 }}
-                                            className={`mt-2 text-sm ${keyMessage.type === 'success' ? 'text-green-400' : 'text-red-400'}`}
+                                            className={`mt-2 text-sm ${keyMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}
                                         >
                                             {keyMessage.text}
                                         </motion.p>
@@ -320,8 +320,8 @@ export default function SettingsPage() {
                 <motion.div variants={itemVariants} className="space-y-8">
                     <div className="glass-panel rounded-xl shadow-lg p-6 text-center">
                         <Mail className="h-10 w-10 mx-auto text-primary mb-4" />
-                        <h3 className="text-xl font-bold text-white">Need Help?</h3>
-                        <p className="mt-2 text-slate-400 text-sm">
+                        <h3 className="text-xl font-bold text-slate-900">Need Help?</h3>
+                        <p className="mt-2 text-slate-500 text-sm">
                             Support systems online.
                         </p>
                         <div className="space-y-4 mt-6">
@@ -333,40 +333,40 @@ export default function SettingsPage() {
                                 href="https://forms.gle/5ipnsL9hGcDoSdvFA"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-lg hover:border-primary/50 p-3 transition-colors text-left group hover:bg-white/10"
+                                className="flex items-center gap-3 bg-white border border-slate-200 rounded-lg hover:border-primary/50 p-3 transition-colors text-left group hover:bg-slate-50 shadow-sm"
                             >
-                                <div className="p-2 bg-primary/20 border border-primary/20 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                                <div className="p-2 bg-orange-50 border border-orange-100 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
                                     <Mail className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-white text-sm group-hover:text-primary transition-colors">Submit Feedback</p>
-                                    <p className="text-xs text-slate-400">Request features & report bugs</p>
+                                    <p className="font-bold text-slate-900 text-sm group-hover:text-primary transition-colors">Submit Feedback</p>
+                                    <p className="text-xs text-slate-500">Request features & report bugs</p>
                                 </div>
                             </a>
 
                             <a
                                 href={`mailto:support@mwebs.io?subject=Support Request: ${user?.email}&body=Name: ${fullName}%0D%0AEmail: ${user?.email}%0D%0A%0D%0A[Please describe your issue here]`}
-                                className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-lg hover:border-primary/50 p-3 transition-colors text-left group hover:bg-white/10"
+                                className="flex items-center gap-3 bg-white border border-slate-200 rounded-lg hover:border-primary/50 p-3 transition-colors text-left group hover:bg-slate-50 shadow-sm"
                             >
-                                <div className="p-2 bg-primary/20 border border-primary/20 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                                <div className="p-2 bg-orange-50 border border-orange-100 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
                                     <Shield className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-white text-sm group-hover:text-primary transition-colors">General Support</p>
-                                    <p className="text-xs text-slate-400">Account help & inquiries</p>
+                                    <p className="font-bold text-slate-900 text-sm group-hover:text-primary transition-colors">General Support</p>
+                                    <p className="text-xs text-slate-500">Account help & inquiries</p>
                                 </div>
                             </a>
 
                             <a
                                 href={`mailto:support@mwebs.io?subject=Cancel Subscription: ${user?.email}&body=Name: ${fullName}%0D%0AEmail: ${user?.email}%0D%0AI would like to cancel my subscription for Mwebs Influencer Discovery.%0D%0A%0D%0AReason (optional): `}
-                                className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-lg hover:border-primary/50 p-3 transition-colors text-left group hover:bg-white/10"
+                                className="flex items-center gap-3 bg-white border border-slate-200 rounded-lg hover:border-primary/50 p-3 transition-colors text-left group hover:bg-slate-50 shadow-sm"
                             >
-                                <div className="p-2 bg-primary/20 border border-primary/20 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                                <div className="p-2 bg-orange-50 border border-orange-100 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
                                     <Shield className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-white text-sm group-hover:text-primary transition-colors">Cancel Subscription</p>
-                                    <p className="text-xs text-slate-400">Terminate account</p>
+                                    <p className="font-bold text-slate-900 text-sm group-hover:text-primary transition-colors">Cancel Subscription</p>
+                                    <p className="text-xs text-slate-500">Terminate account</p>
                                 </div>
                             </a>
                         </div>
