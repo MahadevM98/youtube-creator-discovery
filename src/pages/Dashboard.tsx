@@ -128,6 +128,44 @@ export default function Dashboard() {
 
             if (data.length === 0) {
                 setError('No channels found matching criteria.');
+            } else {
+                // Save search history
+                try {
+                    const { data: searchRecord, error: searchError } = await supabase
+                        .from('searches')
+                        .insert({
+                            user_id: user?.id,
+                            keywords: kwList,
+                            country: country,
+                            min_subs: minSubs === '' ? null : Number(minSubs),
+                            max_subs: maxSubs === '' ? null : Number(maxSubs)
+                        })
+                        .select()
+                        .single();
+
+                    if (searchError) throw searchError;
+
+                    if (searchRecord) {
+                        const resultRows = data.map(r => ({
+                            search_id: searchRecord.id,
+                            channel_name: r.title,
+                            channel_url: `https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`,
+                            subscriber_count: r.statistics?.subscriberCount ? parseInt(r.statistics.subscriberCount) : 0,
+                            video_count: r.statistics?.videoCount ? parseInt(r.statistics.videoCount) : 0,
+                            country: r.country,
+                            description: r.description,
+                            published_at: r.publishedAt
+                        }));
+
+                        const { error: resultsError } = await supabase
+                            .from('search_results')
+                            .insert(resultRows);
+
+                        if (resultsError) throw resultsError;
+                    }
+                } catch (saveErr) {
+                    console.error('Failed to save search history:', saveErr);
+                }
             }
         } catch (err: any) {
             console.error(err);
