@@ -43,22 +43,22 @@ export default function PricingPage() {
                                 <span className="text-sm font-medium text-slate-400">/ MONTH</span>
                             </div>
                             <p className="mt-4 text-sm text-slate-300">
-                                Full access to the Mwebs Discovery Engine.
+                                Full access to the Mwebs API Search Tool.
                             </p>
                         </div>
                         <div className="p-8 sm:p-10 bg-surface">
                             <ul className="space-y-4">
                                 <li className="flex items-start gap-3">
                                     <CheckCircle className="h-5 w-5 text-primary shrink-0" />
-                                    <span className="text-sm text-secondary"><strong>Deep Search Engine</strong> with advanced filtering</span>
+                                    <span className="text-sm text-secondary"><strong>Unlimited</strong> Advanced Keyword Searches</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <CheckCircle className="h-5 w-5 text-primary shrink-0" />
-                                    <span className="text-sm text-secondary"><strong>Bulk Data Export</strong> (CSV/JSON)</span>
+                                    <span className="text-sm text-secondary"><strong>Direct CSV Export</strong> (No Database Storage)</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <CheckCircle className="h-5 w-5 text-primary shrink-0" />
-                                    <span className="text-sm text-secondary"><strong>Real-time API Sync</strong> for live metrics</span>
+                                    <span className="text-sm text-secondary"><strong>Live YouTube API v3 Data</strong></span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <CheckCircle className="h-5 w-5 text-primary shrink-0" />

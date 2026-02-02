@@ -7,6 +7,7 @@ import HistoryPage from './pages/HistoryPage';
 import SettingsPage from './pages/SettingsPage';
 import LandingPage from './pages/LandingPage';
 import PricingPage from './pages/PricingPage';
+import MobileWarning from './components/MobileWarning';
 
 function PrivateRoute({ children }: { children: React.ReactElement }) {
   const { session, loading } = useAuth();
@@ -22,6 +23,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <MobileWarning />
         <Routes>
           <Route path="/login" element={<LoginPage />} />
 
