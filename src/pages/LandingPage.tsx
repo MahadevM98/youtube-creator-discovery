@@ -56,31 +56,25 @@ export default function LandingPage() {
                     <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="grid lg:grid-cols-2 gap-16 items-center">
                             <div>
-                                <span className="inline-block text-primary font-bold text-xs uppercase tracking-wider mb-4">Enterprise Solutions</span>
+                                <span className="inline-block text-primary font-bold text-xs uppercase tracking-wider mb-4">Live API Tool</span>
                                 <h1 className="text-5xl font-bold tracking-tight text-secondary sm:text-6xl mb-6">
-                                    Professional Data Discovery. <span className="text-primary">No Usage Fees.</span>
+                                    Live YouTube Creator Search. <span className="text-primary">Real-time Data.</span>
                                 </h1>
                                 <p className="text-lg text-muted mb-8 max-w-xl leading-relaxed">
-                                    A high-performance "Bring Your Own Token" platform for influencer analytics. Access raw intelligence directly through official APIs without the standard enterprise surcharge.
+                                    A powerful search tool for influencer analytics. Fetch raw channel data directly from YouTube's API v3 without database limits or stale records.
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-4 mb-8">
                                     <Link
                                         to={user ? "/dashboard" : "/login"}
                                         className="inline-flex h-12 items-center justify-center rounded-lg bg-secondary px-8 text-sm font-medium text-white shadow transition-colors hover:bg-secondary/90"
                                     >
-                                        Get Started
+                                        Start Searching
                                         <ArrowRight className="ml-2 h-4 w-4" />
                                     </Link>
-                                    <a
-                                        href="#"
-                                        className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-white px-8 text-sm font-medium text-secondary shadow-sm transition-colors hover:bg-surface"
-                                    >
-                                        View Documentation
-                                    </a>
                                 </div>
                                 <div className="flex items-center gap-2 text-xs font-medium text-muted">
                                     <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
-                                    Fully compliant with YouTube Data API v3 terms
+                                    Direct YouTube Data API v3 Integration
                                 </div>
                             </div>
                             <div className="relative">
@@ -93,25 +87,30 @@ export default function LandingPage() {
                                                 <div className="h-8 w-8 rounded bg-primary/10 flex items-center justify-center">
                                                     <Search className="h-4 w-4 text-primary" />
                                                 </div>
-                                                <div className="h-2 w-24 bg-border rounded"></div>
+                                                <div className="bg-white border border-border px-3 py-1.5 rounded text-xs font-mono text-secondary w-48">
+                                                    tech, reviewing, vlog
+                                                </div>
                                             </div>
                                             <div className="h-8 w-8 rounded-full bg-border"></div>
                                         </div>
                                         {/* Mockup Content */}
                                         <div className="space-y-4">
-                                            <div className="flex gap-4">
-                                                <div className="h-8 w-full bg-white border border-border rounded"></div>
-                                                <div className="h-8 w-24 bg-primary rounded"></div>
+                                            <div className="flex justify-between items-center">
+                                                <div className="h-6 w-32 bg-primary/20 rounded"></div>
+                                                <div className="bg-accent px-3 py-1 rounded text-[10px] font-bold uppercase">Export CSV</div>
                                             </div>
-                                            <div className="grid grid-cols-4 gap-4 pt-4">
-                                                {[1, 2, 3, 4].map(i => (
-                                                    <div key={i} className="h-24 bg-white border border-border rounded p-3 space-y-2">
-                                                        <div className="h-8 w-8 rounded-full bg-surface"></div>
-                                                        <div className="h-2 w-16 bg-border rounded"></div>
+                                            <div className="grid grid-cols-1 gap-2 pt-2">
+                                                {[1, 2, 3].map(i => (
+                                                    <div key={i} className="flex items-center gap-4 bg-white border border-border rounded p-3">
+                                                        <div className="h-10 w-10 rounded-full bg-surface shrink-0"></div>
+                                                        <div className="flex-1 space-y-2">
+                                                            <div className="h-3 w-32 bg-secondary/20 rounded"></div>
+                                                            <div className="h-2 w-20 bg-border rounded"></div>
+                                                        </div>
+                                                        <div className="h-6 w-16 bg-surface rounded"></div>
                                                     </div>
                                                 ))}
                                             </div>
-                                            <div className="h-32 bg-white border border-border rounded mt-4"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -127,8 +126,8 @@ export default function LandingPage() {
                 <section className="py-24 bg-white" id="platform">
                     <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="mb-16">
-                            <h2 className="text-3xl font-bold tracking-tight text-secondary">Uncompromising Performance</h2>
-                            <p className="mt-4 text-lg text-muted">Sophisticated toolsets designed for scale, precision, and operational efficiency.</p>
+                            <h2 className="text-3xl font-bold tracking-tight text-secondary">Purpose-Built Tools</h2>
+                            <p className="mt-4 text-lg text-muted">Designed for immediate data extraction, not long-term storage.</p>
                         </div>
 
                         <div className="grid md:grid-cols-3 gap-8">
@@ -136,9 +135,9 @@ export default function LandingPage() {
                                 <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-surface border border-border group-hover:bg-primary/5 group-hover:border-primary/20 transition-colors">
                                     <Search className="h-6 w-6 text-secondary group-hover:text-primary transition-colors" />
                                 </div>
-                                <h3 className="mb-3 text-lg font-bold text-secondary">Deep Search Engine</h3>
+                                <h3 className="mb-3 text-lg font-bold text-secondary">Advanced Filter Logic</h3>
                                 <p className="text-sm leading-relaxed text-muted">
-                                    Multi-dimensional filtering including geolocation, performance thresholds, and thematic content analysis via direct API queries.
+                                    Target channels by Subscriber count, Video count, and Specific Keywords simultaneously. Use standard or deep search modes.
                                 </p>
                             </div>
 
@@ -146,9 +145,9 @@ export default function LandingPage() {
                                 <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-surface border border-border group-hover:bg-primary/5 group-hover:border-primary/20 transition-colors">
                                     <Database className="h-6 w-6 text-secondary group-hover:text-primary transition-colors" />
                                 </div>
-                                <h3 className="mb-3 text-lg font-bold text-secondary">Bulk Data Export</h3>
+                                <h3 className="mb-3 text-lg font-bold text-secondary">One-Click CSV Export</h3>
                                 <p className="text-sm leading-relaxed text-muted">
-                                    Architected for high-volume lead generation. Export structured datasets in CSV/JSON format for immediate CRM integration.
+                                    Instantly download your search results to CSV. No complicated master databases—just simple, raw data extraction.
                                 </p>
                             </div>
 
@@ -156,9 +155,9 @@ export default function LandingPage() {
                                 <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-surface border border-border group-hover:bg-primary/5 group-hover:border-primary/20 transition-colors">
                                     <Zap className="h-6 w-6 text-secondary group-hover:text-primary transition-colors" />
                                 </div>
-                                <h3 className="mb-3 text-lg font-bold text-secondary">API Real-time Sync</h3>
+                                <h3 className="mb-3 text-lg font-bold text-secondary">Live API Connection</h3>
                                 <p className="text-sm leading-relaxed text-muted">
-                                    Eliminate database latency. Fetch the most current engagement metrics directly from the source for total accuracy.
+                                    Get the exact current subscriber counts and video metrics. What you see on YouTube is what you get here.
                                 </p>
                             </div>
                         </div>
