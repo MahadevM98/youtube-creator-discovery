@@ -7,6 +7,7 @@ import { countries, regions } from '../data/countries';
 import { languages } from '../data/languages';
 import { categories } from '../data/categories';
 import { supabase } from '../lib/supabase';
+import { sanitizeForCsv } from '../lib/security';
 import { Search, AlertCircle, TrendingUp, ArrowRight, Download } from 'lucide-react';
 import Papa from 'papaparse';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -183,12 +184,12 @@ export default function Dashboard() {
     const handleExportCSV = () => {
         if (results.length === 0) return;
         const rows = results.map(r => ({
-            Channel: r.title,
-            URL: `https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`,
+            Channel: sanitizeForCsv(r.title),
+            URL: sanitizeForCsv(`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`),
             Subscribers: r.statistics?.subscriberCount || 0,
             Videos: r.statistics?.videoCount || 0,
-            Country: r.country,
-            Description: r.description
+            Country: sanitizeForCsv(r.country),
+            Description: sanitizeForCsv(r.description)
         }));
         downloadCSV(rows, `youtube_results_${new Date().toISOString()}.csv`);
     };
