@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
@@ -6,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { YouTubeService, type SearchFilters } from '../services/youtube';
 import { countries, regions } from '../data/countries';
 import { languages } from '../data/languages';
+import { categories } from '../data/categories';
 import { supabase } from '../lib/supabase';
 import { Search, AlertCircle, TrendingUp, ArrowRight, Download } from 'lucide-react';
 import Papa from 'papaparse';
@@ -51,6 +51,7 @@ export default function Dashboard() {
     const [keywords, setKeywords] = useState('');
     const [country, setCountry] = useState('US');
     const [language, setLanguage] = useState('');
+    const [category, setCategory] = useState('');
     const [sortBy, setSortBy] = useState<string>('relevance');
     const [maxResults, setMaxResults] = useState<number>(50);
     const [minSubs, setMinSubs] = useState<number | ''>('');
@@ -107,6 +108,7 @@ export default function Dashboard() {
                 q: query,
                 regionCode: apiRegionCode,
                 relevanceLanguage: language || undefined,
+                videoCategoryId: category || undefined,
                 order: sortBy as any,
                 minSubs: minSubs === '' ? undefined : Number(minSubs),
                 maxSubs: maxSubs === '' ? undefined : Number(maxSubs),
@@ -139,7 +141,8 @@ export default function Dashboard() {
                             country: apiRegionCode || 'ALL',
                             min_subs: minSubs === '' ? null : Number(minSubs),
                             max_subs: maxSubs === '' ? null : Number(maxSubs),
-                            language: language || null // Save language if selected
+                            language: language || null,
+                            category: category || null
                         })
                         .select()
                         .single();
@@ -325,6 +328,23 @@ export default function Dashboard() {
                         </div>
 
                         <div>
+                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Category</label>
+                            <div className="relative mt-2">
+                                <select
+                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    value={category}
+                                    onChange={(e) => setCategory(e.target.value)}
+                                >
+                                    <option value="">All Categories</option>
+                                    {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                                </select>
+                                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-muted">
+                                    <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
                             <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Sort By</label>
                             <div className="relative mt-2">
                                 <select
@@ -410,6 +430,15 @@ export default function Dashboard() {
                                     <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                                     <span>
                                         <strong>Quota Warning:</strong> Deep search scans video content. This uses ~3x more API quota than standard search.
+                                    </span>
+                                </div>
+                            )}
+
+                            {category && (
+                                <div className="flex items-start gap-2 text-xs text-blue-700 bg-blue-50 p-2 rounded border border-blue-100">
+                                    <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                                    <span>
+                                        <strong>Category Search:</strong> Selecting a category automatically enables Deep Search.
                                     </span>
                                 </div>
                             )}

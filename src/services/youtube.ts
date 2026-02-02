@@ -19,6 +19,7 @@ export interface SearchFilters {
     q: string;
     relevanceLanguage?: string; // ISO 639-1 two-letter language code
     regionCode?: string; // ISO 3166-1 alpha-2
+    videoCategoryId?: string;
     order?: 'date' | 'rating' | 'relevance' | 'title' | 'videoCount' | 'viewCount';
     minSubs?: number;
     maxSubs?: number;
@@ -43,7 +44,8 @@ export class YouTubeService {
 
         // "Advanced" search uses video type to find content deep inside videos (more costly, needs deduplication)
         // "Standard" search uses channel type (faster, cleaner results directly)
-        const isAdvanced = filters.advanced === true;
+        // If a category is selected, we MUST use 'video' type because 'channel' type doesn't support videoCategoryId
+        const isAdvanced = filters.advanced === true || !!filters.videoCategoryId;
         const searchType = isAdvanced ? 'video' : 'channel';
 
         // Multiplier: Advanced needs ~3x to account for duplicate channels in results. Standard is 1:1.
@@ -61,6 +63,10 @@ export class YouTubeService {
             searchUrl.searchParams.append('q', filters.q);
             searchUrl.searchParams.append('maxResults', '50'); // Max allowed by API per page
             searchUrl.searchParams.append('key', this.apiKey);
+
+            if (filters.videoCategoryId) {
+                searchUrl.searchParams.append('videoCategoryId', filters.videoCategoryId);
+            }
 
             if (nextPageToken) {
                 searchUrl.searchParams.append('pageToken', nextPageToken);

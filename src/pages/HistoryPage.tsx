@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { categories } from '../data/categories';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
-import { Download, Calendar } from 'lucide-react';
+import { Download } from 'lucide-react';
 import Papa from 'papaparse';
 
 interface SearchRecord {
@@ -12,6 +13,7 @@ interface SearchRecord {
     min_subs: number | null;
     max_subs: number | null;
     language?: string | null;
+    category?: string | null;
     created_at: string;
 }
 
@@ -109,34 +111,41 @@ export default function HistoryPage() {
                         <table className="min-w-full divide-y divide-border">
                             <thead className="bg-white">
                                 <tr>
-                                    <th scope="col" className="px-6 py-3 text-left text-[10px] font-bold text-muted uppercase tracking-widest">Date</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-[10px] font-bold text-muted uppercase tracking-widest">Keywords</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-[10px] font-bold text-muted uppercase tracking-widest">Country</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-[10px] font-bold text-muted uppercase tracking-widest">Filters</th>
-                                    <th scope="col" className="px-6 py-3 text-right text-[10px] font-bold text-muted uppercase tracking-widest">Actions</th>
+                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Params</th>
+                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Filters</th>
+                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                                 </tr>
                             </thead >
-                            <tbody className="bg-white divide-y divide-border font-mono">
+                            <tbody className="bg-white divide-y divide-gray-200">
                                 {searches.map((search) => (
                                     <tr key={search.id} className="hover:bg-accent/5 transition-colors group">
-                                        <td className="px-6 py-4 whitespace-nowrap text-xs text-secondary">
-                                            <div className="flex items-center gap-2">
-                                                <Calendar className="h-4 w-4 text-muted group-hover:text-accent transition-colors" />
-                                                {new Date(search.created_at).toLocaleDateString()}
+                                        <td className="px-6 py-4 whitespace-nowrap">
+                                            <div className="flex flex-col">
+                                                <div className="flex flex-wrap gap-1">
+                                                    {search.keywords.map((k, i) => (
+                                                        <span key={i} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
+                                                            {k}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                                {search.category && (
+                                                    <span className="text-xs text-blue-600 font-medium mt-1">
+                                                        Category: {categories.find(c => c.id === search.category)?.name || search.category}
+                                                    </span>
+                                                )}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 text-xs font-bold text-secondary uppercase group-hover:text-accent transition-colors">
-                                            <div className="truncate max-w-xs">{search.keywords.join(', ')}</div>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <div className="flex flex-col gap-1">
+                                                <span>Region: {search.country === 'ALL' ? 'Global' : search.country}</span>
+                                                {search.min_subs && <span>Min Subs: {search.min_subs.toLocaleString()}</span>}
+                                                {search.max_subs && <span>Max Subs: {search.max_subs.toLocaleString()}</span>}
+                                                {search.language && <span>Lang: {search.language}</span>}
+                                            </div>
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-xs text-neutral-400 uppercase">
-                                            {search.country}
-                                            {search.language && <span className="ml-2 text-[10px] text-muted border border-border px-1 rounded">{search.language.toUpperCase()}</span>}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-xs text-muted">
-                                            {search.min_subs ? `> ${search.min_subs.toLocaleString()}` : ''}
-                                            {search.min_subs && search.max_subs ? ' / ' : ''}
-                                            {search.max_subs ? `< ${search.max_subs.toLocaleString()}` : ''}
-                                            {!search.min_subs && !search.max_subs && '-'}
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            {new Date(search.created_at).toLocaleDateString()}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                             <button
