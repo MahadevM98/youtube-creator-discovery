@@ -43,12 +43,6 @@ function App() {
             <Route path="history" element={<HistoryPage />} />
           </Route>
 
-          {/* Redirect / to /dashboard if logged in is handled by LandingPage or we can do it here. 
-              Actually, usually Landing Page is public. Let's make sure if user is logged in, 
-              Landing Page shows "Go to Dashboard" button instead of Login. 
-              I'll update LandingPage navigation for that logic in a moment if needed, 
-              but typically SaaS apps have a dedicated landing at / and app at /dashboard.
-          */}
         </Routes>
       </AuthProvider>
     </BrowserRouter>

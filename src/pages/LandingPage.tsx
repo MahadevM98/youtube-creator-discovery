@@ -123,7 +123,7 @@ export default function LandingPage() {
                                         to={user ? "/dashboard" : "/login"}
                                         className="inline-flex h-12 items-center justify-center rounded-lg bg-secondary px-8 text-sm font-medium text-white shadow transition-colors hover:bg-secondary/90"
                                     >
-                                        Start Searching
+                                        {user ? "Go to Dashboard" : "Start Searching"}
                                         <ArrowRight className="ml-2 h-4 w-4" />
                                     </Link>
                                 </div>
@@ -310,10 +310,10 @@ export default function LandingPage() {
                                 <p className="text-slate-400 mb-8">Join forward-thinking marketing teams using the BYOT model for influencer discovery.</p>
                                 <div className="flex justify-center gap-4">
                                     <Link
-                                        to="/login"
+                                        to={user ? "/dashboard" : "/login"}
                                         className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-white shadow hover:bg-primary/90 transition-colors"
                                     >
-                                        Get Premium Access
+                                        {user ? "Go to Dashboard" : "Get Premium Access"}
                                     </Link>
                                     <Link
                                         to="#"
