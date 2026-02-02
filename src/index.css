@@ -6,31 +6,28 @@
 
 @layer base {
   :root {
-    --background: 224 33% 6%; /* #0B0E14 */
-    --foreground: 210 40% 98%;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    background-color: #0B0E14;
-    background-image:
-      radial-gradient(circle at 15% 50%, rgba(46, 16, 101, 0.4), transparent 25%),
-      radial-gradient(circle at 85% 30%, rgba(13, 148, 136, 0.2), transparent 25%);
-    background-attachment: fixed;
+    background-color: #F8FAFC;
+    /* Clean background, no blobs */
   }
 }
 
 @layer utilities {
   .glass-panel {
-    @apply backdrop-blur-[25px] bg-white/5 border border-white/10 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)];
+    @apply bg-white border border-slate-200 shadow-sm transition-all;
   }
 
   .glass-input {
-    @apply bg-black/20 border border-white/10 text-white placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all;
+    @apply bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-sm;
   }
 }
 
 /* Custom Utilities if needed */
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-600;
 }
