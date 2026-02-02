@@ -188,7 +188,7 @@ export default function Dashboard() {
                     <p className="text-muted font-mono text-xs tracking-wider">WELCOME BACK, {profile?.full_name?.toUpperCase() || user?.email?.toUpperCase()}</p>
                 </div>
 
-                <div className="bg-white p-6 border border-border border-l-4 border-l-accent flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+                <div className="bg-white p-4 md:p-6 border border-border border-l-4 border-l-accent flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
                     <div>
                         <h3 className="text-sm font-bold text-secondary uppercase tracking-wider mb-2 flex items-center gap-2">
                             <TrendingUp className="h-4 w-4 text-accent" />
