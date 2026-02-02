@@ -27,6 +27,29 @@ export interface SearchFilters {
     advanced?: boolean;
 }
 
+interface YouTubeApiItem {
+    id: string | { kind: string; channelId?: string; videoId?: string };
+    snippet: {
+        channelId?: string;
+        title: string;
+        description: string;
+        customUrl?: string;
+        publishedAt: string;
+        thumbnails?: {
+            default?: {
+                url: string;
+            };
+        };
+        country?: string;
+    };
+    statistics?: {
+        viewCount: string;
+        subscriberCount: string;
+        videoCount: string;
+        hiddenSubscriberCount: boolean;
+    };
+}
+
 export class YouTubeService {
     private apiKey: string;
     private baseUrl = 'https://www.googleapis.com/youtube/v3';
@@ -39,7 +62,7 @@ export class YouTubeService {
         if (!this.apiKey) throw new Error('API Key is required');
 
         const targetResults = filters.maxResults || 50;
-        let videoItems: any[] = [];
+        let videoItems: YouTubeApiItem[] = [];
         let nextPageToken: string | undefined = undefined;
 
         // "Advanced" search uses video type to find content deep inside videos (more costly, needs deduplication)
@@ -103,7 +126,7 @@ export class YouTubeService {
         if (videoItems.length === 0) return [];
 
         // Extract unique Channel IDs from the video results
-        const channelIds = Array.from(new Set(videoItems.map((item: any) => item.snippet.channelId)));
+        const channelIds = Array.from(new Set(videoItems.map((item: YouTubeApiItem) => item.snippet.channelId).filter((id): id is string => !!id)));
 
         // Optimization: YouTube 'channels' endpoint allows max 50 IDs.
         // We need to chunk the requests if we have more than 50 unique channels.
@@ -112,9 +135,7 @@ export class YouTubeService {
             headerChunks.push(channelIds.slice(i, i + 50));
         }
 
-        let allChannels: YouTubeChannel[] = [];
-
-        for (const chunk of headerChunks) {
+        const chunksPromises = headerChunks.map(async (chunk) => {
             const channelsUrl = new URL(`${this.baseUrl}/channels`);
             channelsUrl.searchParams.append('part', 'snippet,statistics');
             channelsUrl.searchParams.append('id', chunk.join(','));
@@ -127,8 +148,8 @@ export class YouTubeService {
                 throw new Error(channelsData.error?.message || 'YouTube Channels API Error');
             }
 
-            const chunkChannels = channelsData.items.map((item: any) => ({
-                id: item.id,
+            return channelsData.items.map((item: YouTubeApiItem) => ({
+                id: typeof item.id === 'string' ? item.id : (item.id.channelId || ''),
                 title: item.snippet.title,
                 description: item.snippet.description,
                 customUrl: item.snippet.customUrl,
@@ -137,9 +158,10 @@ export class YouTubeService {
                 country: item.snippet.country,
                 statistics: item.statistics
             }));
+        });
 
-            allChannels = [...allChannels, ...chunkChannels];
-        }
+        const chunksResults = await Promise.all(chunksPromises);
+        const allChannels: YouTubeChannel[] = chunksResults.flat();
 
         let channels = allChannels;
 
