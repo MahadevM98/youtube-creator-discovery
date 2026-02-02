@@ -410,7 +410,7 @@ export default function Dashboard() {
                                     <input
                                         type="checkbox"
                                         id="advancedToggle"
-                                        className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-neutral-300 appearance-none cursor-pointer checked:right-0 checked:border-accent checked:bg-accent"
+                                        className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-neutral-300 appearance-none cursor-pointer checked:right-0 checked:border-accent checked:bg-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
                                         style={{ right: advancedSearch ? '0' : 'auto', left: advancedSearch ? 'auto' : '0' }}
                                         checked={advancedSearch}
                                         onChange={(e) => setAdvancedSearch(e.target.checked)}
@@ -456,7 +456,7 @@ export default function Dashboard() {
                             </motion.button>
                         </div>
                     </form>
-                    {error && <p className="mt-4 text-sm text-red-500 font-bold uppercase border border-red-500/20 bg-red-500/10 p-2 text-center">{error}</p>}
+                    {error && <p role="alert" className="mt-4 text-sm text-red-500 font-bold uppercase border border-red-500/20 bg-red-500/10 p-2 text-center">{error}</p>}
                 </div>
             </motion.div>
 
@@ -526,7 +526,13 @@ export default function Dashboard() {
                                                 </span>
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap text-right text-xs font-bold">
-                                                <a href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`} target="_blank" rel="noreferrer" className="text-accent hover:text-secondary inline-flex items-center gap-1 uppercase tracking-wider">
+                                                <a
+                                                    href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="text-accent hover:text-secondary inline-flex items-center gap-1 uppercase tracking-wider"
+                                                    aria-label={`View channel ${r.title} on YouTube`}
+                                                >
                                                     View <ArrowRight className="h-3 w-3" />
                                                 </a>
                                             </td>
