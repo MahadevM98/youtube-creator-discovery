@@ -3,6 +3,7 @@ import { categories } from '../data/categories';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
+import { sanitizeForCsv } from '../lib/security';
 import { Download } from 'lucide-react';
 import Papa from 'papaparse';
 
@@ -60,12 +61,12 @@ export default function HistoryPage() {
             }
 
             const rows = data.map((r: any) => ({
-                Channel: r.channel_name,
-                URL: r.channel_url,
+                Channel: sanitizeForCsv(r.channel_name),
+                URL: sanitizeForCsv(r.channel_url),
                 Subscribers: r.subscriber_count,
                 Videos: r.video_count,
-                Country: r.country,
-                Description: r.description
+                Country: sanitizeForCsv(r.country),
+                Description: sanitizeForCsv(r.description)
             }));
 
             const csv = Papa.unparse(rows);
