@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { Key, Save, User, Mail, Shield, Trash2 } from 'lucide-react';
@@ -18,12 +18,7 @@ export default function SettingsPage() {
     const [keyMessage, setKeyMessage] = useState({ type: '', text: '' });
     const [hasKey, setHasKey] = useState(false);
 
-    useEffect(() => {
-        if (profile) setFullName(profile.full_name || '');
-        if (user) fetchApiKey();
-    }, [profile, user]);
-
-    const fetchApiKey = async () => {
+    const fetchApiKey = useCallback(async () => {
         try {
             const { data } = await supabase
                 .from('api_keys')
@@ -35,10 +30,15 @@ export default function SettingsPage() {
                 setApiKey(data.key_value);
                 setHasKey(true);
             }
-        } catch (error) {
+        } catch (error: unknown) {
             console.error('Error fetching API key:', error);
         }
-    };
+    }, [user?.id]);
+
+    useEffect(() => {
+        if (profile) setFullName(profile.full_name || '');
+        if (user) fetchApiKey();
+    }, [profile, user, fetchApiKey]);
 
     const handleUpdateProfile = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -53,8 +53,12 @@ export default function SettingsPage() {
 
             if (error) throw error;
             setProfileMessage({ type: 'success', text: 'Profile updated successfully!' });
-        } catch (error: any) {
-            setProfileMessage({ type: 'error', text: error.message });
+        } catch (error: unknown) {
+            if (error instanceof Error) {
+                setProfileMessage({ type: 'error', text: error.message });
+            } else {
+                setProfileMessage({ type: 'error', text: 'Failed to update profile' });
+            }
         } finally {
             setUpdatingProfile(false);
         }
@@ -96,8 +100,12 @@ export default function SettingsPage() {
             if (error) throw error;
             setKeyMessage({ type: 'success', text: 'API Key saved successfully!' });
             setHasKey(true);
-        } catch (error: any) {
-            setKeyMessage({ type: 'error', text: error.message });
+        } catch (error: unknown) {
+            if (error instanceof Error) {
+                setKeyMessage({ type: 'error', text: error.message });
+            } else {
+                setKeyMessage({ type: 'error', text: 'Failed to save API key' });
+            }
         } finally {
             setKeyLoading(false);
         }
@@ -116,8 +124,12 @@ export default function SettingsPage() {
             setApiKey('');
             setHasKey(false);
             setKeyMessage({ type: 'success', text: 'API Key deleted.' });
-        } catch (error: any) {
-            setKeyMessage({ type: 'error', text: error.message });
+        } catch (error: unknown) {
+            if (error instanceof Error) {
+                setKeyMessage({ type: 'error', text: error.message });
+            } else {
+                setKeyMessage({ type: 'error', text: 'Failed to delete API key' });
+            }
         } finally {
             setKeyLoading(false);
         }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { categories } from '../data/categories';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -24,11 +24,7 @@ export default function HistoryPage() {
     const [loading, setLoading] = useState(true);
     const [exportingId, setExportingId] = useState<string | null>(null);
 
-    useEffect(() => {
-        if (user) fetchSearches();
-    }, [user]);
-
-    const fetchSearches = async () => {
+    const fetchSearches = useCallback(async () => {
         try {
             const { data, error } = await supabase
                 .from('searches')
@@ -38,12 +34,16 @@ export default function HistoryPage() {
 
             if (error) throw error;
             setSearches(data || []);
-        } catch (error) {
+        } catch (error: unknown) {
             console.error('Error fetching searches:', error);
         } finally {
             setLoading(false);
         }
-    };
+    }, [user]);
+
+    useEffect(() => {
+        if (user) fetchSearches();
+    }, [user, fetchSearches]);
 
     const handleDownload = async (searchId: string, date: string) => {
         setExportingId(searchId);
@@ -60,6 +60,7 @@ export default function HistoryPage() {
                 return;
             }
 
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const rows = data.map((r: any) => ({
                 Channel: sanitizeForCsv(r.channel_name),
                 URL: sanitizeForCsv(r.channel_url),
@@ -80,7 +81,7 @@ export default function HistoryPage() {
             link.click();
             document.body.removeChild(link);
 
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Error exporting:', error);
             alert('Failed to download CSV.');
         } finally {
