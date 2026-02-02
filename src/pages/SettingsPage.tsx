@@ -156,7 +156,7 @@ export default function SettingsPage() {
 
                     {/* Account Status */}
                     <motion.div variants={itemVariants} className="bg-white rounded-none shadow-none border border-border overflow-hidden">
-                        <div className="border-b border-border bg-white px-6 py-4 flex items-center justify-between">
+                        <div className="border-b border-border bg-white px-4 py-3 md:px-6 md:py-4 flex items-center justify-between">
                             <h3 className="text-sm font-bold text-secondary flex items-center gap-2 uppercase tracking-wider">
                                 <Shield className="h-4 w-4 text-accent" />
                                 Subscription Status

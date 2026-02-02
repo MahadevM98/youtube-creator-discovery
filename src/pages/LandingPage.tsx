@@ -1,10 +1,12 @@
-
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { ArrowRight, Database, Shield, Zap, Search, Terminal } from 'lucide-react';
+import { ArrowRight, Database, Shield, Zap, Search, Terminal, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 export default function LandingPage() {
     const { user } = useAuth();
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     return (
         <div className="min-h-screen bg-white font-sans text-secondary">
@@ -12,12 +14,15 @@ export default function LandingPage() {
             <header className="sticky top-0 z-50 w-full border-b border-border bg-white/80 backdrop-blur-md">
                 <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white">
-                            <Terminal className="h-5 w-5" />
-                        </div>
-                        <span className="text-sm font-bold tracking-tight">Mwebs Discovery</span>
+                        <Link to="/" className="flex items-center gap-2">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white">
+                                <Terminal className="h-5 w-5" />
+                            </div>
+                            <span className="text-sm font-bold tracking-tight">Mwebs Discovery</span>
+                        </Link>
                     </div>
 
+                    {/* Desktop Nav */}
                     <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
                         <a href="#platform" className="hover:text-primary transition-colors">Platform</a>
                         <a href="#infrastructure" className="hover:text-primary transition-colors">Infrastructure</a>
@@ -26,28 +31,78 @@ export default function LandingPage() {
                     </nav>
 
                     <div className="flex items-center gap-4">
-                        {user ? (
-                            <Link
-                                to="/dashboard"
-                                className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-white shadow transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                            >
-                                Dashboard
-                            </Link>
-                        ) : (
-                            <>
-                                <Link to="/login" className="text-sm font-medium text-secondary hover:text-primary transition-colors">
-                                    Sign In
-                                </Link>
+                        <div className="hidden md:flex items-center gap-4">
+                            {user ? (
                                 <Link
-                                    to="/login"
+                                    to="/dashboard"
                                     className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-white shadow transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                                 >
-                                    Request Access
+                                    Dashboard
                                 </Link>
-                            </>
-                        )}
+                            ) : (
+                                <>
+                                    <Link to="/login" className="text-sm font-medium text-secondary hover:text-primary transition-colors">
+                                        Sign In
+                                    </Link>
+                                    <Link
+                                        to="/login"
+                                        className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-white shadow transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                                    >
+                                        Request Access
+                                    </Link>
+                                </>
+                            )}
+                        </div>
+
+                        {/* Mobile Menu Button */}
+                        <button
+                            className="md:hidden p-2 text-secondary"
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        >
+                            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                        </button>
                     </div>
                 </div>
+
+                {/* Mobile Menu */}
+                <AnimatePresence>
+                    {isMobileMenuOpen && (
+                        <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="md:hidden border-t border-border bg-white"
+                        >
+                            <nav className="flex flex-col p-4 space-y-4 text-sm font-medium text-secondary">
+                                <a href="#platform" className="py-2 hover:text-primary" onClick={() => setIsMobileMenuOpen(false)}>Platform</a>
+                                <a href="#infrastructure" className="py-2 hover:text-primary" onClick={() => setIsMobileMenuOpen(false)}>Infrastructure</a>
+                                <a href="#compliance" className="py-2 hover:text-primary" onClick={() => setIsMobileMenuOpen(false)}>Compliance</a>
+                                <Link to="/pricing" className="py-2 hover:text-primary" onClick={() => setIsMobileMenuOpen(false)}>Pricing</Link>
+                                <hr className="border-border my-2" />
+                                {user ? (
+                                    <Link
+                                        to="/dashboard"
+                                        className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-white shadow"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                    >
+                                        Dashboard
+                                    </Link>
+                                ) : (
+                                    <>
+                                        <Link to="/login" className="py-2 hover:text-primary" onClick={() => setIsMobileMenuOpen(false)}>Sign In</Link>
+                                        <Link
+                                            to="/login"
+                                            className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-white shadow"
+                                            onClick={() => setIsMobileMenuOpen(false)}
+                                        >
+                                            Request Access
+                                        </Link>
+                                    </>
+                                )}
+                            </nav>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </header>
 
             <main>
