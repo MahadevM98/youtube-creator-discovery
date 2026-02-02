@@ -23,23 +23,25 @@ export default function Sidebar() {
             className="flex h-screen w-64 flex-col border-r border-border bg-white font-sans"
         >
             <div className="flex items-center border-b border-border h-16 px-6">
-                <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-accent animate-pulse"></div>
-                    <h1 className="text-xs font-bold text-white tracking-widest uppercase">
-                        MWEBS DISCOVERY
+                <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <span className="text-primary font-bold text-lg">M</span>
+                    </div>
+                    <h1 className="text-sm font-bold text-slate-800 tracking-tight">
+                        Mwebs Discovery
                     </h1>
                 </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto py-6 px-0 space-y-1">
+            <div className="flex-1 overflow-y-auto py-6 px-4 space-y-1">
                 {navItems.map((item) => (
                     <NavLink
                         key={item.name}
                         to={item.to}
                         className={({ isActive }) =>
-                            `flex items-center gap-3 px-6 py-3 text-sm font-medium transition-colors border-l-4 ${isActive
-                                ? 'border-primary bg-primary/5 text-primary'
-                                : 'border-transparent text-muted hover:text-secondary hover:bg-surface'
+                            `flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors rounded-lg mb-1 ${isActive
+                                ? 'bg-primary/10 text-primary'
+                                : 'text-muted hover:text-secondary hover:bg-slate-50'
                             }`
                         }
                     >
@@ -49,17 +51,14 @@ export default function Sidebar() {
                 ))}
             </div>
 
-            <div className="border-t border-border p-6 bg-white">
-                <div className="mb-6">
-                    <p className="text-[10px] text-muted uppercase tracking-widest mb-1 font-bold">Signed in as</p>
-                    <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center text-xs font-bold">
-                            {displayName[0]?.toUpperCase()}
-                        </div>
-                        <div className="flex-1 overflow-hidden">
-                            <p className="truncate text-sm font-bold text-secondary">{displayName}</p>
-                            <p className="truncate text-xs text-muted">{email}</p>
-                        </div>
+            <div className="border-t border-border p-4 bg-white">
+                <div className="mb-4 flex items-center gap-3 p-2 rounded-lg border border-border/50">
+                    <div className="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center text-xs font-bold">
+                        {displayName[0]?.toUpperCase()}
+                    </div>
+                    <div className="flex-1 overflow-hidden">
+                        <p className="truncate text-sm font-bold text-secondary">{displayName}</p>
+                        <p className="truncate text-xs text-muted">{email}</p>
                     </div>
                 </div>
                 <button

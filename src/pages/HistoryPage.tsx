@@ -99,9 +99,9 @@ export default function HistoryPage() {
 
     return (
         <div className="space-y-6">
-            <h2 className="text-2xl font-bold tracking-tight text-secondary uppercase border-l-2 border-accent pl-3">Search History</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-secondary">Search History</h2>
 
-            <div className="border border-border bg-white shadow-none overflow-hidden">
+            <div className="border border-gray-200 bg-white shadow-sm rounded-xl overflow-hidden">
                 {loading ? (
                     <div className="p-8 text-center text-gray-500">Loading history...</div>
                 ) : searches.length === 0 ? (
@@ -109,35 +109,35 @@ export default function HistoryPage() {
                 ) : (
 
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-border">
-                            <thead className="bg-white">
+                        <table className="min-w-full divide-y divide-gray-100">
+                            <thead className="bg-gray-50/50">
                                 <tr>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Params</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Filters</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Params</th>
+                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Filters</th>
+                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
+                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
                                 </tr>
                             </thead >
-                            <tbody className="bg-white divide-y divide-gray-200">
+                            <tbody className="bg-white divide-y divide-gray-100">
                                 {searches.map((search) => (
-                                    <tr key={search.id} className="hover:bg-accent/5 transition-colors group">
+                                    <tr key={search.id} className="hover:bg-slate-50 transition-colors group">
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <div className="flex flex-col">
                                                 <div className="flex flex-wrap gap-1">
                                                     {search.keywords.map((k, i) => (
-                                                        <span key={i} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
+                                                        <span key={i} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800 border border-gray-200">
                                                             {k}
                                                         </span>
                                                     ))}
                                                 </div>
                                                 {search.category && (
-                                                    <span className="text-xs text-blue-600 font-medium mt-1">
+                                                    <span className="text-xs text-primary font-medium mt-1">
                                                         Category: {categories.find(c => c.id === search.category)?.name || search.category}
                                                     </span>
                                                 )}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
                                             <div className="flex flex-col gap-1">
                                                 <span>Region: {search.country === 'ALL' ? 'Global' : search.country}</span>
                                                 {search.min_subs && <span>Min Subs: {search.min_subs.toLocaleString()}</span>}
@@ -145,14 +145,14 @@ export default function HistoryPage() {
                                                 {search.language && <span>Lang: {search.language}</span>}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                                             {new Date(search.created_at).toLocaleDateString()}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                             <button
                                                 onClick={() => handleDownload(search.id, search.created_at)}
                                                 disabled={exportingId === search.id}
-                                                className="inline-flex items-center gap-1.5 text-accent hover:text-secondary disabled:opacity-50 uppercase tracking-wider text-xs font-bold border border-accent/20 px-3 py-1 hover:bg-accent hover:text-black transition-all"
+                                                className="inline-flex items-center gap-1.5 text-primary hover:text-secondary disabled:opacity-50 uppercase tracking-wider text-xs font-bold border border-primary/20 px-3 py-1 rounded-lg hover:bg-primary/10 transition-all"
                                             >
                                                 {exportingId === search.id ? 'Preparing...' : <><Download className="h-3 w-3" /> CSV</>}
                                             </button>

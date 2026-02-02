@@ -146,8 +146,8 @@ export default function SettingsPage() {
             className="space-y-8 pb-10"
         >
             <motion.div variants={itemVariants}>
-                <h2 className="text-3xl font-bold tracking-tight text-secondary uppercase">Settings</h2>
-                <p className="text-muted font-mono text-xs tracking-wider">MANAGE_SYSTEM_PREFERENCES</p>
+                <h2 className="text-3xl font-bold tracking-tight text-secondary">Settings</h2>
+                <p className="text-muted text-sm">Manage system preferences</p>
             </motion.div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -155,13 +155,13 @@ export default function SettingsPage() {
                 <div className="lg:col-span-2 space-y-8">
 
                     {/* Account Status */}
-                    <motion.div variants={itemVariants} className="bg-white rounded-none shadow-none border border-border overflow-hidden">
-                        <div className="border-b border-border bg-white px-4 py-3 md:px-6 md:py-4 flex items-center justify-between">
-                            <h3 className="text-sm font-bold text-secondary flex items-center gap-2 uppercase tracking-wider">
-                                <Shield className="h-4 w-4 text-accent" />
+                    <motion.div variants={itemVariants} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div className="border-b border-gray-100 bg-white px-4 py-3 md:px-6 md:py-4 flex items-center justify-between">
+                            <h3 className="text-sm font-bold text-secondary flex items-center gap-2">
+                                <Shield className="h-4 w-4 text-primary" />
                                 Subscription Status
                             </h3>
-                            <span className={`inline-flex items-center border border-border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${isActive ? 'bg-accent/10 text-accent border-accent/20' : 'bg-neutral-900 text-neutral-400'}`}>
+                            <span className={`inline-flex items-center border px-2.5 py-0.5 text-xs font-bold rounded-lg ${isActive ? 'bg-primary/10 text-primary border-primary/20' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>
                                 {isActive ? 'Active' : 'Activation Required'}
                             </span>
                         </div>
@@ -170,43 +170,43 @@ export default function SettingsPage() {
                                 <ActivationPlaceholder />
                             ) : (
                                 <div className="text-center py-6">
-                                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-none border border-accent/20 bg-accent/10 mb-4">
-                                        <Shield className="h-8 w-8 text-accent" />
+                                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-primary/20 bg-primary/10 mb-4">
+                                        <Shield className="h-8 w-8 text-primary" />
                                     </div>
-                                    <h3 className="text-lg font-bold text-secondary uppercase tracking-wider">Premium Account Active</h3>
-                                    <p className="text-muted mt-2 font-mono text-xs">FULL_SYSTEM_ACCESS_GRANTED</p>
+                                    <h3 className="text-lg font-bold text-secondary">Premium Account Active</h3>
+                                    <p className="text-muted mt-2 text-sm">Full system access granted</p>
                                 </div>
                             )}
                         </div>
                     </motion.div>
 
                     {/* Profile Settings */}
-                    <motion.div variants={itemVariants} className="bg-white rounded-none shadow-none border border-border overflow-hidden">
-                        <div className="border-b border-border bg-white px-6 py-4">
-                            <h3 className="text-sm font-bold text-secondary flex items-center gap-2 uppercase tracking-wider">
-                                <User className="h-4 w-4 text-accent" />
+                    <motion.div variants={itemVariants} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div className="border-b border-gray-100 bg-white px-6 py-4">
+                            <h3 className="text-sm font-bold text-secondary flex items-center gap-2">
+                                <User className="h-4 w-4 text-primary" />
                                 Profile Information
                             </h3>
                         </div>
                         <div className="p-6">
                             <form onSubmit={handleUpdateProfile} className="space-y-4">
                                 <div>
-                                    <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Display Name</label>
+                                    <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Display Name</label>
                                     <input
                                         type="text"
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
-                                        className="block w-full bg-white border border-border py-2.5 px-4 text-secondary placeholder-neutral-600 focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                        className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary placeholder-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                         placeholder="Enter your name"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Email Address</label>
+                                    <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Email Address</label>
                                     <input
                                         type="email"
                                         value={user?.email}
                                         disabled
-                                        className="block w-full bg-white border border-border py-2.5 px-4 text-muted cursor-not-allowed sm:text-sm font-mono"
+                                        className="block w-full bg-gray-50 border border-gray-200 rounded-lg py-2.5 px-4 text-muted cursor-not-allowed sm:text-sm"
                                     />
                                 </div>
 
@@ -217,7 +217,7 @@ export default function SettingsPage() {
                                                 initial={{ opacity: 0, height: 0 }}
                                                 animate={{ opacity: 1, height: 'auto' }}
                                                 exit={{ opacity: 0, height: 0 }}
-                                                className={`mb-4 p-3 border text-xs font-bold uppercase tracking-wider ${profileMessage.type === 'success' ? 'border-green-500/20 bg-green-500/10 text-green-500' : 'border-red-500/20 bg-red-500/10 text-red-500'}`}
+                                                className={`mb-4 p-3 border text-xs font-bold rounded-lg ${profileMessage.type === 'success' ? 'border-green-500/20 bg-green-500/10 text-green-600' : 'border-red-500/20 bg-red-500/10 text-red-600'}`}
                                             >
                                                 {profileMessage.text}
                                             </motion.div>
@@ -228,7 +228,7 @@ export default function SettingsPage() {
                                         whileTap={{ scale: 0.98 }}
                                         type="submit"
                                         disabled={updatingProfile}
-                                        className="flex items-center justify-center bg-accent border border-accent px-4 py-2.5 text-sm font-bold text-black hover:bg-white hover:text-black transition-all disabled:opacity-50 uppercase tracking-wider"
+                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-sm hover:bg-primary/90 transition-all disabled:opacity-50"
                                     >
                                         {updatingProfile ? 'Saving...' : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
                                     </motion.button>
@@ -238,26 +238,26 @@ export default function SettingsPage() {
                     </motion.div>
 
                     {/* API Key Settings */}
-                    <motion.div variants={itemVariants} className="bg-white rounded-none shadow-none border border-border overflow-hidden">
-                        <div className="border-b border-border bg-white px-6 py-4">
-                            <h3 className="text-sm font-bold text-secondary flex items-center gap-2 uppercase tracking-wider">
-                                <Key className="h-4 w-4 text-accent" />
+                    <motion.div variants={itemVariants} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div className="border-b border-gray-100 bg-white px-6 py-4">
+                            <h3 className="text-sm font-bold text-secondary flex items-center gap-2">
+                                <Key className="h-4 w-4 text-primary" />
                                 YouTube Data API Key
                             </h3>
                         </div>
                         <div className="p-6">
-                            <p className="text-xs text-muted mb-6 font-mono">
-                                REQUIRED_FOR_SEARCH_OPERATIONS. OBTAIN_KEY_FROM <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="text-accent underline hover:text-secondary">GOOGLE_CLOUD_CONSOLE</a>.
+                            <p className="text-xs text-muted mb-6">
+                                Required for search operations. Obtain key from <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="text-primary underline hover:text-secondary">Google Cloud Console</a>.
                             </p>
 
                             <form onSubmit={handleSaveKey} className="space-y-4">
                                 <div>
-                                    <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">API Key</label>
+                                    <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">API Key</label>
                                     <input
                                         type="text"
                                         value={apiKey}
                                         onChange={(e) => setApiKey(e.target.value)}
-                                        className="block w-full bg-white border border-border py-2.5 px-4 text-secondary placeholder-neutral-600 focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                        className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary placeholder-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                         placeholder="AIzaVy..."
                                     />
                                 </div>
@@ -268,7 +268,7 @@ export default function SettingsPage() {
                                         whileTap={{ scale: 0.98 }}
                                         type="submit"
                                         disabled={keyLoading}
-                                        className="flex items-center justify-center bg-accent border border-accent px-4 py-2.5 text-sm font-bold text-black hover:bg-white hover:text-black transition-all disabled:opacity-50 uppercase tracking-wider"
+                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-sm hover:bg-primary/90 transition-all disabled:opacity-50"
                                     >
                                         {keyLoading ? 'Saving...' : <><Save className="mr-2 h-4 w-4" /> Save API Key</>}
                                     </motion.button>
@@ -280,7 +280,7 @@ export default function SettingsPage() {
                                             type="button"
                                             onClick={handleDeleteKey}
                                             disabled={keyLoading}
-                                            className="flex items-center justify-center border border-red-500/50 bg-red-500/10 px-4 py-2.5 text-sm font-bold text-red-500 hover:bg-red-500 hover:text-secondary transition-all disabled:opacity-50 uppercase tracking-wider"
+                                            className="flex items-center justify-center border border-red-200 bg-red-50 rounded-lg px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 transition-all disabled:opacity-50"
                                         >
                                             <Trash2 className="mr-2 h-4 w-4" /> Delete Key
                                         </motion.button>
@@ -306,55 +306,55 @@ export default function SettingsPage() {
 
                 {/* Right Column: Support */}
                 <motion.div variants={itemVariants} className="space-y-8">
-                    <div className="bg-white border border-border p-6 text-center">
-                        <Mail className="h-10 w-10 mx-auto text-accent mb-4" />
-                        <h3 className="text-xl font-bold text-secondary uppercase tracking-wider">Need Help?</h3>
-                        <p className="mt-2 text-muted text-xs font-mono">
-                            SUPPORT_SYSTEMS_ONLINE.
+                    <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6 text-center">
+                        <Mail className="h-10 w-10 mx-auto text-primary mb-4" />
+                        <h3 className="text-xl font-bold text-secondary">Need Help?</h3>
+                        <p className="mt-2 text-muted text-sm">
+                            Support systems online.
                         </p>
                         <div className="space-y-4 mt-6">
-                            <p className="text-xs text-neutral-400 font-mono">
-                                SELECT_COMMUNICATION_CHANNEL:
+                            <p className="text-xs text-gray-400">
+                                Select communication channel:
                             </p>
 
                             <a
                                 href="https://forms.gle/5ipnsL9hGcDoSdvFA"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="flex items-center gap-3 bg-white border border-border hover:border-accent p-3 transition-colors text-left group"
+                                className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg hover:border-primary p-3 transition-colors text-left group"
                             >
-                                <div className="p-2 bg-accent/10 border border-accent/20 group-hover:bg-accent group-hover:text-black transition-colors text-accent">
+                                <div className="p-2 bg-primary/10 border border-primary/20 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
                                     <Mail className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-secondary text-sm uppercase tracking-wider group-hover:text-accent transition-colors">Submit Feedback</p>
-                                    <p className="text-[10px] text-muted font-mono">REQUEST_FEATURES // REPORT_BUGS</p>
+                                    <p className="font-bold text-secondary text-sm group-hover:text-primary transition-colors">Submit Feedback</p>
+                                    <p className="text-xs text-muted">Request features & report bugs</p>
                                 </div>
                             </a>
 
                             <a
                                 href={`mailto:support@mwebs.io?subject=Support Request: ${user?.email}&body=Name: ${fullName}%0D%0AEmail: ${user?.email}%0D%0A%0D%0A[Please describe your issue here]`}
-                                className="flex items-center gap-3 bg-white border border-border hover:border-accent p-3 transition-colors text-left group"
+                                className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg hover:border-primary p-3 transition-colors text-left group"
                             >
-                                <div className="p-2 bg-accent/10 border border-accent/20 group-hover:bg-accent group-hover:text-black transition-colors text-accent">
+                                <div className="p-2 bg-primary/10 border border-primary/20 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
                                     <Shield className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-secondary text-sm uppercase tracking-wider group-hover:text-accent transition-colors">General Support</p>
-                                    <p className="text-[10px] text-muted font-mono">ACCOUNT_HELP // INQUIRIES</p>
+                                    <p className="font-bold text-secondary text-sm group-hover:text-primary transition-colors">General Support</p>
+                                    <p className="text-xs text-muted">Account help & inquiries</p>
                                 </div>
                             </a>
 
                             <a
                                 href={`mailto:support@mwebs.io?subject=Cancel Subscription: ${user?.email}&body=Name: ${fullName}%0D%0AEmail: ${user?.email}%0D%0AI would like to cancel my subscription for Mwebs Influencer Discovery.%0D%0A%0D%0AReason (optional): `}
-                                className="flex items-center gap-3 bg-white border border-border hover:border-accent p-3 transition-colors text-left group"
+                                className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg hover:border-primary p-3 transition-colors text-left group"
                             >
-                                <div className="p-2 bg-accent/10 border border-accent/20 group-hover:bg-accent group-hover:text-black transition-colors text-accent">
+                                <div className="p-2 bg-primary/10 border border-primary/20 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
                                     <Shield className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-secondary text-sm uppercase tracking-wider group-hover:text-accent transition-colors">Cancel Subscription</p>
-                                    <p className="text-[10px] text-muted font-mono">TERMINATE_ACCOUNT</p>
+                                    <p className="font-bold text-secondary text-sm group-hover:text-primary transition-colors">Cancel Subscription</p>
+                                    <p className="text-xs text-muted">Terminate account</p>
                                 </div>
                             </a>
                         </div>
