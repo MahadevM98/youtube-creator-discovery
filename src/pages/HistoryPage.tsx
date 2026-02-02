@@ -11,6 +11,7 @@ interface SearchRecord {
     country: string;
     min_subs: number | null;
     max_subs: number | null;
+    language?: string | null;
     created_at: string;
 }
 
@@ -129,6 +130,7 @@ export default function HistoryPage() {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-xs text-neutral-400 uppercase">
                                             {search.country}
+                                            {search.language && <span className="ml-2 text-[10px] text-muted border border-border px-1 rounded">{search.language.toUpperCase()}</span>}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-xs text-muted">
                                             {search.min_subs ? `> ${search.min_subs.toLocaleString()}` : ''}

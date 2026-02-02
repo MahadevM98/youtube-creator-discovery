@@ -128,6 +128,46 @@ export default function Dashboard() {
 
             if (data.length === 0) {
                 setError('No channels found matching criteria.');
+            } else if (user) {
+                // Save search history
+                try {
+                    const { data: searchData, error: searchError } = await supabase
+                        .from('searches')
+                        .insert({
+                            user_id: user.id,
+                            keywords: kwList,
+                            country: apiRegionCode || 'ALL',
+                            min_subs: minSubs === '' ? null : Number(minSubs),
+                            max_subs: maxSubs === '' ? null : Number(maxSubs),
+                            language: language || null // Save language if selected
+                        })
+                        .select()
+                        .single();
+
+                    if (searchError) throw searchError;
+
+                    if (searchData) {
+                        const resultsToInsert = data.map(ch => ({
+                            search_id: searchData.id,
+                            channel_name: ch.title,
+                            channel_url: `https://www.youtube.com/${ch.customUrl || 'channel/' + ch.id}`,
+                            subscriber_count: parseInt(ch.statistics?.subscriberCount || '0'),
+                            video_count: parseInt(ch.statistics?.videoCount || '0'),
+                            country: ch.country,
+                            description: ch.description,
+                            published_at: ch.publishedAt
+                        }));
+
+                        const { error: resultsError } = await supabase
+                            .from('search_results')
+                            .insert(resultsToInsert);
+
+                        if (resultsError) throw resultsError;
+                    }
+                } catch (err) {
+                    console.error('Failed to save search history:', err);
+                    // Don't block the UI for history saving errors
+                }
             }
         } catch (err: any) {
             console.error(err);
