@@ -92,7 +92,7 @@ export default function HistoryPage() {
     if (!profile?.is_active) {
         return (
             <div className="space-y-4">
-                <h2 className="text-2xl font-bold tracking-tight text-gray-900">Search History</h2>
+                <h2 className="text-2xl font-bold tracking-tight text-white">Search History</h2>
                 <ActivationPlaceholder />
             </div>
         );
@@ -100,33 +100,33 @@ export default function HistoryPage() {
 
     return (
         <div className="space-y-6">
-            <h2 className="text-2xl font-bold tracking-tight text-secondary">Search History</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-white">Search History</h2>
 
-            <div className="border border-gray-200 bg-white shadow-sm rounded-xl overflow-hidden">
+            <div className="glass-panel overflow-hidden">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500">Loading history...</div>
+                    <div className="p-8 text-center text-slate-400">Loading history...</div>
                 ) : searches.length === 0 ? (
-                    <div className="p-8 text-center text-gray-500">No past searches found.</div>
+                    <div className="p-8 text-center text-slate-400">No past searches found.</div>
                 ) : (
 
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-gray-100">
-                            <thead className="bg-gray-50/50">
+                        <table className="min-w-full divide-y divide-white/10">
+                            <thead className="bg-white/5">
                                 <tr>
-                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Params</th>
-                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Filters</th>
-                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
-                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
+                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Params</th>
+                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Filters</th>
+                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Date</th>
+                                    <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">Actions</th>
                                 </tr>
                             </thead >
-                            <tbody className="bg-white divide-y divide-gray-100">
+                            <tbody className="divide-y divide-white/5">
                                 {searches.map((search) => (
-                                    <tr key={search.id} className="hover:bg-slate-50 transition-colors group">
+                                    <tr key={search.id} className="hover:bg-white/5 transition-colors group">
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <div className="flex flex-col">
                                                 <div className="flex flex-wrap gap-1">
                                                     {search.keywords.map((k, i) => (
-                                                        <span key={i} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800 border border-gray-200">
+                                                        <span key={i} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700">
                                                             {k}
                                                         </span>
                                                     ))}
@@ -138,7 +138,7 @@ export default function HistoryPage() {
                                                 )}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-400">
                                             <div className="flex flex-col gap-1">
                                                 <span>Region: {search.country === 'ALL' ? 'Global' : search.country}</span>
                                                 {search.min_subs && <span>Min Subs: {search.min_subs.toLocaleString()}</span>}
@@ -153,7 +153,7 @@ export default function HistoryPage() {
                                             <button
                                                 onClick={() => handleDownload(search.id, search.created_at)}
                                                 disabled={exportingId === search.id}
-                                                className="inline-flex items-center gap-1.5 text-primary hover:text-secondary disabled:opacity-50 uppercase tracking-wider text-xs font-bold border border-primary/20 px-3 py-1 rounded-lg hover:bg-primary/10 transition-all"
+                                                className="inline-flex items-center gap-1.5 text-primary hover:text-white disabled:opacity-50 uppercase tracking-wider text-xs font-bold border border-primary/20 px-3 py-1 rounded-lg hover:bg-primary transition-all"
                                             >
                                                 {exportingId === search.id ? 'Preparing...' : <><Download className="h-3 w-3" /> CSV</>}
                                             </button>
