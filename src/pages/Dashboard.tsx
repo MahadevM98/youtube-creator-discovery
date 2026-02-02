@@ -233,21 +233,21 @@ export default function Dashboard() {
             {/* Header & Help */}
             <motion.div variants={itemVariants} className="space-y-6">
                 <div>
-                    <h2 className="text-3xl font-bold tracking-tight text-secondary mb-1 uppercase">Dashboard</h2>
-                    <p className="text-muted font-mono text-xs tracking-wider">WELCOME BACK, {profile?.full_name?.toUpperCase() || user?.email?.toUpperCase()}</p>
+                    <h2 className="text-3xl font-bold tracking-tight text-secondary mb-1">Dashboard</h2>
+                    <p className="text-muted text-sm">Welcome back, {profile?.full_name || user?.email}</p>
                 </div>
 
-                <div className="bg-white p-4 md:p-6 border border-border border-l-4 border-l-accent flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+                <div className="bg-blue-50/50 p-4 md:p-6 rounded-lg border border-blue-100 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
                     <div>
-                        <h3 className="text-sm font-bold text-secondary uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <h3 className="text-sm font-bold text-secondary mb-2 flex items-center gap-2">
                             <TrendingUp className="h-4 w-4 text-accent" />
                             Search Tips
                         </h3>
                         <p className="text-sm text-neutral-600 max-w-2xl">
-                            <strong>Keywords:</strong> Enter multiple keywords separated by commas (e.g., <span className="font-mono bg-neutral-100 px-1">tech, vlog, review</span>). The system will find channels matching <strong>ANY</strong> of these terms.
+                            <strong>Keywords:</strong> Enter multiple keywords separated by commas (e.g., <span className="font-mono bg-white px-1 rounded border border-blue-200">tech, vlog, review</span>). The system will find channels matching <strong>ANY</strong> of these terms.
                         </p>
-                        <p className="text-xs text-muted font-mono mt-2">
-                            RESULTS ARE RETRIEVED DIRECTLY FROM YOUTUBE API V3. NO DATABASE STORAGE.
+                        <p className="text-xs text-muted mt-2">
+                            Results are retrieved directly from YouTube API V3. No database storage.
                         </p>
                     </div>
                 </div>
@@ -256,7 +256,7 @@ export default function Dashboard() {
             {/* Search Section */}
             <motion.div variants={itemVariants} className="space-y-6">
                 <div className="flex justify-between items-center">
-                    <h2 className="text-lg font-bold tracking-tight text-secondary uppercase border-l-2 border-accent pl-3">Search Channels</h2>
+                    <h2 className="text-lg font-bold tracking-tight text-secondary">Search Channels</h2>
                 </div>
 
                 {apiKeyMissing && (
@@ -275,13 +275,13 @@ export default function Dashboard() {
                     </motion.div>
                 )}
 
-                <div className="border border-border bg-white p-6">
+                <div className="border border-border bg-white p-6 rounded-xl shadow-sm">
                     <form onSubmit={handleSearch} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-end">
                         <div className="lg:col-span-2">
-                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Keywords (max 7)</label>
+                            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Keywords (max 7)</label>
                             <input
                                 type="text"
-                                className="block w-full bg-white border border-border py-2.5 px-4 text-secondary placeholder-neutral-600 focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary placeholder-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                 placeholder="vlog, tech, gaming..."
                                 value={keywords}
                                 onChange={(e) => setKeywords(e.target.value)}
@@ -290,10 +290,10 @@ export default function Dashboard() {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Country / Region</label>
+                            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Country / Region</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                     value={country}
                                     onChange={(e) => setCountry(e.target.value)}
                                 >
@@ -312,10 +312,10 @@ export default function Dashboard() {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Language</label>
+                            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Language</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                     value={language}
                                     onChange={(e) => setLanguage(e.target.value)}
                                 >
@@ -329,10 +329,10 @@ export default function Dashboard() {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Category</label>
+                            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Category</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                     value={category}
                                     onChange={(e) => setCategory(e.target.value)}
                                 >
@@ -346,10 +346,10 @@ export default function Dashboard() {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Sort By</label>
+                            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Sort By</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                     value={sortBy}
                                     onChange={(e) => setSortBy(e.target.value)}
                                 >
@@ -367,10 +367,10 @@ export default function Dashboard() {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Max Results</label>
+                            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Max Results</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                     value={maxResults}
                                     onChange={(e) => setMaxResults(Number(e.target.value))}
                                 >
@@ -386,19 +386,19 @@ export default function Dashboard() {
 
                         <div className="flex gap-3 lg:col-span-2">
                             <div className="flex-1">
-                                <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Min Subs</label>
+                                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Min Subs</label>
                                 <input
                                     type="number"
-                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary placeholder-neutral-600 focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary placeholder-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                     value={minSubs}
                                     onChange={(e) => setMinSubs(e.target.value === '' ? '' : Number(e.target.value))}
                                 />
                             </div>
                             <div className="flex-1">
-                                <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Max Subs</label>
+                                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">Max Subs</label>
                                 <input
                                     type="number"
-                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary placeholder-neutral-600 focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    className="block w-full bg-white border border-gray-200 rounded-lg py-2.5 px-4 text-secondary placeholder-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm transition-all"
                                     value={maxSubs}
                                     onChange={(e) => setMaxSubs(e.target.value === '' ? '' : Number(e.target.value))}
                                 />
@@ -418,7 +418,7 @@ export default function Dashboard() {
                                     />
                                     <label
                                         htmlFor="advancedToggle"
-                                        className={`toggle-label block overflow-hidden h-5 rounded-full cursor-pointer ${advancedSearch ? 'bg-accent/20' : 'bg-neutral-300'}`}
+                                        className={`toggle-label block overflow-hidden h-5 rounded-full cursor-pointer ${advancedSearch ? 'bg-primary/20' : 'bg-neutral-300'}`}
                                     ></label>
                                 </div>
                                 <label htmlFor="advancedToggle" className="text-xs font-bold uppercase tracking-wider text-secondary cursor-pointer select-none">
@@ -451,13 +451,13 @@ export default function Dashboard() {
                                 whileTap={{ scale: 0.98 }}
                                 type="submit"
                                 disabled={loading || apiKeyMissing}
-                                className="flex w-full items-center justify-center gap-2 bg-accent border border-accent px-4 py-2.5 text-sm font-bold text-black hover:bg-white hover:text-black transition-all disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider"
+                                className="flex w-full items-center justify-center gap-2 bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-sm hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                             >
                                 {loading ? 'Searching...' : <><Search className="h-4 w-4" /> Start Search</>}
                             </motion.button>
                         </div>
                     </form>
-                    {error && <p role="alert" className="mt-4 text-sm text-red-500 font-bold uppercase border border-red-500/20 bg-red-500/10 p-2 text-center">{error}</p>}
+                    {error && <p role="alert" className="mt-4 text-sm text-red-500 font-bold border border-red-500/20 bg-red-500/10 p-2 text-center rounded-lg">{error}</p>}
                 </div>
             </motion.div>
 
@@ -469,60 +469,60 @@ export default function Dashboard() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
-                        className="border border-border bg-white"
+                        className="border border-gray-200 bg-white rounded-xl shadow-sm overflow-hidden"
                     >
-                        <div className="border-b border-border bg-white px-6 py-4 flex items-center justify-between">
-                            <h3 className="font-bold text-secondary uppercase tracking-wider text-xs">Search Results <span className="text-accent">({results.length})</span></h3>
+                        <div className="border-b border-gray-100 bg-white px-6 py-4 flex items-center justify-between">
+                            <h3 className="font-bold text-secondary text-sm">Search Results <span className="text-primary">({results.length})</span></h3>
                             <div className="flex items-center gap-4">
                                 <button
                                     onClick={handleExportCSV}
-                                    className="flex items-center gap-2 text-xs font-bold text-accent hover:text-secondary transition-colors uppercase tracking-wider border border-accent/20 px-3 py-1 hover:bg-accent hover:text-black"
+                                    className="flex items-center gap-2 text-xs font-bold text-primary hover:text-secondary transition-colors uppercase tracking-wider border border-primary/20 px-3 py-1 rounded-lg hover:bg-primary/10"
                                 >
                                     <Download className="h-3 w-3" /> Export CSV
                                 </button>
                             </div>
                         </div>
                         <div className="overflow-x-auto">
-                            <table className="min-w-full divide-y divide-border">
-                                <thead className="bg-white">
+                            <table className="min-w-full divide-y divide-gray-100">
+                                <thead className="bg-gray-50/50">
                                     <tr>
-                                        <th scope="col" className="px-6 py-4 text-left text-[10px] font-bold text-muted uppercase tracking-widest">Channel</th>
-                                        <th scope="col" className="px-6 py-4 text-left text-[10px] font-bold text-muted uppercase tracking-widest">Subscribers</th>
-                                        <th scope="col" className="px-6 py-4 text-left text-[10px] font-bold text-muted uppercase tracking-widest">Videos</th>
-                                        <th scope="col" className="px-6 py-4 text-left text-[10px] font-bold text-muted uppercase tracking-widest">Country</th>
+                                        <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Channel</th>
+                                        <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Subscribers</th>
+                                        <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Videos</th>
+                                        <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Country</th>
                                         <th scope="col" className="relative px-6 py-4"><span className="sr-only">Actions</span></th>
                                     </tr>
                                 </thead>
-                                <tbody className="bg-white divide-y divide-border font-mono">
+                                <tbody className="bg-white divide-y divide-gray-100">
                                     {results.map((r, index) => (
                                         <motion.tr
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: index * 0.05 }}
                                             key={r.id}
-                                            className="hover:bg-accent/5 transition-colors group"
+                                            className="hover:bg-slate-50 transition-colors group"
                                         >
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 <div className="flex items-center">
                                                     <div className="h-10 w-10 flex-shrink-0">
-                                                        <img className="h-10 w-10 rounded-none object-cover border border-border group-hover:border-accent transition-colors" src={r.thumbnailUrl} alt="" />
+                                                        <img className="h-10 w-10 rounded-lg object-cover border border-gray-100 group-hover:border-primary/20 transition-colors" src={r.thumbnailUrl} alt="" />
                                                     </div>
                                                     <div className="ml-4">
-                                                        <div className="text-sm font-bold text-secondary uppercase group-hover:text-accent transition-colors">
+                                                        <div className="text-sm font-bold text-slate-800 group-hover:text-primary transition-colors">
                                                             {r.title}
                                                         </div>
                                                         <div className="text-xs text-muted truncate max-w-xs">{r.description?.slice(0, 50)}{r.description?.length > 50 ? '...' : ''}</div>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-xs text-secondary">
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
                                                 {parseInt(r.statistics?.subscriberCount || '0').toLocaleString()}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-xs text-neutral-400">
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-400">
                                                 {parseInt(r.statistics?.videoCount || '0').toLocaleString()}
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap">
-                                                <span className="inline-flex items-center border border-border bg-white px-2 py-0.5 text-[10px] font-bold text-neutral-400 uppercase">
+                                                <span className="inline-flex items-center border border-gray-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-500 rounded">
                                                     {r.country || 'N/A'}
                                                 </span>
                                             </td>
@@ -531,7 +531,7 @@ export default function Dashboard() {
                                                     href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="text-accent hover:text-secondary inline-flex items-center gap-1 uppercase tracking-wider"
+                                                    className="text-primary hover:text-secondary inline-flex items-center gap-1 uppercase tracking-wider"
                                                     aria-label={`View channel ${r.title} on YouTube`}
                                                 >
                                                     View <ArrowRight className="h-3 w-3" />
