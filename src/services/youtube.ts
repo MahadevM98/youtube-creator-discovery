@@ -17,8 +17,9 @@ export interface YouTubeChannel {
 
 export interface SearchFilters {
     q: string;
-    relevanceLanguage?: string; // roughly country? or regionCode
+    relevanceLanguage?: string; // ISO 639-1 two-letter language code
     regionCode?: string; // ISO 3166-1 alpha-2
+    order?: 'date' | 'rating' | 'relevance' | 'title' | 'videoCount' | 'viewCount';
     minSubs?: number;
     maxSubs?: number;
     maxResults?: number;
@@ -67,6 +68,14 @@ export class YouTubeService {
 
             if (filters.regionCode) {
                 searchUrl.searchParams.append('regionCode', filters.regionCode);
+            }
+
+            if (filters.relevanceLanguage) {
+                searchUrl.searchParams.append('relevanceLanguage', filters.relevanceLanguage);
+            }
+
+            if (filters.order) {
+                searchUrl.searchParams.append('order', filters.order);
             }
 
             const searchRes = await fetch(searchUrl.toString());
