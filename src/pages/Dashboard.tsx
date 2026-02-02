@@ -5,6 +5,7 @@ import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { Link } from 'react-router-dom';
 import { YouTubeService, type SearchFilters } from '../services/youtube';
 import { countries, regions } from '../data/countries';
+import { languages } from '../data/languages';
 import { supabase } from '../lib/supabase';
 import { Search, AlertCircle, TrendingUp, ArrowRight, Download } from 'lucide-react';
 import Papa from 'papaparse';
@@ -49,6 +50,8 @@ export default function Dashboard() {
     // Search State
     const [keywords, setKeywords] = useState('');
     const [country, setCountry] = useState('US');
+    const [language, setLanguage] = useState('');
+    const [sortBy, setSortBy] = useState<string>('relevance');
     const [maxResults, setMaxResults] = useState<number>(50);
     const [minSubs, setMinSubs] = useState<number | ''>('');
     const [maxSubs, setMaxSubs] = useState<number | ''>('');
@@ -103,6 +106,8 @@ export default function Dashboard() {
             const filters: SearchFilters = {
                 q: query,
                 regionCode: apiRegionCode,
+                relevanceLanguage: language || undefined,
+                order: sortBy as any,
                 minSubs: minSubs === '' ? undefined : Number(minSubs),
                 maxSubs: maxSubs === '' ? undefined : Number(maxSubs),
                 maxResults: maxResults,
@@ -255,6 +260,44 @@ export default function Dashboard() {
                                     <optgroup label="Countries">
                                         {countries.map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
                                     </optgroup>
+                                </select>
+                                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-muted">
+                                    <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Language</label>
+                            <div className="relative mt-2">
+                                <select
+                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    value={language}
+                                    onChange={(e) => setLanguage(e.target.value)}
+                                >
+                                    <option value="">All Languages</option>
+                                    {languages.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
+                                </select>
+                                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-muted">
+                                    <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2">Sort By</label>
+                            <div className="relative mt-2">
+                                <select
+                                    className="block w-full bg-white border border-border py-2.5 px-4 text-secondary shadow-sm appearance-none focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm font-mono"
+                                    value={sortBy}
+                                    onChange={(e) => setSortBy(e.target.value)}
+                                >
+                                    <option value="relevance">Relevance</option>
+                                    <option value="date">Upload Date</option>
+                                    <option value="viewCount">View Count</option>
+                                    <option value="videoCount">Video Count</option>
+                                    <option value="rating">Rating</option>
+                                    <option value="title">Title</option>
                                 </select>
                                 <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-muted">
                                     <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
