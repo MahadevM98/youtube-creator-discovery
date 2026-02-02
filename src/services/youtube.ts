@@ -39,6 +39,7 @@ export class YouTubeService {
         if (!this.apiKey) throw new Error('API Key is required');
 
         const targetResults = filters.maxResults || 50;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         let videoItems: any[] = [];
         let nextPageToken: string | undefined = undefined;
 
@@ -103,6 +104,7 @@ export class YouTubeService {
         if (videoItems.length === 0) return [];
 
         // Extract unique Channel IDs from the video results
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const channelIds = Array.from(new Set(videoItems.map((item: any) => item.snippet.channelId)));
 
         // Optimization: YouTube 'channels' endpoint allows max 50 IDs.
@@ -112,7 +114,7 @@ export class YouTubeService {
             headerChunks.push(channelIds.slice(i, i + 50));
         }
 
-        let allChannels: YouTubeChannel[] = [];
+        const allChannels: YouTubeChannel[] = [];
 
         for (const chunk of headerChunks) {
             const channelsUrl = new URL(`${this.baseUrl}/channels`);
@@ -127,6 +129,7 @@ export class YouTubeService {
                 throw new Error(channelsData.error?.message || 'YouTube Channels API Error');
             }
 
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const chunkChannels = channelsData.items.map((item: any) => ({
                 id: item.id,
                 title: item.snippet.title,
@@ -138,7 +141,7 @@ export class YouTubeService {
                 statistics: item.statistics
             }));
 
-            allChannels = [...allChannels, ...chunkChannels];
+            allChannels.push(...chunkChannels);
         }
 
         let channels = allChannels;
