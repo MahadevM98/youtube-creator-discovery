@@ -38,9 +38,12 @@ export default function PricingPage() {
                     <div className="max-w-lg mx-auto rounded-3xl border border-border bg-white shadow-xl overflow-hidden">
                         <div className="p-8 sm:p-10 bg-secondary text-white text-center">
                             <h2 className="text-xl font-bold uppercase tracking-wider text-primary">Professional</h2>
-                            <div className="mt-4 flex items-baseline justify-center gap-1">
-                                <span className="text-5xl font-bold tracking-tight">$19</span>
-                                <span className="text-sm font-medium text-slate-400">/ MONTH</span>
+                            <div className="mt-4 flex flex-col items-center justify-center">
+                                <div className="flex items-baseline gap-1">
+                                    <span className="text-5xl font-bold tracking-tight">$49</span>
+                                    <span className="text-sm font-medium text-slate-400">/ 1st Mo</span>
+                                </div>
+                                <div className="text-sm font-medium text-slate-400 mt-1">then $99/mo</div>
                             </div>
                             <p className="mt-4 text-sm text-slate-300">
                                 Full access to the Mwebs API Search Tool.

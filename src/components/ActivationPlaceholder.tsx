@@ -18,9 +18,12 @@ export default function ActivationPlaceholder() {
                 </p>
 
                 <div className="mt-8 w-full max-w-sm rounded-xl border border-border bg-surface p-6">
-                    <div className="flex items-baseline justify-center gap-1 mb-6">
-                        <span className="text-3xl font-bold text-secondary">$19</span>
-                        <span className="text-xs text-muted font-medium">/ MONTH</span>
+                    <div className="flex flex-col items-center justify-center gap-1 mb-6">
+                        <div className="flex items-baseline gap-1">
+                            <span className="text-3xl font-bold text-secondary">$49</span>
+                            <span className="text-xs text-muted font-medium">/ 1st Mo</span>
+                        </div>
+                        <span className="text-xs text-muted font-medium">then $99/mo</span>
                     </div>
 
                     <div className="space-y-4 text-left">
