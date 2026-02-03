@@ -68,51 +68,7 @@ export default function Dashboard() {
     const [apiKey, setApiKey] = useState('');
     const [apiKeyMissing, setApiKeyMissing] = useState(false);
 
-    const isMockUser = user?.email === 'mock@example.com';
-
-    useEffect(() => {
-        if (isMockUser) {
-            // Inject dummy data for visual verification
-            setResults([
-                {
-                    id: '1',
-                    title: 'Top Tier Tech',
-                    description: 'The best tech reviews on the planet. Covering latest gadgets, software, and future tech.',
-                    customUrl: '@toptiertech',
-                    publishedAt: '2015-01-01T00:00:00Z',
-                    thumbnailUrl: 'https://ui-avatars.com/api/?name=TT&background=F59E0B&color=fff',
-                    country: 'US',
-                    statistics: {
-                        viewCount: '500000000',
-                        subscriberCount: '2500000', // > 1M for Gold styling
-                        videoCount: '1200',
-                        hiddenSubscriberCount: false
-                    }
-                },
-                {
-                    id: '2',
-                    title: 'Creative Vlogs Daily',
-                    description: 'Daily life, travel, and creative inspiration for aspiring creators.',
-                    customUrl: '@creativevlogs',
-                    publishedAt: '2018-05-15T00:00:00Z',
-                    thumbnailUrl: 'https://ui-avatars.com/api/?name=CV&background=8B5CF6&color=fff',
-                    country: 'UK',
-                    statistics: {
-                        viewCount: '500000',
-                        subscriberCount: '85000', // < 1M for Teal/Purple styling
-                        videoCount: '450',
-                        hiddenSubscriberCount: false
-                    }
-                }
-            ]);
-            setApiKeyMissing(false);
-            return;
-        }
-    }, [isMockUser]);
-
     const fetchApiKey = React.useCallback(async () => {
-        if (isMockUser) return;
-
         const { data } = await supabase
             .from('api_keys')
             .select('key_value')
@@ -125,7 +81,7 @@ export default function Dashboard() {
         } else {
             setApiKeyMissing(true);
         }
-    }, [user?.id, isMockUser]);
+    }, [user?.id]);
 
     useEffect(() => {
         if (user) {
@@ -249,11 +205,6 @@ export default function Dashboard() {
 
     const handleSearch = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (isMockUser) {
-            setLoading(true);
-            setTimeout(() => setLoading(false), 500);
-            return;
-        }
         executeSearch();
     };
 
