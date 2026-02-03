@@ -25,6 +25,7 @@ export interface SearchFilters {
     maxSubs?: number;
     maxResults?: number;
     advanced?: boolean;
+    pageToken?: string;
 }
 
 export class YouTubeService {
@@ -35,42 +36,54 @@ export class YouTubeService {
         this.apiKey = apiKey;
     }
 
-    async searchChannels(filters: SearchFilters): Promise<YouTubeChannel[]> {
+    async searchChannels(filters: SearchFilters): Promise<{ channels: YouTubeChannel[], nextPageToken?: string, totalResults?: number }> {
         if (!this.apiKey) throw new Error('API Key is required');
 
         const targetResults = filters.maxResults || 50;
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         let videoItems: any[] = [];
-        let nextPageToken: string | undefined = undefined;
+        let nextTokenToReturn: string | undefined = undefined;
+        let currentLoopToken: string | undefined = filters.pageToken;
+        let totalResultsFound: number | undefined = undefined;
 
-        // "Advanced" search uses video type to find content deep inside videos (more costly, needs deduplication)
-        // "Standard" search uses channel type (faster, cleaner results directly)
-        // If a category is selected, we MUST use 'video' type because 'channel' type doesn't support videoCategoryId
+        // "Advanced" search uses video type to find content deep inside videos
+        // "Standard" search uses channel type
         const isAdvanced = filters.advanced === true || !!filters.videoCategoryId;
         const searchType = isAdvanced ? 'video' : 'channel';
 
-        // Multiplier: Advanced needs ~3x to account for duplicate channels in results. Standard is 1:1.
-        const multiplier = isAdvanced ? 3 : 1;
+        // Multiplier: Advanced needs ~3x to account for duplicate channels.
+        // If we have filters (minSubs/maxSubs), we need to fetch significantly MORE raw items
+        // because client-side filtering will drop many of them.
+        let multiplier = 1;
+        if (isAdvanced) multiplier = 3;
+
+        // If filtering by subs, increase multiplier significantly to ensure we have enough items left after filtering
+        if (filters.minSubs !== undefined || filters.maxSubs !== undefined) {
+            multiplier = Math.max(multiplier, 5);
+        }
+
+        // We fetch enough items to hopefully satisfy "targetResults" after client-side filtering
         const itemsToFetch = targetResults * multiplier;
-        // Cap max fetch to avoid runaway quotas (e.g. max 500 items checked)
-        const safeItemsToFetch = Math.min(itemsToFetch, 500);
+        // Cap max fetch to avoid runaway quotas. Increased cap to 300 to better handle heavy filtering.
+        const safeItemsToFetch = Math.min(itemsToFetch, 300);
 
         const pagesToFetch = Math.ceil(safeItemsToFetch / 50);
 
+        // Fetch loop for this "Page" request
         for (let i = 0; i < pagesToFetch; i++) {
             const searchUrl = new URL(`${this.baseUrl}/search`);
             searchUrl.searchParams.append('part', 'snippet');
             searchUrl.searchParams.append('type', searchType);
             searchUrl.searchParams.append('q', filters.q);
-            searchUrl.searchParams.append('maxResults', '50'); // Max allowed by API per page
+            searchUrl.searchParams.append('maxResults', '50');
             searchUrl.searchParams.append('key', this.apiKey);
 
             if (filters.videoCategoryId) {
                 searchUrl.searchParams.append('videoCategoryId', filters.videoCategoryId);
             }
 
-            if (nextPageToken) {
-                searchUrl.searchParams.append('pageToken', nextPageToken);
+            if (currentLoopToken) {
+                searchUrl.searchParams.append('pageToken', currentLoopToken);
             }
 
             if (filters.regionCode) {
@@ -89,26 +102,33 @@ export class YouTubeService {
             const searchData = await searchRes.json();
 
             if (!searchRes.ok) {
-                // If we hit quota or other error, stop but return what we have so far
                 console.warn('YouTube Search API Warning:', searchData.error?.message);
                 break;
+            }
+
+            // Capture total results from the first successful response
+            if (totalResultsFound === undefined && searchData.pageInfo?.totalResults) {
+                totalResultsFound = searchData.pageInfo.totalResults;
             }
 
             const items = searchData.items || [];
             videoItems = [...videoItems, ...items];
 
-            nextPageToken = searchData.nextPageToken;
-            if (!nextPageToken) break;
+            currentLoopToken = searchData.nextPageToken;
+            nextTokenToReturn = currentLoopToken; // The token for the NEXT batch of user actions
+
+            if (!currentLoopToken) break;
         }
 
-        if (videoItems.length === 0) return [];
+        if (videoItems.length === 0) return { channels: [], totalResults: 0 };
 
-        // Extract unique Channel IDs from the video results
+        // Deduplication & Channel ID extraction
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const channelIds = Array.from(new Set(videoItems.map((item: any) => item.snippet.channelId)));
+        const channelIds = Array.from(new Set(videoItems.map((item: any) => item.snippet.channelId).filter(Boolean)));
+
+        if (channelIds.length === 0) return { channels: [], nextPageToken: nextTokenToReturn, totalResults: totalResultsFound };
 
         // Optimization: YouTube 'channels' endpoint allows max 50 IDs.
-        // We need to chunk the requests if we have more than 50 unique channels.
         const headerChunks = [];
         for (let i = 0; i < channelIds.length; i += 50) {
             headerChunks.push(channelIds.slice(i, i + 50));
@@ -158,12 +178,14 @@ export class YouTubeService {
             });
         }
 
-        // 4. Limit to requested max results
+        // 4. Limit to requested max results - BUT try not to over-prune if we just fetched exactly what was needed
+        // Since we are paginating, we generally want to return everything we found in this batch that matches criteria.
+        // However, we want to respect 'targetResults' per visual page.
         if (channels.length > targetResults) {
             channels = channels.slice(0, targetResults);
         }
 
-        return channels;
+        return { channels, nextPageToken: nextTokenToReturn, totalResults: totalResultsFound };
     }
 
 }

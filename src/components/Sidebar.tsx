@@ -38,6 +38,7 @@ export default function Sidebar() {
                     <NavLink
                         key={item.name}
                         to={item.to}
+                        end={item.to === '/dashboard'}
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors rounded-lg mb-1 ${isActive
                                 ? 'bg-orange-50 text-orange-600 border border-orange-200'

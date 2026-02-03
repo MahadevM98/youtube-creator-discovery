@@ -3,13 +3,14 @@ import { useAuth } from '../contexts/AuthContext';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { Link } from 'react-router-dom';
 import { YouTubeService, type SearchFilters } from '../services/youtube';
-import { countries, regions } from '../data/countries';
+import { countries } from '../data/countries';
 import { languages } from '../data/languages';
 import { categories } from '../data/categories';
 import { supabase } from '../lib/supabase';
 import { sanitizeForCsv } from '../lib/security';
 import { Search, AlertCircle, TrendingUp, ArrowRight, Download, Video, Users } from 'lucide-react';
 import Papa from 'papaparse';
+import { MultiSelect } from '../components/MultiSelect';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ChannelResult {
@@ -50,7 +51,7 @@ export default function Dashboard() {
 
     // Search State
     const [keywords, setKeywords] = useState('');
-    const [country, setCountry] = useState('US');
+    const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
     const [language, setLanguage] = useState('');
     const [category, setCategory] = useState('');
     const [sortBy, setSortBy] = useState<string>('relevance');
@@ -58,6 +59,8 @@ export default function Dashboard() {
     const [minSubs, setMinSubs] = useState<number | ''>('');
     const [maxSubs, setMaxSubs] = useState<number | ''>('');
     const [advancedSearch, setAdvancedSearch] = useState(false);
+
+    // Strict Mode: No user-facing pagination state needed
 
     const [loading, setLoading] = useState(false);
     const [results, setResults] = useState<ChannelResult[]>([]);
@@ -130,15 +133,7 @@ export default function Dashboard() {
         }
     }, [user, fetchApiKey]);
 
-    const handleSearch = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (isMockUser) {
-             // Mock search behavior
-             setLoading(true);
-             setTimeout(() => setLoading(false), 500);
-             return;
-        }
-
+    const executeSearch = async () => {
         if (!apiKey) {
             setError('Please add your YouTube API Key in settings first.');
             return;
@@ -152,45 +147,61 @@ export default function Dashboard() {
             const kwList = keywords.split(',').map(k => k.trim()).filter(k => k);
             const query = kwList.join('|');
 
-            const isRegion = country.startsWith('REGION_');
-            const regionObj = isRegion ? regions.find(r => r.code === country) : null;
-            const apiRegionCode = (country === 'ALL' || isRegion) ? undefined : country;
+            const apiRegionCode = selectedCountries.length > 0 ? selectedCountries[0] : undefined;
 
-            const filters: SearchFilters = {
-                q: query,
-                regionCode: apiRegionCode,
-                relevanceLanguage: language || undefined,
-                videoCategoryId: category || undefined,
-                order: sortBy as SearchFilters['order'],
-                minSubs: minSubs === '' ? undefined : Number(minSubs),
-                maxSubs: maxSubs === '' ? undefined : Number(maxSubs),
-                maxResults: maxResults,
-                advanced: advancedSearch
-            };
+            let allResults: ChannelResult[] = [];
+            let nextPageToken: string | undefined = undefined;
+            let pageCount = 0;
+            const MAX_PAGES_TO_SCAN = 10; // Safety break
 
-            let data = await service.searchChannels(filters);
+            // Loop until we have enough results or run out of pages
+            while (allResults.length < maxResults && pageCount < MAX_PAGES_TO_SCAN) {
+                const filters: SearchFilters = {
+                    q: query,
+                    regionCode: apiRegionCode,
+                    relevanceLanguage: language || undefined,
+                    videoCategoryId: category || undefined,
+                    order: sortBy as SearchFilters['order'],
+                    minSubs: minSubs === '' ? undefined : Number(minSubs),
+                    maxSubs: maxSubs === '' ? undefined : Number(maxSubs),
+                    maxResults: 50, // Fetch in chunks of 50
+                    advanced: advancedSearch,
+                    pageToken: nextPageToken
+                };
 
-            if (country && country !== 'ALL') {
-                if (isRegion && regionObj) {
-                    data = data.filter(ch => ch.country && regionObj.countries.includes(ch.country));
-                } else if (!isRegion) {
-                    data = data.filter(ch => ch.country === country);
+                const response = await service.searchChannels(filters);
+                let batch = response.channels;
+
+                // Client-side strict filtering for Countries
+                if (selectedCountries.length > 0) {
+                    batch = batch.filter(ch => ch.country && selectedCountries.includes(ch.country));
                 }
+
+                // Append distinctive results
+                const existingIds = new Set(allResults.map(r => r.id));
+                const newItems = batch.filter(ch => !existingIds.has(ch.id));
+
+                allResults = [...allResults, ...newItems];
+                nextPageToken = response.nextPageToken;
+                pageCount++;
+
+                if (!nextPageToken) break; // No more data from YouTube
             }
 
-            setResults(data);
+            // Truncate to exact maxResults
+            const finalResults = allResults.slice(0, maxResults);
+            setResults(finalResults);
 
-            if (data.length === 0) {
+            if (finalResults.length === 0) {
                 setError('No channels found matching criteria.');
             } else if (user) {
-                // Save search history
                 try {
                     const { data: searchData, error: searchError } = await supabase
                         .from('searches')
                         .insert({
                             user_id: user.id,
                             keywords: kwList,
-                            country: apiRegionCode || 'ALL',
+                            country: selectedCountries.join(',') || 'ALL',
                             min_subs: minSubs === '' ? null : Number(minSubs),
                             max_subs: maxSubs === '' ? null : Number(maxSubs),
                             language: language || null,
@@ -202,7 +213,7 @@ export default function Dashboard() {
                     if (searchError) throw searchError;
 
                     if (searchData) {
-                        const resultsToInsert = data.map(ch => ({
+                        const resultsToInsert = finalResults.map(ch => ({
                             search_id: searchData.id,
                             user_id: user.id,
                             channel_name: ch.title,
@@ -222,7 +233,6 @@ export default function Dashboard() {
                     }
                 } catch (err) {
                     console.error('Failed to save search history:', err);
-                    // Don't block UI on history save error
                 }
             }
         } catch (err: unknown) {
@@ -236,6 +246,17 @@ export default function Dashboard() {
             setLoading(false);
         }
     };
+
+    const handleSearch = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (isMockUser) {
+            setLoading(true);
+            setTimeout(() => setLoading(false), 500);
+            return;
+        }
+        executeSearch();
+    };
+
 
     const handleExportCSV = () => {
         if (results.length === 0) return;
@@ -334,7 +355,7 @@ export default function Dashboard() {
                 <div className="glass-panel p-6 rounded-xl">
                     <form onSubmit={handleSearch} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-end">
                         <div className="lg:col-span-2">
-                            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Keywords (max 7)</label>
+                            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Keywords (max 7) <span className="text-red-500">*</span></label>
                             <input
                                 type="text"
                                 className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
@@ -346,25 +367,17 @@ export default function Dashboard() {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Country / Region</label>
-                            <div className="relative mt-2">
-                                <select
-                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-sm bg-white"
-                                    value={country}
-                                    onChange={(e) => setCountry(e.target.value)}
-                                >
-                                    <option className="bg-white text-slate-900" value="ALL">All Countries</option>
-                                    <optgroup className="bg-white text-slate-500" label="Regions">
-                                        {regions.map(r => <option className="bg-white text-slate-900" key={r.code} value={r.code}>{r.name}</option>)}
-                                    </optgroup>
-                                    <optgroup className="bg-white text-slate-500" label="Countries">
-                                        {countries.map(c => <option className="bg-white text-slate-900" key={c.code} value={c.code}>{c.name}</option>)}
-                                    </optgroup>
-                                </select>
-                                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
-                                    <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
-                                </div>
-                            </div>
+                            {/* MultiSelect handles strict country filtering */}
+                            <MultiSelect
+                                label="Countries"
+                                options={[
+                                    // Use regions as groups? For now just use countries list for strict selection
+                                    ...countries.map(c => ({ label: c.name, value: c.code }))
+                                ]}
+                                value={selectedCountries}
+                                onChange={setSelectedCountries}
+                                placeholder="Any Country"
+                            />
                         </div>
 
                         <div>
@@ -528,7 +541,9 @@ export default function Dashboard() {
                         className="glass-panel rounded-xl overflow-hidden"
                     >
                         <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center justify-between">
-                            <h3 className="font-bold text-slate-900 text-sm">Search Results <span className="text-primary">({results.length})</span></h3>
+                            <h3 className="font-bold text-slate-900 text-sm">
+                                Search Results <span className="text-primary">({results.length})</span>
+                            </h3>
                             <div className="flex items-center gap-4">
                                 <button
                                     onClick={handleExportCSV}
@@ -611,6 +626,8 @@ export default function Dashboard() {
                     </motion.div>
                 )}
             </AnimatePresence>
+
+            {/* Pagination Controls */}
         </motion.div>
     );
 }
