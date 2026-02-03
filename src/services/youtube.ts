@@ -26,6 +26,7 @@ export interface SearchFilters {
     maxResults?: number;
     advanced?: boolean;
     pageToken?: string;
+    mode?: 'broad' | 'specific';
 }
 
 export class YouTubeService {
@@ -40,8 +41,7 @@ export class YouTubeService {
         if (!this.apiKey) throw new Error('API Key is required');
 
         const targetResults = filters.maxResults || 50;
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        let videoItems: any[] = [];
+        let collectedChannels: YouTubeChannel[] = [];
         let nextTokenToReturn: string | undefined = undefined;
         let currentLoopToken: string | undefined = filters.pageToken;
         let totalResultsFound: number | undefined = undefined;
@@ -51,32 +51,38 @@ export class YouTubeService {
         const isAdvanced = filters.advanced === true || !!filters.videoCategoryId;
         const searchType = isAdvanced ? 'video' : 'channel';
 
-        // Multiplier: Advanced needs ~3x to account for duplicate channels.
-        // If we have filters (minSubs/maxSubs), we need to fetch significantly MORE raw items
-        // because client-side filtering will drop many of them.
-        let multiplier = 1;
-        if (isAdvanced) multiplier = 3;
+        // Strict Deduplication Set for this session
+        const seenChannelIds = new Set<string>();
 
-        // If filtering by subs, increase multiplier significantly to ensure we have enough items left after filtering
-        if (filters.minSubs !== undefined || filters.maxSubs !== undefined) {
-            multiplier = Math.max(multiplier, 5);
-        }
+        // Max Loops Safety: Prevent infinite loops if filters are too strict.
+        // We allow up to 5 batches to try and fill the requested quota.
+        const MAX_BATCHES = 5;
+        let batchesRun = 0;
 
-        // We fetch enough items to hopefully satisfy "targetResults" after client-side filtering
-        const itemsToFetch = targetResults * multiplier;
-        // Cap max fetch to avoid runaway quotas. Increased cap to 300 to better handle heavy filtering.
-        const safeItemsToFetch = Math.min(itemsToFetch, 300);
+        while (collectedChannels.length < targetResults && batchesRun < MAX_BATCHES) {
+            batchesRun++;
 
-        const pagesToFetch = Math.ceil(safeItemsToFetch / 50);
-
-        // Fetch loop for this "Page" request
-        for (let i = 0; i < pagesToFetch; i++) {
             const searchUrl = new URL(`${this.baseUrl}/search`);
             searchUrl.searchParams.append('part', 'snippet');
             searchUrl.searchParams.append('type', searchType);
-            searchUrl.searchParams.append('q', filters.q);
-            searchUrl.searchParams.append('maxResults', '50');
+            searchUrl.searchParams.append('maxResults', '50'); // Always fetch max per batch
             searchUrl.searchParams.append('key', this.apiKey);
+
+            // Query Construction based on Mode
+            let query = filters.q;
+            if (filters.mode === 'specific') {
+                // Specific: "tech uk" -> YouTube finds items with BOTH (implied AND)
+                // We ensure no commas, just spaces
+                query = filters.q.replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+            } else {
+                // Broad: "tech|uk" -> YouTube finds items with EITHER
+                // Existing logic usually passed "tech|uk" directly, but let's ensure it
+                 if (!query.includes('|') && query.includes(',')) {
+                     query = query.split(',').map(s => s.trim()).join('|');
+                 }
+            }
+            searchUrl.searchParams.append('q', query);
+
 
             if (filters.videoCategoryId) {
                 searchUrl.searchParams.append('videoCategoryId', filters.videoCategoryId);
@@ -103,7 +109,7 @@ export class YouTubeService {
 
             if (!searchRes.ok) {
                 console.warn('YouTube Search API Warning:', searchData.error?.message);
-                break;
+                break; // Stop if API errors
             }
 
             // Capture total results from the first successful response
@@ -112,31 +118,63 @@ export class YouTubeService {
             }
 
             const items = searchData.items || [];
-            videoItems = [...videoItems, ...items];
+            if (items.length === 0) break; // No more results from YouTube
 
             currentLoopToken = searchData.nextPageToken;
-            nextTokenToReturn = currentLoopToken; // The token for the NEXT batch of user actions
+            nextTokenToReturn = currentLoopToken; // Store specifically for the return value
 
-            if (!currentLoopToken) break;
+            // Extract IDs and Deduplicate immediately
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const batchChannelIds = items.map((item: any) => item.snippet.channelId).filter((id: string) => {
+                if (!id) return false;
+                if (seenChannelIds.has(id)) return false; // Duplicate
+                seenChannelIds.add(id);
+                return true;
+            });
+
+            if (batchChannelIds.length === 0) {
+                 if (!currentLoopToken) break;
+                 continue; // All duplicates, try next page
+            }
+
+            // Fetch Details for this batch
+            const channels = await this.fetchChannelDetails(batchChannelIds);
+
+            // Filter by Subscribers
+            const filteredChannels = channels.filter(ch => {
+                const subs = parseInt(ch.statistics?.subscriberCount || '0', 10);
+                if (ch.statistics?.hiddenSubscriberCount) return false;
+
+                if (filters.minSubs !== undefined && subs < filters.minSubs) return false;
+                if (filters.maxSubs !== undefined && subs > filters.maxSubs) return false;
+                return true;
+            });
+
+            collectedChannels = [...collectedChannels, ...filteredChannels];
+
+            if (!currentLoopToken) break; // End of results
         }
 
-        if (videoItems.length === 0) return { channels: [], totalResults: 0 };
-
-        // Deduplication & Channel ID extraction
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const channelIds = Array.from(new Set(videoItems.map((item: any) => item.snippet.channelId).filter(Boolean)));
-
-        if (channelIds.length === 0) return { channels: [], nextPageToken: nextTokenToReturn, totalResults: totalResultsFound };
-
-        // Optimization: YouTube 'channels' endpoint allows max 50 IDs.
-        const headerChunks = [];
-        for (let i = 0; i < channelIds.length; i += 50) {
-            headerChunks.push(channelIds.slice(i, i + 50));
+        // Final trimming to exact request size if we went over
+        if (collectedChannels.length > targetResults) {
+            collectedChannels = collectedChannels.slice(0, targetResults);
         }
+
+        return { channels: collectedChannels, nextPageToken: nextTokenToReturn, totalResults: totalResultsFound };
+    }
+
+    private async fetchChannelDetails(channelIds: string[]): Promise<YouTubeChannel[]> {
+        if (channelIds.length === 0) return [];
 
         const allChannels: YouTubeChannel[] = [];
 
-        for (const chunk of headerChunks) {
+        // Chunk into 50s (max allowed by channels endpoint)
+        const chunks = [];
+        for (let i = 0; i < channelIds.length; i += 50) {
+            chunks.push(channelIds.slice(i, i + 50));
+        }
+
+        for (const chunk of chunks) {
             const channelsUrl = new URL(`${this.baseUrl}/channels`);
             channelsUrl.searchParams.append('part', 'snippet,statistics');
             channelsUrl.searchParams.append('id', chunk.join(','));
@@ -146,11 +184,12 @@ export class YouTubeService {
             const channelsData = await channelsRes.json();
 
             if (!channelsRes.ok) {
-                throw new Error(channelsData.error?.message || 'YouTube Channels API Error');
+               console.error('YouTube Channels API Error:', channelsData.error?.message);
+               continue;
             }
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const chunkChannels = channelsData.items.map((item: any) => ({
+            const chunkChannels = (channelsData.items || []).map((item: any) => ({
                 id: item.id,
                 title: item.snippet.title,
                 description: item.snippet.description,
@@ -164,28 +203,7 @@ export class YouTubeService {
             allChannels.push(...chunkChannels);
         }
 
-        let channels = allChannels;
-
-        // 3. Filter by subscribers
-        if (filters.minSubs !== undefined || filters.maxSubs !== undefined) {
-            channels = channels.filter(ch => {
-                const subs = parseInt(ch.statistics?.subscriberCount || '0', 10);
-                if (ch.statistics?.hiddenSubscriberCount) return false;
-
-                if (filters.minSubs !== undefined && subs < filters.minSubs) return false;
-                if (filters.maxSubs !== undefined && subs > filters.maxSubs) return false;
-                return true;
-            });
-        }
-
-        // 4. Limit to requested max results - BUT try not to over-prune if we just fetched exactly what was needed
-        // Since we are paginating, we generally want to return everything we found in this batch that matches criteria.
-        // However, we want to respect 'targetResults' per visual page.
-        if (channels.length > targetResults) {
-            channels = channels.slice(0, targetResults);
-        }
-
-        return { channels, nextPageToken: nextTokenToReturn, totalResults: totalResultsFound };
+        return allChannels;
     }
 
 }

@@ -8,7 +8,7 @@ import { languages } from '../data/languages';
 import { categories } from '../data/categories';
 import { supabase } from '../lib/supabase';
 import { sanitizeForCsv } from '../lib/security';
-import { Search, AlertCircle, TrendingUp, ArrowRight, Download, Video, Users } from 'lucide-react';
+import { Search, AlertCircle, TrendingUp, ArrowRight, Download, Video, Users, Info } from 'lucide-react';
 import Papa from 'papaparse';
 import { MultiSelect } from '../components/MultiSelect';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -60,10 +60,15 @@ export default function Dashboard() {
     const [maxSubs, setMaxSubs] = useState<number | ''>('');
     const [advancedSearch, setAdvancedSearch] = useState(false);
 
+    // New Toggles
+    const [searchMode, setSearchMode] = useState<'specific' | 'broad'>('specific');
+    const [hideSaved, setHideSaved] = useState(false);
+
     // Strict Mode: No user-facing pagination state needed
 
     const [loading, setLoading] = useState(false);
     const [results, setResults] = useState<ChannelResult[]>([]);
+    const [hiddenCount, setHiddenCount] = useState(0);
     const [error, setError] = useState('');
     const [apiKey, setApiKey] = useState('');
     const [apiKeyMissing, setApiKeyMissing] = useState(false);
@@ -141,61 +146,86 @@ export default function Dashboard() {
         setLoading(true);
         setError('');
         setResults([]);
+        setHiddenCount(0);
 
         try {
             const service = new YouTubeService(apiKey);
-            const kwList = keywords.split(',').map(k => k.trim()).filter(k => k);
-            const query = kwList.join('|');
+
+            // Step 1: Prepare "Hide Saved" set if enabled
+            const savedChannelIds = new Set<string>();
+            if (hideSaved && user) {
+                // Fetch ALL saved channels for this user to check against
+                // Note: For huge datasets, this might need optimization (e.g. bloom filter or backend check),
+                // but for this scale, fetching IDs is acceptable.
+                const { data: savedData, error: savedError } = await supabase
+                    .from('search_results')
+                    .select('channel_url')
+                    .eq('user_id', user.id);
+
+                if (!savedError && savedData) {
+                    savedData.forEach(row => {
+                         // extract ID from URL if possible, or we might need to store ID directly.
+                         // Assuming channel_url format: https://www.youtube.com/channel/UC... or /@handle
+                         // The safest bet is strictly checking channel IDs if we stored them.
+                         // Current DB schema stores `channel_url`.
+                         // Let's try to extract ID if it's in the standard format, otherwise this feature is limited.
+                         const url = row.channel_url;
+                         if (url.includes('/channel/')) {
+                             const id = url.split('/channel/')[1].split('/')[0];
+                             savedChannelIds.add(id);
+                         } else if (url.includes('/@')) {
+                             // Handles are harder to match against IDs returned by search API without extra calls.
+                             // We will only strictly filter by ID for now.
+                             const handle = '@' + url.split('/@')[1].split('/')[0];
+                             savedChannelIds.add(handle); // We can check customUrl too
+                         }
+                    });
+                }
+            }
 
             const apiRegionCode = selectedCountries.length > 0 ? selectedCountries[0] : undefined;
 
-            let allResults: ChannelResult[] = [];
-            let nextPageToken: string | undefined = undefined;
-            let pageCount = 0;
-            const MAX_PAGES_TO_SCAN = 10; // Safety break
+            const filters: SearchFilters = {
+                q: keywords, // Service now handles splitting/joining based on mode
+                regionCode: apiRegionCode,
+                relevanceLanguage: language || undefined,
+                videoCategoryId: category || undefined,
+                order: sortBy as SearchFilters['order'],
+                minSubs: minSubs === '' ? undefined : Number(minSubs),
+                maxSubs: maxSubs === '' ? undefined : Number(maxSubs),
+                maxResults: maxResults,
+                advanced: advancedSearch,
+                mode: searchMode
+            };
 
-            // Loop until we have enough results or run out of pages
-            while (allResults.length < maxResults && pageCount < MAX_PAGES_TO_SCAN) {
-                const filters: SearchFilters = {
-                    q: query,
-                    regionCode: apiRegionCode,
-                    relevanceLanguage: language || undefined,
-                    videoCategoryId: category || undefined,
-                    order: sortBy as SearchFilters['order'],
-                    minSubs: minSubs === '' ? undefined : Number(minSubs),
-                    maxSubs: maxSubs === '' ? undefined : Number(maxSubs),
-                    maxResults: 50, // Fetch in chunks of 50
-                    advanced: advancedSearch,
-                    pageToken: nextPageToken
-                };
+            // Step 2: Execute Search (Service handles the loop to get 'maxResults')
+            const response = await service.searchChannels(filters);
+            let finalResults = response.channels;
 
-                const response = await service.searchChannels(filters);
-                let batch = response.channels;
-
-                // Client-side strict filtering for Countries
-                if (selectedCountries.length > 0) {
-                    batch = batch.filter(ch => ch.country && selectedCountries.includes(ch.country));
-                }
-
-                // Append distinctive results
-                const existingIds = new Set(allResults.map(r => r.id));
-                const newItems = batch.filter(ch => !existingIds.has(ch.id));
-
-                allResults = [...allResults, ...newItems];
-                nextPageToken = response.nextPageToken;
-                pageCount++;
-
-                if (!nextPageToken) break; // No more data from YouTube
+            // Client-side strict filtering for Countries
+            if (selectedCountries.length > 0) {
+                finalResults = finalResults.filter(ch => ch.country && selectedCountries.includes(ch.country));
             }
 
-            // Truncate to exact maxResults
-            const finalResults = allResults.slice(0, maxResults);
+            // Step 3: Hide Saved Channels
+            if (hideSaved && savedChannelIds.size > 0) {
+                const initialCount = finalResults.length;
+                finalResults = finalResults.filter(ch => {
+                    if (savedChannelIds.has(ch.id)) return false;
+                    if (ch.customUrl && savedChannelIds.has(ch.customUrl)) return false;
+                    return true;
+                });
+                const droppedCount = initialCount - finalResults.length;
+                setHiddenCount(droppedCount);
+            }
+
             setResults(finalResults);
 
             if (finalResults.length === 0) {
                 setError('No channels found matching criteria.');
             } else if (user) {
                 try {
+                    const kwList = keywords.split(/,| /).map(k => k.trim()).filter(k => k); // approximate keyword list
                     const { data: searchData, error: searchError } = await supabase
                         .from('searches')
                         .insert({
@@ -321,10 +351,10 @@ export default function Dashboard() {
                             Search Tips
                         </h3>
                         <p className="text-sm text-slate-600 max-w-2xl">
-                            <strong>Keywords:</strong> Enter multiple keywords separated by commas (e.g., <span className="font-mono bg-slate-100 px-1 rounded border border-slate-200 text-slate-700">tech, vlog, review</span>). The system will find channels matching <strong>ANY</strong> of these terms.
+                            <strong>Keywords:</strong> Enter multiple keywords. Use <strong>"Specific Match"</strong> to find channels matching ALL words. Use <strong>"Broad Match"</strong> to find ANY of them.
                         </p>
                         <p className="text-xs text-slate-500 mt-2">
-                            Results are retrieved directly from YouTube API V3. No database storage.
+                            Results are retrieved directly from YouTube API V3.
                         </p>
                     </div>
                 </div>
@@ -355,7 +385,7 @@ export default function Dashboard() {
                 <div className="glass-panel p-6 rounded-xl">
                     <form onSubmit={handleSearch} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-end">
                         <div className="lg:col-span-2">
-                            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Keywords (max 7) <span className="text-red-500">*</span></label>
+                            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Keywords <span className="text-red-500">*</span></label>
                             <input
                                 type="text"
                                 className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
@@ -474,7 +504,63 @@ export default function Dashboard() {
                             </div>
                         </div>
 
-                        <div className="lg:col-span-2 space-y-3">
+                        <div className="lg:col-span-2 space-y-4">
+                            {/* Search Logic Toggles */}
+                             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-4">
+
+                                {/* Match Mode */}
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2">
+                                        <Info className="h-4 w-4 text-slate-400" />
+                                        <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Match Mode</label>
+                                    </div>
+                                    <div className="flex items-center gap-2 bg-white rounded-lg p-1 border border-slate-200">
+                                        <button
+                                            type="button"
+                                            onClick={() => setSearchMode('specific')}
+                                            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${searchMode === 'specific' ? 'bg-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+                                        >
+                                            Specific (AND)
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setSearchMode('broad')}
+                                            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${searchMode === 'broad' ? 'bg-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+                                        >
+                                            Broad (OR)
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {/* Hide Saved */}
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2">
+                                        <div className="group relative flex items-center">
+                                            <AlertCircle className="h-4 w-4 text-orange-500 cursor-help" />
+                                            <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-white text-[10px] rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                                                Checking this will filter out any channels you have previously saved to the database.
+                                            </div>
+                                        </div>
+                                        <label htmlFor="hideSaved" className="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer">Hide Previously Saved</label>
+                                    </div>
+                                    <div className="relative inline-block w-10 h-5 align-middle select-none transition duration-200 ease-in">
+                                        <input
+                                            type="checkbox"
+                                            id="hideSaved"
+                                            className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-slate-300 appearance-none cursor-pointer checked:right-0 checked:border-primary checked:bg-primary focus:outline-none"
+                                            style={{ right: hideSaved ? '0' : 'auto', left: hideSaved ? 'auto' : '0' }}
+                                            checked={hideSaved}
+                                            onChange={(e) => setHideSaved(e.target.checked)}
+                                        />
+                                        <label
+                                            htmlFor="hideSaved"
+                                            className={`toggle-label block overflow-hidden h-5 rounded-full cursor-pointer ${hideSaved ? 'bg-orange-100' : 'bg-slate-200'}`}
+                                        ></label>
+                                    </div>
+                                </div>
+
+                            </div>
+
                             <div className="flex items-center gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
                                 <div className="relative inline-block w-10 h-5 align-middle select-none transition duration-200 ease-in">
                                     <input
@@ -541,9 +627,16 @@ export default function Dashboard() {
                         className="glass-panel rounded-xl overflow-hidden"
                     >
                         <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center justify-between">
-                            <h3 className="font-bold text-slate-900 text-sm">
-                                Search Results <span className="text-primary">({results.length})</span>
-                            </h3>
+                            <div>
+                                <h3 className="font-bold text-slate-900 text-sm">
+                                    Search Results <span className="text-primary">({results.length})</span>
+                                </h3>
+                                {hiddenCount > 0 && (
+                                    <p className="text-[10px] text-orange-600 font-semibold mt-1">
+                                        {hiddenCount} results hidden (previously saved)
+                                    </p>
+                                )}
+                            </div>
                             <div className="flex items-center gap-4">
                                 <button
                                     onClick={handleExportCSV}
