@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
-import { Key, Save, User, Mail, Shield, Trash2 } from 'lucide-react';
+import { Key, Save, User, Mail, Shield, Trash2, Eye, EyeOff } from 'lucide-react';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -14,6 +14,7 @@ export default function SettingsPage() {
     const [profileMessage, setProfileMessage] = useState({ type: '', text: '' });
 
     const [apiKey, setApiKey] = useState('');
+    const [showApiKey, setShowApiKey] = useState(false);
     const [keyLoading, setKeyLoading] = useState(false);
     const [keyMessage, setKeyMessage] = useState({ type: '', text: '' });
     const [hasKey, setHasKey] = useState(false);
@@ -265,13 +266,23 @@ export default function SettingsPage() {
                             <form onSubmit={handleSaveKey} className="space-y-4">
                                 <div>
                                     <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">API Key</label>
-                                    <input
-                                        type="text"
-                                        value={apiKey}
-                                        onChange={(e) => setApiKey(e.target.value)}
-                                        className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
-                                        placeholder="AIzaVy..."
-                                    />
+                                    <div className="relative">
+                                        <input
+                                            type={showApiKey ? 'text' : 'password'}
+                                            value={apiKey}
+                                            onChange={(e) => setApiKey(e.target.value)}
+                                            className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
+                                            placeholder="AIzaVy..."
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowApiKey(!showApiKey)}
+                                            className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600"
+                                            aria-label={showApiKey ? "Hide API Key" : "Show API Key"}
+                                        >
+                                            {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div className="pt-2 flex items-center gap-3">
