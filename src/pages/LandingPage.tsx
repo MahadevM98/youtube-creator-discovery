@@ -218,6 +218,8 @@ export default function LandingPage() {
                             <div className="border-t border-slate-100 pt-6 text-center">
                                 <p className="text-xs text-slate-400">
                                     * Includes BYOT (Bring Your Own Token) support for unlimited data access.
+                                    <br />
+                                    We provide a complete setup guide.
                                 </p>
                             </div>
                         </div>
