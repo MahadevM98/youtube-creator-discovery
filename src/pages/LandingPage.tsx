@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { ArrowRight, Database, Shield, Zap, Search, Terminal, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import Footer from '../components/Footer';
 
 export default function LandingPage() {
     const { user } = useAuth();
@@ -336,53 +337,7 @@ export default function LandingPage() {
                 </section>
 
                 {/* Footer */}
-                <footer className="border-t border-slate-200 bg-slate-50 py-12">
-                    <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                            <div className="col-span-2 md:col-span-1">
-                                <div className="flex items-center gap-2 mb-4">
-                                    <div className="flex h-6 w-6 items-center justify-center rounded bg-slate-200 text-slate-700">
-                                        <Terminal className="h-3 w-3" />
-                                    </div>
-                                    <span className="text-sm font-bold text-slate-900">Mwebs Discovery</span>
-                                </div>
-                                <p className="text-xs text-slate-500 leading-relaxed">
-                                    Professional infrastructure for influencer discovery and data management. Efficiency by design.
-                                </p>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-900 mb-4">Product</h4>
-                                <ul className="space-y-2 text-xs text-slate-500">
-                                    <li><a href="#" className="hover:text-primary">Search Engine</a></li>
-                                    <li><a href="#" className="hover:text-primary">API Console</a></li>
-                                    <li><a href="#" className="hover:text-primary">Export Tools</a></li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-900 mb-4">Legal</h4>
-                                <ul className="space-y-2 text-xs text-slate-500">
-                                    <li><a href="#" className="hover:text-primary">Terms of Use</a></li>
-                                    <li><a href="#" className="hover:text-primary">Privacy Policy</a></li>
-                                    <li><a href="#" className="hover:text-primary">Compliance</a></li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-900 mb-4">Status</h4>
-                                <ul className="space-y-2 text-xs text-slate-500">
-                                    <li className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-green-500 shadow-sm"></div> Systems Operational</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div className="mt-12 border-t border-slate-200 pt-8 flex justify-between items-center text-xs text-slate-500">
-                            <p>© 2024 Mwebs Systems Inc. All rights reserved.</p>
-                            <div className="flex gap-4">
-                                <a href="#" className="hover:text-slate-900">Twitter</a>
-                                <a href="#" className="hover:text-slate-900">LinkedIn</a>
-                                <a href="#" className="hover:text-slate-900">Github</a>
-                            </div>
-                        </div>
-                    </div>
-                </footer>
+                <Footer />
             </main>
         </div>
     );

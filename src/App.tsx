@@ -7,6 +7,9 @@ import HistoryPage from './pages/HistoryPage';
 import SettingsPage from './pages/SettingsPage';
 import LandingPage from './pages/LandingPage';
 import PricingPage from './pages/PricingPage';
+import TermsPage from './pages/TermsPage';
+import PrivacyPage from './pages/PrivacyPage';
+import CompliancePage from './pages/CompliancePage';
 
 function PrivateRoute({ children }: { children: React.ReactElement }) {
   const { session, loading } = useAuth();
@@ -28,6 +31,11 @@ function App() {
           {/* Public Landing Page */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+
+          {/* Legal Pages */}
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/compliance" element={<CompliancePage />} />
 
           {/* Protected Routes */}
           <Route
