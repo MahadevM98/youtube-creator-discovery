@@ -31,31 +31,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Mock auth bypass for verification
-        const mockAuth = localStorage.getItem('mock_auth');
-        if (mockAuth === 'true') {
-            const mockUser: User = {
-                id: 'mock-user-id',
-                email: 'mock@example.com',
-                app_metadata: {},
-                user_metadata: {},
-                aud: 'authenticated',
-                created_at: new Date().toISOString(),
-            };
-            const mockSession: Session = {
-                access_token: 'mock-token',
-                refresh_token: 'mock-refresh-token',
-                expires_in: 3600,
-                token_type: 'bearer',
-                user: mockUser,
-            };
-            setSession(mockSession);
-            setUser(mockUser);
-            setProfile({ full_name: 'Mock User', is_active: true });
-            setLoading(false);
-            return;
-        }
-
         supabase.auth.getSession().then(({ data: { session } }) => {
             setSession(session);
             setUser(session?.user ?? null);
