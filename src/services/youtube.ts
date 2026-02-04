@@ -174,7 +174,7 @@ export class YouTubeService {
             chunks.push(channelIds.slice(i, i + 50));
         }
 
-        for (const chunk of chunks) {
+        const chunkPromises = chunks.map(async (chunk) => {
             const channelsUrl = new URL(`${this.baseUrl}/channels`);
             channelsUrl.searchParams.append('part', 'snippet,statistics');
             channelsUrl.searchParams.append('id', chunk.join(','));
@@ -184,12 +184,12 @@ export class YouTubeService {
             const channelsData = await channelsRes.json();
 
             if (!channelsRes.ok) {
-               console.error('YouTube Channels API Error:', channelsData.error?.message);
-               continue;
+                console.error('YouTube Channels API Error:', channelsData.error?.message);
+                return [];
             }
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const chunkChannels = (channelsData.items || []).map((item: any) => ({
+            return (channelsData.items || []).map((item: any) => ({
                 id: item.id,
                 title: item.snippet.title,
                 description: item.snippet.description,
@@ -199,9 +199,10 @@ export class YouTubeService {
                 country: item.snippet.country,
                 statistics: item.statistics
             }));
+        });
 
-            allChannels.push(...chunkChannels);
-        }
+        const results = await Promise.all(chunkPromises);
+        allChannels.push(...results.flat());
 
         return allChannels;
     }
