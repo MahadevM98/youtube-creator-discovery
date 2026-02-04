@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Check, ChevronDown, X, Search } from 'lucide-react';
 
 interface Option {
@@ -76,9 +76,9 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
         );
     };
 
-    const filteredOptions = options.filter(option =>
+    const filteredOptions = useMemo(() => options.filter(option =>
         option.label.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    ), [options, searchTerm]);
 
     return (
         <div className="relative" ref={containerRef}>
