@@ -195,14 +195,18 @@ export default function LandingPage() {
 
                             <div className="text-center mb-8">
                                 <h3 className="text-lg font-medium text-slate-500 uppercase tracking-wide mb-4">Early Adopter Plan</h3>
-                                <div className="flex items-baseline justify-center gap-1 mb-2">
-                                    <span className="text-5xl font-bold text-slate-900">$49</span>
-                                    <span className="text-lg text-slate-500">/ month</span>
+                                <div className="flex flex-col items-center justify-center gap-1 mb-2">
+                                    <div className="flex items-baseline gap-1">
+                                        <span className="text-5xl font-bold text-slate-900">$49</span>
+                                        <span className="text-lg text-slate-500">for the first month</span>
+                                    </div>
+                                    <div className="text-base font-medium text-slate-500">
+                                        then $99/month
+                                    </div>
                                 </div>
-                                <p className="text-slate-600 text-sm mb-4">Cancel anytime • No contracts</p>
+                                <p className="text-slate-600 text-sm mb-4 mt-4">Cancel anytime • No contracts</p>
                                 <p className="text-xs text-orange-600 font-medium">
-                                    This pricing is available for early adopters only.<br />
-                                    Future pricing will increase.
+                                    This special offer is available for early adopters only.
                                 </p>
                             </div>
 
@@ -211,7 +215,7 @@ export default function LandingPage() {
                                     to={user ? "/dashboard" : "/login"}
                                     className="flex w-full items-center justify-center rounded-lg bg-orange-600 h-12 text-base font-bold text-white shadow hover:bg-orange-700 transition-colors"
                                 >
-                                    Get Early Access for $49/month
+                                    Get Early Access for $49
                                 </Link>
                             </div>
 
