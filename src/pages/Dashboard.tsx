@@ -144,6 +144,7 @@ export default function Dashboard() {
             const filters: SearchFilters = {
                 q: keywords, // Service now handles splitting/joining based on mode
                 regionCode: apiRegionCode,
+                allowedCountries: selectedCountries.length > 0 ? selectedCountries : undefined,
                 relevanceLanguage: language || undefined,
                 videoCategoryId: category || undefined,
                 order: sortBy as SearchFilters['order'],
@@ -157,11 +158,6 @@ export default function Dashboard() {
             // Step 2: Execute Search (Service handles the loop to get 'maxResults')
             const response = await service.searchChannels(filters);
             let finalResults = response.channels;
-
-            // Client-side strict filtering for Countries
-            if (selectedCountries.length > 0) {
-                finalResults = finalResults.filter(ch => ch.country && selectedCountries.includes(ch.country));
-            }
 
             // Step 3: Hide Saved Channels
             if (hideSaved && savedChannelIds.size > 0) {

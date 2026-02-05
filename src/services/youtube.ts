@@ -19,6 +19,7 @@ export interface SearchFilters {
     q: string;
     relevanceLanguage?: string; // ISO 639-1 two-letter language code
     regionCode?: string; // ISO 3166-1 alpha-2
+    allowedCountries?: string[]; // ISO 3166-1 alpha-2 list for strict filtering
     videoCategoryId?: string;
     order?: 'date' | 'rating' | 'relevance' | 'title' | 'videoCount' | 'viewCount';
     minSubs?: number;
@@ -125,7 +126,7 @@ export class YouTubeService {
 
             // Extract IDs and Deduplicate immediately
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const batchChannelIds = items.map((item: any) => item.snippet.channelId).filter((id: string) => {
+            const batchChannelIds = items.map((item: any) => item.snippet?.channelId || item.id?.channelId).filter((id: string) => {
                 if (!id) return false;
                 if (seenChannelIds.has(id)) return false; // Duplicate
                 seenChannelIds.add(id);
@@ -140,13 +141,19 @@ export class YouTubeService {
             // Fetch Details for this batch
             const channels = await this.fetchChannelDetails(batchChannelIds);
 
-            // Filter by Subscribers
+            // Filter by Subscribers and Country
             const filteredChannels = channels.filter(ch => {
                 const subs = parseInt(ch.statistics?.subscriberCount || '0', 10);
                 if (ch.statistics?.hiddenSubscriberCount) return false;
 
                 if (filters.minSubs !== undefined && subs < filters.minSubs) return false;
                 if (filters.maxSubs !== undefined && subs > filters.maxSubs) return false;
+
+                // Strict Country Filtering
+                if (filters.allowedCountries && filters.allowedCountries.length > 0) {
+                    if (!ch.country || !filters.allowedCountries.includes(ch.country)) return false;
+                }
+
                 return true;
             });
 
