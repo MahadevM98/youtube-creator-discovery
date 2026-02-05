@@ -37,4 +37,20 @@ describe('LoginPage', () => {
     fireEvent.click(toggleButton);
     expect(passwordInput).toHaveAttribute('type', 'password');
   });
+
+  it('enforces input length limits for security', () => {
+    render(<LoginPage />);
+
+    // Switch to sign up to see full name input
+    const switchButton = screen.getByRole('button', { name: /Create one now/i });
+    fireEvent.click(switchButton);
+
+    const fullNameInput = screen.getByLabelText(/Full Name/i);
+    const emailInput = screen.getByLabelText(/Email address/i);
+    const passwordInput = screen.getByLabelText(/^Password$/);
+
+    expect(fullNameInput).toHaveAttribute('maxLength', '100');
+    expect(emailInput).toHaveAttribute('maxLength', '254');
+    expect(passwordInput).toHaveAttribute('maxLength', '128');
+  });
 });
