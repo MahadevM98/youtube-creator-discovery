@@ -103,6 +103,7 @@ export default function LoginPage() {
                                         type="text"
                                         autoComplete="name"
                                         required={isSignUp}
+                                        maxLength={100}
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
                                         className="block w-full rounded-lg border border-slate-300 pl-10 px-3 py-2 text-slate-900 placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm bg-white"
@@ -125,6 +126,7 @@ export default function LoginPage() {
                                     type="email"
                                     autoComplete="email"
                                     required
+                                    maxLength={254}
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     className="block w-full rounded-lg border border-slate-300 pl-10 px-3 py-2 text-slate-900 placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm bg-white"
@@ -146,6 +148,7 @@ export default function LoginPage() {
                                     type={showPassword ? 'text' : 'password'}
                                     autoComplete="current-password"
                                     required
+                                    maxLength={128}
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     className="block w-full rounded-lg border border-slate-300 pl-10 pr-10 px-3 py-2 text-slate-900 placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm bg-white"
