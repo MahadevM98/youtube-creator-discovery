@@ -58,14 +58,26 @@ export default function Sidebar({ className = '', onClose, isMobile = false }: S
                         end={item.to === '/dashboard'}
                         onClick={onClose}
                         className={({ isActive }) =>
-                            `flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors rounded-lg mb-1 ${isActive
-                                ? 'bg-orange-50 text-orange-600 border border-orange-200'
-                                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                            `relative flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg mb-1 transition-colors ${
+                                isActive ? 'text-orange-600' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
                             }`
                         }
                     >
-                        <item.icon className="h-4 w-4" />
-                        {item.name}
+                        {({ isActive }) => (
+                            <>
+                                {isActive && (
+                                    <motion.div
+                                        layoutId="activeNav"
+                                        className="absolute inset-0 bg-orange-50 border border-orange-200 rounded-lg"
+                                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                                    />
+                                )}
+                                <span className="relative z-10 flex items-center gap-3">
+                                    <item.icon className="h-4 w-4" />
+                                    {item.name}
+                                </span>
+                            </>
+                        )}
                     </NavLink>
                 ))}
             </div>

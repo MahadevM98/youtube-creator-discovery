@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Check, ChevronDown, X, Search } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface Option {
     label: string;
@@ -59,18 +60,30 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
 
         return (
             <div className="flex flex-wrap gap-1">
-                {firstTwo.map(opt => (
-                    <span key={opt.value} className="bg-slate-100 text-slate-700 text-xs px-1.5 py-0.5 rounded-md flex items-center gap-1">
-                        {opt.label}
-                        <span role="button" onClick={(e) => removeOption(e, opt.value)} className="hover:text-red-500 cursor-pointer">
-                            <X className="h-3 w-3" />
-                        </span>
-                    </span>
-                ))}
+                <AnimatePresence>
+                    {firstTwo.map(opt => (
+                        <motion.span
+                            key={opt.value}
+                            initial={{ scale: 0.8, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.8, opacity: 0 }}
+                            className="bg-slate-100 text-slate-700 text-xs px-1.5 py-0.5 rounded-md flex items-center gap-1"
+                        >
+                            {opt.label}
+                            <span role="button" onClick={(e) => removeOption(e, opt.value)} className="hover:text-red-500 cursor-pointer">
+                                <X className="h-3 w-3" />
+                            </span>
+                        </motion.span>
+                    ))}
+                </AnimatePresence>
                 {remaining > 0 && (
-                    <span className="bg-slate-100 text-slate-500 text-xs px-1.5 py-0.5 rounded-md">
+                    <motion.span
+                        initial={{ scale: 0.8 }}
+                        animate={{ scale: 1 }}
+                        className="bg-slate-100 text-slate-500 text-xs px-1.5 py-0.5 rounded-md"
+                    >
                         +{remaining}
-                    </span>
+                    </motion.span>
                 )}
             </div>
         );
@@ -90,62 +103,77 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                 <div className="flex-1 flex flex-wrap gap-1">
                     {displayValue()}
                 </div>
-                <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                <motion.div
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                >
+                    <ChevronDown className="h-4 w-4 text-slate-400" />
+                </motion.div>
             </div>
 
-            {isOpen && (
-                <div className="absolute z-10 mt-1 w-full bg-white rounded-lg shadow-lg border border-slate-100 max-h-60 overflow-hidden py-1 flex flex-col">
-                    {/* Search Input */}
-                    <div className="px-2 pb-2 pt-1 border-b border-slate-100">
-                        <div className="relative">
-                            <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                            <input
-                                ref={searchInputRef}
-                                type="text"
-                                className="w-full pl-8 pr-3 py-2 text-base md:text-sm bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
-                                placeholder="Search..."
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                                onClick={(e) => e.stopPropagation()}
-                            />
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute z-10 mt-1 w-full bg-white rounded-lg shadow-lg border border-slate-100 max-h-60 overflow-hidden py-1 flex flex-col"
+                    >
+                        {/* Search Input */}
+                        <div className="px-2 pb-2 pt-1 border-b border-slate-100">
+                            <div className="relative">
+                                <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                                <input
+                                    ref={searchInputRef}
+                                    type="text"
+                                    className="w-full pl-8 pr-3 py-2 text-base md:text-sm bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                                    placeholder="Search..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    onClick={(e) => e.stopPropagation()}
+                                />
+                            </div>
                         </div>
-                    </div>
 
-                    <div className="overflow-auto flex-1 max-h-48">
-                        {/* "Any / All" Option - Only show if not filtering or matching */}
-                        {searchTerm === '' && (
-                            <div
-                                className={`px-3 py-2 text-sm cursor-pointer flex items-center justify-between hover:bg-slate-50 ${value.length === 0 ? 'bg-slate-50 text-primary font-medium' : 'text-slate-700'}`}
-                                onClick={() => { onChange([]); setIsOpen(false); }}
-                            >
-                                <span>Any / All</span>
-                                {value.length === 0 && <Check className="h-4 w-4" />}
-                            </div>
-                        )}
-                        {searchTerm === '' && <div className="h-px bg-slate-100 my-1" />}
+                        <div className="overflow-auto flex-1 max-h-48 scrollbar-thin scrollbar-thumb-slate-200">
+                            {/* "Any / All" Option - Only show if not filtering or matching */}
+                            {searchTerm === '' && (
+                                <motion.div
+                                    whileHover={{ backgroundColor: '#F8FAFC' }}
+                                    className={`px-3 py-2 text-sm cursor-pointer flex items-center justify-between transition-colors ${value.length === 0 ? 'bg-slate-50 text-primary font-medium' : 'text-slate-700'}`}
+                                    onClick={() => { onChange([]); setIsOpen(false); }}
+                                >
+                                    <span>Any / All</span>
+                                    {value.length === 0 && <Check className="h-4 w-4" />}
+                                </motion.div>
+                            )}
+                            {searchTerm === '' && <div className="h-px bg-slate-100 my-1" />}
 
-                        {filteredOptions.length === 0 ? (
-                            <div className="px-3 py-4 text-center text-xs text-slate-400">
-                                No options found
-                            </div>
-                        ) : (
-                            filteredOptions.map(option => {
-                                const isSelected = value.includes(option.value);
-                                return (
-                                    <div
-                                        key={option.value}
-                                        className={`px-3 py-3 md:py-2 text-base md:text-sm cursor-pointer flex items-center justify-between hover:bg-slate-50 ${isSelected ? 'bg-orange-50 text-primary font-medium' : 'text-slate-700'}`}
-                                        onClick={() => toggleOption(option.value)}
-                                    >
-                                        <span>{option.label}</span>
-                                        {isSelected && <Check className="h-4 w-4" />}
-                                    </div>
-                                );
-                            })
-                        )}
-                    </div>
-                </div>
-            )}
+                            {filteredOptions.length === 0 ? (
+                                <div className="px-3 py-4 text-center text-xs text-slate-400">
+                                    No options found
+                                </div>
+                            ) : (
+                                filteredOptions.map(option => {
+                                    const isSelected = value.includes(option.value);
+                                    return (
+                                        <motion.div
+                                            key={option.value}
+                                            whileHover={{ backgroundColor: '#F8FAFC' }}
+                                            className={`px-3 py-3 md:py-2 text-base md:text-sm cursor-pointer flex items-center justify-between transition-colors ${isSelected ? 'bg-orange-50 text-primary font-medium' : 'text-slate-700'}`}
+                                            onClick={() => toggleOption(option.value)}
+                                        >
+                                            <span>{option.label}</span>
+                                            {isSelected && <Check className="h-4 w-4" />}
+                                        </motion.div>
+                                    );
+                                })
+                            )}
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     );
 }
