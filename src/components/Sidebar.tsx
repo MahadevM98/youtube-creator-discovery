@@ -1,10 +1,16 @@
 
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, FileText, LogOut, Settings } from 'lucide-react';
+import { LayoutDashboard, FileText, LogOut, Settings, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 
-export default function Sidebar() {
+interface SidebarProps {
+    className?: string;
+    onClose?: () => void;
+    isMobile?: boolean;
+}
+
+export default function Sidebar({ className = '', onClose, isMobile = false }: SidebarProps) {
     const { signOut, user, profile } = useAuth();
     const navigate = useNavigate();
     const displayName = profile?.full_name || 'User';
@@ -16,13 +22,19 @@ export default function Sidebar() {
         { name: 'SETTINGS', to: '/dashboard/settings', icon: Settings },
     ];
 
+    const desktopVariants: Variants = {
+        initial: { x: -20, opacity: 0 },
+        animate: { x: 0, opacity: 1 }
+    };
+
     return (
         <motion.div
-            initial={{ x: -20, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            className="flex h-screen w-64 flex-col border-r border-slate-200 bg-white font-sans"
+            initial={isMobile ? undefined : "initial"}
+            animate={isMobile ? undefined : "animate"}
+            variants={isMobile ? undefined : desktopVariants}
+            className={`flex h-full w-64 flex-col border-r border-slate-200 bg-white font-sans ${className}`}
         >
-            <div className="flex items-center border-b border-slate-200 h-16 px-6">
+            <div className="flex items-center justify-between border-b border-slate-200 h-16 px-6">
                 <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center">
                         <span className="text-primary font-bold text-lg">M</span>
@@ -31,6 +43,11 @@ export default function Sidebar() {
                         Mwebs Discovery
                     </h1>
                 </div>
+                {isMobile && onClose && (
+                    <button onClick={onClose} className="p-1 text-slate-400 hover:text-slate-600">
+                        <X className="h-5 w-5" />
+                    </button>
+                )}
             </div>
 
             <div className="flex-1 overflow-y-auto py-6 px-4 space-y-1">
@@ -39,6 +56,7 @@ export default function Sidebar() {
                         key={item.name}
                         to={item.to}
                         end={item.to === '/dashboard'}
+                        onClick={onClose}
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors rounded-lg mb-1 ${isActive
                                 ? 'bg-orange-50 text-orange-600 border border-orange-200'

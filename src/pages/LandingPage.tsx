@@ -90,12 +90,12 @@ export default function LandingPage() {
 
             <main>
                 {/* 1. HERO SECTION */}
-                <section className="pt-24 pb-20 bg-slate-50">
+                <section className="pt-24 pb-12 md:pb-20 bg-slate-50">
                     <div className="container mx-auto max-w-4xl px-4 text-center">
-                        <h1 className="text-5xl font-bold tracking-tight text-slate-900 sm:text-6xl mb-6">
+                        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6">
                             Find niche-relevant YouTube creators in minutes
                         </h1>
-                        <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                        <p className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
                             Built for influencer marketers and agencies who are tired of manually searching YouTube to find creators for campaigns.
                         </p>
 
@@ -119,9 +119,9 @@ export default function LandingPage() {
                 </section>
 
                 {/* 2. HOW IT WORKS */}
-                <section id="how-it-works" className="py-24 bg-white">
+                <section id="how-it-works" className="py-16 md:py-24 bg-white">
                     <div className="container mx-auto max-w-3xl px-4">
-                        <h2 className="text-3xl font-bold text-slate-900 text-center mb-16">How it works</h2>
+                        <h2 className="text-3xl font-bold text-slate-900 text-center mb-12 md:mb-16">How it works</h2>
 
                         <div className="grid md:grid-cols-3 gap-12 text-center relative">
                             {/* Connector Line (Desktop) */}
@@ -149,9 +149,9 @@ export default function LandingPage() {
                 </section>
 
                 {/* 3. WHO IT'S FOR */}
-                <section className="py-24 bg-slate-50">
+                <section className="py-16 md:py-24 bg-slate-50">
                     <div className="container mx-auto max-w-3xl px-4">
-                        <div className="bg-white rounded-3xl p-12 shadow-sm border border-slate-200">
+                        <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200">
                             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">Who this is for</h2>
                             <ul className="space-y-4 max-w-md mx-auto mb-10">
                                 <li className="flex items-center gap-3 text-lg text-slate-700">
@@ -181,13 +181,13 @@ export default function LandingPage() {
                 </section>
 
                 {/* 5. PRICING */}
-                <section id="pricing" className="py-24 bg-white">
+                <section id="pricing" className="py-16 md:py-24 bg-white">
                     <div className="container mx-auto max-w-xl px-4">
                         <div className="text-center mb-12">
                             <h2 className="text-3xl font-bold text-slate-900">Pricing</h2>
                         </div>
 
-                        <div className="rounded-2xl border-2 border-orange-100 bg-white p-8 shadow-xl relative overflow-hidden">
+                        <div className="rounded-2xl border-2 border-orange-100 bg-white p-6 md:p-8 shadow-xl relative overflow-hidden">
                             {/* Badge */}
                             <div className="absolute top-0 right-0 bg-orange-100 text-orange-800 text-xs font-bold px-3 py-1 rounded-bl-lg">
                                 EARLY ACCESS
@@ -231,10 +231,10 @@ export default function LandingPage() {
                 </section>
 
                 {/* 6. FINAL CTA */}
-                <section className="py-24 bg-slate-900 text-white">
+                <section className="py-16 md:py-24 bg-slate-900 text-white">
                     <div className="container mx-auto max-w-4xl px-4 text-center">
-                        <h2 className="text-3xl font-bold mb-6">Still manually searching YouTube for creators?</h2>
-                        <p className="text-xl text-slate-300 mb-10">
+                        <h2 className="text-2xl md:text-3xl font-bold mb-6">Still manually searching YouTube for creators?</h2>
+                        <p className="text-lg md:text-xl text-slate-300 mb-10">
                             Save hours of research and build creator lists in minutes.
                         </p>
                         <Link

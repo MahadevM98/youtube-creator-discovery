@@ -329,13 +329,13 @@ export default function Dashboard() {
                     </motion.div>
                 )}
 
-                <div className="glass-panel p-6 rounded-xl">
-                    <form onSubmit={handleSearch} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-end">
+                <div className="glass-panel p-4 md:p-6 rounded-xl">
+                    <form onSubmit={handleSearch} className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-4 items-end">
                         <div className="lg:col-span-2">
                             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Keywords <span className="text-red-500">*</span></label>
                             <input
                                 type="text"
-                                className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
+                                className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
                                 placeholder="vlog, tech, gaming..."
                                 value={keywords}
                                 onChange={(e) => setKeywords(e.target.value)}
@@ -361,7 +361,7 @@ export default function Dashboard() {
                             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Language</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-sm bg-white"
+                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-base md:text-sm bg-white"
                                     value={language}
                                     onChange={(e) => setLanguage(e.target.value)}
                                 >
@@ -378,7 +378,7 @@ export default function Dashboard() {
                             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Category</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-sm bg-white"
+                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-base md:text-sm bg-white"
                                     value={category}
                                     onChange={(e) => setCategory(e.target.value)}
                                 >
@@ -395,7 +395,7 @@ export default function Dashboard() {
                             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Sort By</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-sm bg-white"
+                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-base md:text-sm bg-white"
                                     value={sortBy}
                                     onChange={(e) => setSortBy(e.target.value)}
                                 >
@@ -416,7 +416,7 @@ export default function Dashboard() {
                             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Max Results</label>
                             <div className="relative mt-2">
                                 <select
-                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-sm bg-white"
+                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-base md:text-sm bg-white"
                                     value={maxResults}
                                     onChange={(e) => setMaxResults(Number(e.target.value))}
                                 >
@@ -435,7 +435,7 @@ export default function Dashboard() {
                                 <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Min Subs</label>
                                 <input
                                     type="number"
-                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
+                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
                                     value={minSubs}
                                     onChange={(e) => setMinSubs(e.target.value === '' ? '' : Number(e.target.value))}
                                 />
@@ -444,7 +444,7 @@ export default function Dashboard() {
                                 <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Max Subs</label>
                                 <input
                                     type="number"
-                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
+                                    className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
                                     value={maxSubs}
                                     onChange={(e) => setMaxSubs(e.target.value === '' ? '' : Number(e.target.value))}
                                 />
@@ -563,17 +563,16 @@ export default function Dashboard() {
                 </div>
             </motion.div>
 
-            {/* Results Table */}
+            {/* Results Section */}
             <AnimatePresence>
                 {results.length > 0 && (
-
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
                         className="glass-panel rounded-xl overflow-hidden"
                     >
-                        <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center justify-between">
+                        <div className="border-b border-slate-200 bg-slate-50 px-4 md:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
                                 <h3 className="font-bold text-slate-900 text-sm">
                                     Search Results <span className="text-primary">({results.length})</span>
@@ -587,13 +586,15 @@ export default function Dashboard() {
                             <div className="flex items-center gap-4">
                                 <button
                                     onClick={handleExportCSV}
-                                    className="flex items-center gap-2 text-xs font-bold text-primary hover:text-orange-700 transition-colors uppercase tracking-wider border border-primary/20 px-3 py-1 rounded-lg hover:bg-orange-50"
+                                    className="w-full sm:w-auto flex items-center justify-center gap-2 text-xs font-bold text-primary hover:text-orange-700 transition-colors uppercase tracking-wider border border-primary/20 px-3 py-1.5 rounded-lg hover:bg-orange-50"
                                 >
                                     <Download className="h-3 w-3" /> Export CSV
                                 </button>
                             </div>
                         </div>
-                        <div className="overflow-x-auto">
+
+                        {/* Desktop Table View */}
+                        <div className="hidden md:block overflow-x-auto">
                             <table className="min-w-full divide-y divide-slate-200">
                                 <thead className="bg-slate-50">
                                     <tr>
@@ -612,7 +613,7 @@ export default function Dashboard() {
                                                 initial={{ opacity: 0, y: 10 }}
                                                 animate={{ opacity: 1, y: 0 }}
                                                 transition={{ delay: index * 0.05 }}
-                                                key={r.id}
+                                                key={`desktop-${r.id}`}
                                                 className={`hover:bg-slate-50 transition-colors group ${isTopTier ? 'bg-amber-50' : ''}`}
                                             >
                                                 <td className="px-6 py-4 whitespace-nowrap">
@@ -662,6 +663,76 @@ export default function Dashboard() {
                                     })}
                                 </tbody>
                             </table>
+                        </div>
+
+                        {/* Mobile List/Card View */}
+                        <div className="md:hidden divide-y divide-slate-200 bg-white">
+                            {results.map((r, index) => {
+                                const isTopTier = parseInt(r.statistics?.subscriberCount || '0') > 1000000;
+                                return (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: index * 0.05 }}
+                                        key={`mobile-${r.id}`}
+                                        className={`p-4 ${isTopTier ? 'bg-amber-50/40' : ''}`}
+                                    >
+                                        <div className="flex items-start gap-4">
+                                            <div className="relative flex-shrink-0">
+                                                <img
+                                                    loading="lazy"
+                                                    className={`h-12 w-12 rounded-lg object-cover border ${isTopTier ? 'border-amber-400' : 'border-slate-200'}`}
+                                                    src={r.thumbnailUrl}
+                                                    alt=""
+                                                />
+                                                {isTopTier && <div className="absolute -top-1 -right-1 bg-amber-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full shadow-sm">TOP</div>}
+                                            </div>
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex justify-between items-start">
+                                                    <h4 className={`text-sm font-bold truncate pr-2 ${isTopTier ? 'text-amber-800' : 'text-slate-900'}`}>
+                                                        {r.title}
+                                                    </h4>
+                                                </div>
+                                                <p className="text-xs text-slate-500 line-clamp-2 mt-0.5">
+                                                    {r.description}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div className="mt-4 grid grid-cols-3 gap-2 py-3 border-y border-slate-100/80">
+                                            <div className="text-center">
+                                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Subscribers</div>
+                                                <div className="text-sm font-bold text-teal-700 flex items-center justify-center gap-1">
+                                                    <Users className="h-3 w-3" />
+                                                    {parseInt(r.statistics?.subscriberCount || '0').toLocaleString()}
+                                                </div>
+                                            </div>
+                                            <div className="text-center border-l border-slate-100">
+                                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Videos</div>
+                                                <div className="text-sm font-bold text-purple-700 flex items-center justify-center gap-1">
+                                                    <Video className="h-3 w-3" />
+                                                    {parseInt(r.statistics?.videoCount || '0').toLocaleString()}
+                                                </div>
+                                            </div>
+                                            <div className="text-center border-l border-slate-100">
+                                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Country</div>
+                                                <div className="text-sm font-bold text-slate-600">
+                                                    {r.country || 'N/A'}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <a
+                                            href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-slate-100 py-2.5 text-xs font-bold text-primary uppercase tracking-wider hover:bg-orange-50 transition-colors"
+                                        >
+                                            View Channel <ArrowRight className="h-3 w-3" />
+                                        </a>
+                                    </motion.div>
+                                );
+                            })}
                         </div>
                     </motion.div>
                 )}
