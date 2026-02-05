@@ -8,10 +8,11 @@ import { languages } from '../data/languages';
 import { categories } from '../data/categories';
 import { supabase } from '../lib/supabase';
 import { sanitizeForCsv } from '../lib/security';
-import { Search, AlertCircle, TrendingUp, ArrowRight, Download, Video, Users, Info } from 'lucide-react';
+import { Search, AlertCircle, TrendingUp, ArrowRight, Download, Video, Users, Info, Loader2 } from 'lucide-react';
 import Papa from 'papaparse';
 import { MultiSelect } from '../components/MultiSelect';
 import { motion, AnimatePresence } from 'framer-motion';
+import { fadeInUp, staggerContainer, slideDown, buttonClick } from '../lib/animations';
 
 interface ChannelResult {
     id: string;
@@ -28,22 +29,6 @@ interface ChannelResult {
         hiddenSubscriberCount: boolean;
     };
 }
-
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.1,
-            delayChildren: 0.2
-        }
-    }
-};
-
-const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: { y: 0, opacity: 1 }
-};
 
 export default function Dashboard() {
     const { user, profile } = useAuth();
@@ -63,8 +48,6 @@ export default function Dashboard() {
     // New Toggles
     const [searchMode, setSearchMode] = useState<'specific' | 'broad'>('specific');
     const [hideSaved, setHideSaved] = useState(false);
-
-    // Strict Mode: No user-facing pagination state needed
 
     const [loading, setLoading] = useState(false);
     const [results, setResults] = useState<ChannelResult[]>([]);
@@ -110,9 +93,6 @@ export default function Dashboard() {
             // Step 1: Prepare "Hide Saved" set if enabled
             const savedChannelIds = new Set<string>();
             if (hideSaved && user) {
-                // Fetch ALL saved channels for this user to check against
-                // Note: For huge datasets, this might need optimization (e.g. bloom filter or backend check),
-                // but for this scale, fetching IDs is acceptable.
                 const { data: savedData, error: savedError } = await supabase
                     .from('search_results')
                     .select('channel_url')
@@ -120,20 +100,13 @@ export default function Dashboard() {
 
                 if (!savedError && savedData) {
                     savedData.forEach(row => {
-                         // extract ID from URL if possible, or we might need to store ID directly.
-                         // Assuming channel_url format: https://www.youtube.com/channel/UC... or /@handle
-                         // The safest bet is strictly checking channel IDs if we stored them.
-                         // Current DB schema stores `channel_url`.
-                         // Let's try to extract ID if it's in the standard format, otherwise this feature is limited.
                          const url = row.channel_url;
                          if (url.includes('/channel/')) {
                              const id = url.split('/channel/')[1].split('/')[0];
                              savedChannelIds.add(id);
                          } else if (url.includes('/@')) {
-                             // Handles are harder to match against IDs returned by search API without extra calls.
-                             // We will only strictly filter by ID for now.
                              const handle = '@' + url.split('/@')[1].split('/')[0];
-                             savedChannelIds.add(handle); // We can check customUrl too
+                             savedChannelIds.add(handle);
                          }
                     });
                 }
@@ -142,7 +115,7 @@ export default function Dashboard() {
             const apiRegionCode = selectedCountries.length > 0 ? selectedCountries[0] : undefined;
 
             const filters: SearchFilters = {
-                q: keywords, // Service now handles splitting/joining based on mode
+                q: keywords,
                 regionCode: apiRegionCode,
                 allowedCountries: selectedCountries.length > 0 ? selectedCountries : undefined,
                 relevanceLanguage: language || undefined,
@@ -155,11 +128,9 @@ export default function Dashboard() {
                 mode: searchMode
             };
 
-            // Step 2: Execute Search (Service handles the loop to get 'maxResults')
             const response = await service.searchChannels(filters);
             let finalResults = response.channels;
 
-            // Step 3: Hide Saved Channels
             if (hideSaved && savedChannelIds.size > 0) {
                 const initialCount = finalResults.length;
                 finalResults = finalResults.filter(ch => {
@@ -177,7 +148,7 @@ export default function Dashboard() {
                 setError('No channels found matching criteria.');
             } else if (user) {
                 try {
-                    const kwList = keywords.split(/,| /).map(k => k.trim()).filter(k => k); // approximate keyword list
+                    const kwList = keywords.split(/,| /).map(k => k.trim()).filter(k => k);
                     const { data: searchData, error: searchError } = await supabase
                         .from('searches')
                         .insert({
@@ -279,13 +250,13 @@ export default function Dashboard() {
 
     return (
         <motion.div
-            variants={containerVariants}
+            variants={staggerContainer}
             initial="hidden"
             animate="visible"
             className="space-y-8 pb-10"
         >
             {/* Header & Help */}
-            <motion.div variants={itemVariants} className="space-y-6">
+            <motion.div variants={fadeInUp} className="space-y-6">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Dashboard</h2>
                     <p className="text-slate-500 text-sm">Welcome back, {profile?.full_name || user?.email}</p>
@@ -308,7 +279,7 @@ export default function Dashboard() {
             </motion.div>
 
             {/* Search Section */}
-            <motion.div variants={itemVariants} className="space-y-6">
+            <motion.div variants={fadeInUp} className="space-y-6">
                 <div className="flex justify-between items-center">
                     <h2 className="text-lg font-bold tracking-tight text-slate-900">Search Channels</h2>
                 </div>
@@ -462,20 +433,22 @@ export default function Dashboard() {
                                         <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Match Mode</label>
                                     </div>
                                     <div className="flex items-center gap-2 bg-white rounded-lg p-1 border border-slate-200">
-                                        <button
+                                        <motion.button
+                                            whileTap={{ scale: 0.95 }}
                                             type="button"
                                             onClick={() => setSearchMode('specific')}
                                             className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${searchMode === 'specific' ? 'bg-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
                                         >
                                             Specific (AND)
-                                        </button>
-                                        <button
+                                        </motion.button>
+                                        <motion.button
+                                            whileTap={{ scale: 0.95 }}
                                             type="button"
                                             onClick={() => setSearchMode('broad')}
                                             className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${searchMode === 'broad' ? 'bg-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
                                         >
                                             Broad (OR)
-                                        </button>
+                                        </motion.button>
                                     </div>
                                 </div>
 
@@ -528,34 +501,63 @@ export default function Dashboard() {
                                 </label>
                             </div>
 
-                            {advancedSearch && (
-                                <div className="flex items-start gap-2 text-xs text-orange-800 bg-orange-50 p-2 rounded border border-orange-200">
-                                    <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-                                    <span>
-                                        <strong>Quota Warning:</strong> Deep search scans video content. This uses ~3x more API quota than standard search.
-                                    </span>
-                                </div>
-                            )}
+                            <AnimatePresence>
+                                {advancedSearch && (
+                                    <motion.div
+                                        variants={slideDown}
+                                        initial="hidden"
+                                        animate="visible"
+                                        exit="exit"
+                                        className="flex items-start gap-2 text-xs text-orange-800 bg-orange-50 p-2 rounded border border-orange-200"
+                                    >
+                                        <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                                        <span>
+                                            <strong>Quota Warning:</strong> Deep search scans video content. This uses ~3x more API quota than standard search.
+                                        </span>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
 
-                            {category && (
-                                <div className="flex items-start gap-2 text-xs text-blue-800 bg-blue-50 p-2 rounded border border-blue-200">
-                                    <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-                                    <span>
-                                        <strong>Category Search:</strong> Selecting a category automatically enables Deep Search.
-                                    </span>
-                                </div>
-                            )}
+                            <AnimatePresence>
+                                {category && (
+                                    <motion.div
+                                        variants={slideDown}
+                                        initial="hidden"
+                                        animate="visible"
+                                        exit="exit"
+                                        className="flex items-start gap-2 text-xs text-blue-800 bg-blue-50 p-2 rounded border border-blue-200"
+                                    >
+                                        <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                                        <span>
+                                            <strong>Category Search:</strong> Selecting a category automatically enables Deep Search.
+                                        </span>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
                         </div>
 
                         <div className="lg:col-span-2 flex flex-col justify-end">
                             <motion.button
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
+                                variants={buttonClick}
+                                whileHover="whileHover"
+                                whileTap="whileTap"
                                 type="submit"
                                 disabled={loading || apiKeyMissing}
                                 className="flex w-full items-center justify-center gap-2 bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-bold shadow-md hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider"
                             >
-                                {loading ? 'Searching...' : <><Search className="h-4 w-4" /> Start Search</>}
+                                {loading ? (
+                                    <>
+                                        <motion.div
+                                            animate={{ rotate: 360 }}
+                                            transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                                        >
+                                            <Loader2 className="h-4 w-4" />
+                                        </motion.div>
+                                        Searching...
+                                    </>
+                                ) : (
+                                    <><Search className="h-4 w-4" /> Start Search</>
+                                )}
                             </motion.button>
                         </div>
                     </form>
@@ -567,12 +569,13 @@ export default function Dashboard() {
             <AnimatePresence>
                 {results.length > 0 && (
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        variants={staggerContainer}
+                        initial="hidden"
+                        animate="visible"
                         exit={{ opacity: 0, y: 20 }}
                         className="glass-panel rounded-xl overflow-hidden"
                     >
-                        <div className="border-b border-slate-200 bg-slate-50 px-4 md:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <motion.div variants={fadeInUp} className="border-b border-slate-200 bg-slate-50 px-4 md:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
                                 <h3 className="font-bold text-slate-900 text-sm">
                                     Search Results <span className="text-primary">({results.length})</span>
@@ -584,14 +587,15 @@ export default function Dashboard() {
                                 )}
                             </div>
                             <div className="flex items-center gap-4">
-                                <button
+                                <motion.button
+                                    whileTap={{ scale: 0.95 }}
                                     onClick={handleExportCSV}
                                     className="w-full sm:w-auto flex items-center justify-center gap-2 text-xs font-bold text-primary hover:text-orange-700 transition-colors uppercase tracking-wider border border-primary/20 px-3 py-1.5 rounded-lg hover:bg-orange-50"
                                 >
                                     <Download className="h-3 w-3" /> Export CSV
-                                </button>
+                                </motion.button>
                             </div>
-                        </div>
+                        </motion.div>
 
                         {/* Desktop Table View */}
                         <div className="hidden md:block overflow-x-auto">
@@ -606,13 +610,11 @@ export default function Dashboard() {
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-200 bg-white">
-                                    {results.map((r, index) => {
+                                    {results.map((r) => {
                                         const isTopTier = parseInt(r.statistics?.subscriberCount || '0') > 1000000;
                                         return (
                                             <motion.tr
-                                                initial={{ opacity: 0, y: 10 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                transition={{ delay: index * 0.05 }}
+                                                variants={fadeInUp}
                                                 key={`desktop-${r.id}`}
                                                 className={`hover:bg-slate-50 transition-colors group ${isTopTier ? 'bg-amber-50' : ''}`}
                                             >
@@ -667,13 +669,11 @@ export default function Dashboard() {
 
                         {/* Mobile List/Card View */}
                         <div className="md:hidden divide-y divide-slate-200 bg-white">
-                            {results.map((r, index) => {
+                            {results.map((r) => {
                                 const isTopTier = parseInt(r.statistics?.subscriberCount || '0') > 1000000;
                                 return (
                                     <motion.div
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: index * 0.05 }}
+                                        variants={fadeInUp}
                                         key={`mobile-${r.id}`}
                                         className={`p-4 ${isTopTier ? 'bg-amber-50/40' : ''}`}
                                     >
