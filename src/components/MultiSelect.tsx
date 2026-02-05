@@ -50,6 +50,13 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
         onChange(value.filter(v => v !== optionValue));
     };
 
+    const handleKeyDown = (e: React.KeyboardEvent) => {
+        if ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement).tagName !== 'BUTTON') {
+            e.preventDefault();
+            setIsOpen((prev) => !prev);
+        }
+    };
+
     const displayValue = () => {
         if (value.length === 0) return <span className="text-slate-400">{placeholder}</span>;
 
@@ -62,9 +69,14 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                 {firstTwo.map(opt => (
                     <span key={opt.value} className="bg-slate-100 text-slate-700 text-xs px-1.5 py-0.5 rounded-md flex items-center gap-1">
                         {opt.label}
-                        <span role="button" onClick={(e) => removeOption(e, opt.value)} className="hover:text-red-500 cursor-pointer">
+                        <button
+                            type="button"
+                            onClick={(e) => removeOption(e, opt.value)}
+                            className="hover:text-red-500 cursor-pointer focus:outline-none focus:text-red-600 focus:ring-2 focus:ring-red-500 rounded-sm"
+                            aria-label={`Remove ${opt.label}`}
+                        >
                             <X className="h-3 w-3" />
-                        </span>
+                        </button>
                     </span>
                 ))}
                 {remaining > 0 && (
@@ -84,8 +96,13 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
         <div className="relative" ref={containerRef}>
             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">{label}</label>
             <div
-                className="glass-input min-h-[42px] w-full rounded-lg py-1.5 px-3 text-slate-900 shadow-sm cursor-pointer flex items-center justify-between border border-transparent focus-within:ring-1 focus-within:ring-primary focus-within:border-primary/20 bg-white"
+                role="combobox"
+                aria-expanded={isOpen}
+                aria-haspopup="listbox"
+                tabIndex={0}
+                className="glass-input min-h-[42px] w-full rounded-lg py-1.5 px-3 text-slate-900 shadow-sm cursor-pointer flex items-center justify-between border border-transparent focus-within:ring-1 focus-within:ring-primary focus-within:border-primary/20 bg-white outline-none focus:ring-2 focus:ring-primary/50"
                 onClick={() => setIsOpen(!isOpen)}
+                onKeyDown={handleKeyDown}
             >
                 <div className="flex-1 flex flex-wrap gap-1">
                     {displayValue()}
@@ -94,7 +111,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
             </div>
 
             {isOpen && (
-                <div className="absolute z-10 mt-1 w-full bg-white rounded-lg shadow-lg border border-slate-100 max-h-60 overflow-hidden py-1 flex flex-col">
+                <div role="listbox" className="absolute z-10 mt-1 w-full bg-white rounded-lg shadow-lg border border-slate-100 max-h-60 overflow-hidden py-1 flex flex-col">
                     {/* Search Input */}
                     <div className="px-2 pb-2 pt-1 border-b border-slate-100">
                         <div className="relative">
@@ -115,6 +132,8 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                         {/* "Any / All" Option - Only show if not filtering or matching */}
                         {searchTerm === '' && (
                             <div
+                                role="option"
+                                aria-selected={value.length === 0}
                                 className={`px-3 py-2 text-sm cursor-pointer flex items-center justify-between hover:bg-slate-50 ${value.length === 0 ? 'bg-slate-50 text-primary font-medium' : 'text-slate-700'}`}
                                 onClick={() => { onChange([]); setIsOpen(false); }}
                             >
@@ -134,6 +153,8 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                                 return (
                                     <div
                                         key={option.value}
+                                        role="option"
+                                        aria-selected={isSelected}
                                         className={`px-3 py-2 text-sm cursor-pointer flex items-center justify-between hover:bg-slate-50 ${isSelected ? 'bg-orange-50 text-primary font-medium' : 'text-slate-700'}`}
                                         onClick={() => toggleOption(option.value)}
                                     >
