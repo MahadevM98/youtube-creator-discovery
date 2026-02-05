@@ -84,7 +84,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
         <div className="relative" ref={containerRef}>
             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">{label}</label>
             <div
-                className="glass-input min-h-[42px] w-full rounded-lg py-1.5 px-3 text-slate-900 shadow-sm cursor-pointer flex items-center justify-between border border-transparent focus-within:ring-1 focus-within:ring-primary focus-within:border-primary/20 bg-white"
+                className="glass-input min-h-[42px] w-full rounded-lg py-1.5 px-3 text-base md:text-sm text-slate-900 shadow-sm cursor-pointer flex items-center justify-between border border-transparent focus-within:ring-1 focus-within:ring-primary focus-within:border-primary/20 bg-white"
                 onClick={() => setIsOpen(!isOpen)}
             >
                 <div className="flex-1 flex flex-wrap gap-1">
@@ -102,7 +102,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                             <input
                                 ref={searchInputRef}
                                 type="text"
-                                className="w-full pl-8 pr-3 py-1.5 text-sm bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                                className="w-full pl-8 pr-3 py-2 text-base md:text-sm bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                 placeholder="Search..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -134,7 +134,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                                 return (
                                     <div
                                         key={option.value}
-                                        className={`px-3 py-2 text-sm cursor-pointer flex items-center justify-between hover:bg-slate-50 ${isSelected ? 'bg-orange-50 text-primary font-medium' : 'text-slate-700'}`}
+                                        className={`px-3 py-3 md:py-2 text-base md:text-sm cursor-pointer flex items-center justify-between hover:bg-slate-50 ${isSelected ? 'bg-orange-50 text-primary font-medium' : 'text-slate-700'}`}
                                         onClick={() => toggleOption(option.value)}
                                     >
                                         <span>{option.label}</span>
