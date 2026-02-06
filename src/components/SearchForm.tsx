@@ -97,6 +97,7 @@ export function SearchForm({
                             placeholder="vlog, tech, gaming..."
                             value={keywords}
                             onChange={(e) => setKeywords(e.target.value)}
+                            maxLength={100}
                             required
                         />
                     </div>

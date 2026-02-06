@@ -211,6 +211,7 @@ export default function SettingsPage() {
                                         onChange={(e) => setFullName(e.target.value)}
                                         className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
                                         placeholder="Enter your name"
+                                        maxLength={100}
                                     />
                                 </div>
                                 <div>
@@ -273,6 +274,7 @@ export default function SettingsPage() {
                                             onChange={(e) => setApiKey(e.target.value)}
                                             className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
                                             placeholder="AIzaVy..."
+                                            maxLength={64}
                                         />
                                         <button
                                             type="button"

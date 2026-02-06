@@ -9,3 +9,8 @@
 **Vulnerability:** User input fields (Login, Dashboard) lacked `maxLength` attributes, allowing potentially unbounded input which could lead to DoS or database truncation errors.
 **Learning:** React/HTML inputs do not enforce length limits by default.
 **Prevention:** Enforce `maxLength` on all user inputs: 100 for names, 254 for emails, 128 for passwords.
+
+## 2025-02-12 - Inconsistent Input Validation
+**Vulnerability:** While Login/Dashboard had `maxLength`, Search and Settings forms were missed, exposing them to DoS/truncation risks.
+**Learning:** Security controls (like input limits) must be applied systematically to *all* user inputs, not just prominent ones. Manual review is error-prone.
+**Prevention:** Audited and applied `maxLength` to `SearchForm` (keywords) and `SettingsPage` (name, API key). Added unit tests to enforce these limits preventing regression.
