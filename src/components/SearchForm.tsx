@@ -255,7 +255,7 @@ export function SearchForm({
                                     <input
                                         type="checkbox"
                                         id="hideSaved"
-                                        className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-slate-300 appearance-none cursor-pointer checked:right-0 checked:border-primary checked:bg-primary focus:outline-none"
+                                        className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-slate-300 appearance-none cursor-pointer checked:right-0 checked:border-primary checked:bg-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                                         style={{ right: hideSaved ? '0' : 'auto', left: hideSaved ? 'auto' : '0' }}
                                         checked={hideSaved}
                                         onChange={(e) => setHideSaved(e.target.checked)}
@@ -274,7 +274,7 @@ export function SearchForm({
                                 <input
                                     type="checkbox"
                                     id="advancedToggle"
-                                    className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-slate-300 appearance-none cursor-pointer checked:right-0 checked:border-primary checked:bg-primary focus:outline-none"
+                                    className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-slate-300 appearance-none cursor-pointer checked:right-0 checked:border-primary checked:bg-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                                     style={{ right: advancedSearch ? '0' : 'auto', left: advancedSearch ? 'auto' : '0' }}
                                     checked={advancedSearch}
                                     onChange={(e) => setAdvancedSearch(e.target.checked)}

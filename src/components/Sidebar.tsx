@@ -44,7 +44,7 @@ export default function Sidebar({ className = '', onClose, isMobile = false }: S
                     </h1>
                 </div>
                 {isMobile && onClose && (
-                    <button onClick={onClose} className="p-1 text-slate-400 hover:text-slate-600">
+                    <button onClick={onClose} aria-label="Close sidebar" className="p-1 text-slate-400 hover:text-slate-600">
                         <X className="h-5 w-5" />
                     </button>
                 )}

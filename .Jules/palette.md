@@ -5,3 +5,7 @@
 ## 2025-02-14 - Password Visibility and Accessibility
 **Learning:** Password inputs without visibility toggles are a common frustration and accessibility barrier. Adding a toggle with clear `aria-label` improves usability for everyone, especially those with cognitive disabilities or typing difficulties.
 **Action:** Ensure all password inputs have a visibility toggle (Eye/EyeOff) with state-dependent ARIA labels ("Show password" / "Hide password") and are keyboard accessible.
+
+## 2026-02-06 - Custom Toggle Focus Visibility
+**Learning:** Custom checkboxes (like toggle switches) styled with `appearance-none` and `focus:outline-none` often become invisible to keyboard users because the default focus ring is removed.
+**Action:** Always replace `focus:outline-none` with explicit `focus-visible` styles (e.g., `focus-visible:ring-2`) on custom form controls to ensure accessibility.
