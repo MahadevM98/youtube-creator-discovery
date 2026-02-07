@@ -43,4 +43,23 @@ describe('SearchForm', () => {
     const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming.../i);
     expect(keywordsInput).toHaveAttribute('maxLength', '100');
   });
+
+  it('has accessible match mode toggles', () => {
+    render(
+      <MemoryRouter>
+        <SearchForm {...defaultProps} searchMode="specific" />
+      </MemoryRouter>
+    );
+
+    // Verify the group has the correct label
+    const group = screen.getByRole('group', { name: /match mode/i });
+    expect(group).toBeInTheDocument();
+
+    // Verify buttons and their states
+    const specificButton = screen.getByRole('button', { name: /specific/i });
+    const broadButton = screen.getByRole('button', { name: /broad/i });
+
+    expect(specificButton).toHaveAttribute('aria-pressed', 'true');
+    expect(broadButton).toHaveAttribute('aria-pressed', 'false');
+  });
 });
