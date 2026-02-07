@@ -15,3 +15,27 @@ export function sanitizeForCsv(value: unknown): unknown {
     }
     return value;
 }
+
+/**
+ * Validates and sanitizes a search query.
+ *
+ * @param query The raw search query
+ * @param maxLength Maximum allowed length (default 500)
+ * @returns The sanitized query
+ * @throws Error if the query is too long
+ */
+export function validateSearchQuery(query: string, maxLength = 500): string {
+    if (!query) return '';
+
+    if (query.length > maxLength) {
+        throw new Error('Search query too long');
+    }
+
+    // Remove control characters (ASCII 0-31), but keep standard whitespace (Tab, LF, CR)
+    // ASCII 0-31: \x00-\x1F
+    // \x09 (Tab), \x0A (LF), \x0D (CR) are allowed.
+    // So remove \x00-\x08, \x0B, \x0C, \x0E-\x1F.
+    // Also remove \x7F (DEL).
+    // eslint-disable-next-line no-control-regex
+    return query.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+}
