@@ -218,14 +218,19 @@ export function SearchForm({
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
                                     <Info className="h-4 w-4 text-slate-400" />
-                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Match Mode</label>
+                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700" id="match-mode-label">Match Mode</span>
                                 </div>
-                                <div className="flex items-center gap-2 bg-white rounded-lg p-1 border border-slate-200">
+                                <div
+                                    className="flex items-center gap-2 bg-white rounded-lg p-1 border border-slate-200"
+                                    role="group"
+                                    aria-labelledby="match-mode-label"
+                                >
                                     <motion.button
                                         whileTap={{ scale: 0.95 }}
                                         type="button"
                                         onClick={() => setSearchMode('specific')}
-                                        className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${searchMode === 'specific' ? 'bg-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+                                        aria-pressed={searchMode === 'specific'}
+                                        className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${searchMode === 'specific' ? 'bg-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
                                     >
                                         Specific (AND)
                                     </motion.button>
@@ -233,7 +238,8 @@ export function SearchForm({
                                         whileTap={{ scale: 0.95 }}
                                         type="button"
                                         onClick={() => setSearchMode('broad')}
-                                        className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${searchMode === 'broad' ? 'bg-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+                                        aria-pressed={searchMode === 'broad'}
+                                        className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${searchMode === 'broad' ? 'bg-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
                                     >
                                         Broad (OR)
                                     </motion.button>
