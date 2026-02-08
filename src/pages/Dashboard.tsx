@@ -12,6 +12,7 @@ import { SearchForm } from '../components/SearchForm';
 import { SearchResults } from '../components/SearchResults';
 import { SkeletonLoader } from '../components/SkeletonLoader';
 import { EmptyState } from '../components/EmptyState';
+import SEO from '../components/SEO';
 
 export default function Dashboard() {
     const { user, profile } = useAuth();
@@ -276,6 +277,7 @@ export default function Dashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
             >
+                <SEO title="Dashboard" />
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h2>
                     <p className="text-slate-500">Welcome back, {profile?.full_name || user?.email}</p>
@@ -292,6 +294,7 @@ export default function Dashboard() {
             animate="visible"
             className="space-y-8 pb-10"
         >
+            <SEO title="Dashboard" />
             {/* Header & Help */}
             <motion.div variants={fadeInUp} className="space-y-6">
                 <div>

@@ -6,6 +6,7 @@ import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { sanitizeForCsv } from '../lib/security';
 import { Download } from 'lucide-react';
 import Papa from 'papaparse';
+import SEO from '../components/SEO';
 
 interface SearchRecord {
     id: string;
@@ -92,6 +93,7 @@ export default function HistoryPage() {
     if (!profile?.is_active) {
         return (
             <div className="space-y-4">
+                <SEO title="Search History" />
                 <h2 className="text-2xl font-bold tracking-tight text-slate-900">Search History</h2>
                 <ActivationPlaceholder />
             </div>
@@ -100,6 +102,7 @@ export default function HistoryPage() {
 
     return (
         <div className="space-y-6">
+            <SEO title="Search History" />
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">Search History</h2>
 
             <div className="glass-panel rounded-xl overflow-hidden">

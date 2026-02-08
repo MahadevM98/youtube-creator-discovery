@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
+import { HelmetProvider } from 'react-helmet-async';
 import SettingsPage from './SettingsPage';
 
 // Mock dependencies
@@ -30,7 +31,11 @@ vi.mock('../lib/supabase', () => ({
 
 describe('SettingsPage', () => {
   it('enforces input length limits on sensitive fields for security', async () => {
-    render(<SettingsPage />);
+    render(
+      <HelmetProvider>
+        <SettingsPage />
+      </HelmetProvider>
+    );
 
     // Wait for async effects if necessary, but initial render should show inputs
     const fullNameInput = await screen.findByDisplayValue('Test User');
