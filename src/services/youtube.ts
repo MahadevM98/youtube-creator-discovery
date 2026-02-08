@@ -1,3 +1,4 @@
+import { validateSearchQuery } from '../lib/security';
 
 export interface YouTubeChannel {
     id: string;
@@ -41,6 +42,9 @@ export class YouTubeService {
     async searchChannels(filters: SearchFilters): Promise<{ channels: YouTubeChannel[], nextPageToken?: string, totalResults?: number }> {
         if (!this.apiKey) throw new Error('API Key is required');
 
+        // Sanitize and Validate Query
+        const safeQuery = validateSearchQuery(filters.q);
+
         const targetResults = filters.maxResults || 50;
         let collectedChannels: YouTubeChannel[] = [];
         let nextTokenToReturn: string | undefined = undefined;
@@ -70,11 +74,11 @@ export class YouTubeService {
             searchUrl.searchParams.append('key', this.apiKey);
 
             // Query Construction based on Mode
-            let query = filters.q;
+            let query = safeQuery;
             if (filters.mode === 'specific') {
                 // Specific: "tech uk" -> YouTube finds items with BOTH (implied AND)
-                // We ensure no commas, just spaces
-                query = filters.q.replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+                // We ensure no commas, just spaces. AND explicitly NO PIPES to prevent OR logic bypass.
+                query = safeQuery.replace(/[|,]/g, ' ').replace(/\s+/g, ' ').trim();
             } else {
                 // Broad: "tech|uk" -> YouTube finds items with EITHER
                 // Existing logic usually passed "tech|uk" directly, but let's ensure it
