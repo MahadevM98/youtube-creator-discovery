@@ -19,27 +19,12 @@ export default function LandingPage() {
         }
     };
 
-    const structuredData = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Mwebs Discovery",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "offers": {
-            "@type": "Offer",
-            "price": "49.00",
-            "priceCurrency": "USD"
-        },
-        "description": "The #1 YouTube influencer search tool to find niche-relevant creators in minutes.",
-    };
-
     return (
         <div className="min-h-screen font-sans text-slate-900 bg-white overflow-x-hidden">
             <SEO
-                title="The #1 YouTube Influencer Search Tool - Find Creators Fast"
-                description="Mwebs Discovery is the best YouTube influencer search tool for agencies. Find niche-relevant channels, automate research, and streamline outreach in minutes."
-                keywords="YouTube influencer search tool, find youtube creators, youtube channel crawler, influencer marketing software, youtube agency tools"
-                structuredData={structuredData}
+                title="Find YouTube Creators in Minutes"
+                description="Mwebs Discovery helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach."
+                keywords="YouTube influencer marketing, find youtube creators, youtube creator search, influencer discovery tool, youtube agency software"
             />
             {/* Header */}
             <motion.header
@@ -174,13 +159,13 @@ export default function LandingPage() {
                             variants={fadeInUp}
                             className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6"
                         >
-                            The #1 YouTube Influencer Search Tool to Find Creators Fast
+                            Find niche-relevant YouTube creators in minutes
                         </motion.h1>
                         <motion.p
                             variants={fadeInUp}
                             className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed"
                         >
-                            Mwebs Discovery is the ultimate YouTube influencer search tool for agencies. Stop manually searching and find niche-relevant creators in minutes.
+                            Built for influencer marketers and agencies who are tired of manually searching YouTube to find creators for campaigns.
                         </motion.p>
 
                         <motion.div variants={fadeInUp} className="flex flex-col items-center gap-3">
@@ -203,7 +188,7 @@ export default function LandingPage() {
                             className="mt-12 pt-8 border-t border-slate-200/60"
                         >
                             <p className="text-sm font-medium text-slate-500">
-                                Trusted by agencies to automate their YouTube influencer discovery.
+                                Used by early-stage agencies and marketers to speed up creator research.
                             </p>
                         </motion.div>
                     </motion.div>
@@ -219,7 +204,7 @@ export default function LandingPage() {
                             transition={{ duration: 0.5 }}
                             className="text-3xl font-bold text-slate-900 text-center mb-12 md:mb-16"
                         >
-                            How the Search Tool Works
+                            How it works
                         </motion.h2>
 
                         <motion.div
@@ -233,9 +218,9 @@ export default function LandingPage() {
                             <div className="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-slate-100 -z-10 transform -translate-y-1/2"></div>
 
                             {[
-                                { step: 1, title: "Enter a Niche Keyword", desc: "Type in any keyword (e.g., 'tech review', 'vegan cooking')." },
-                                { step: 2, title: "Get YouTube Creators", desc: "Instantly see relevant channels with email data." },
-                                { step: 3, title: "Start Outreach", desc: "Export the list and start your influencer campaign." }
+                                { step: 1, title: "Enter a niche", desc: "Type in any keyword or topic." },
+                                { step: 2, title: "Get creators", desc: "Instantly see relevant channels." },
+                                { step: 3, title: "Outreach", desc: "Use the list for your campaign." }
                             ].map((item) => (
                                 <motion.div
                                     key={item.step}
@@ -263,7 +248,7 @@ export default function LandingPage() {
                             transition={{ duration: 0.5 }}
                             className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200"
                         >
-                            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">Who needs this Influencer Tool?</h2>
+                            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">Who this is for</h2>
                             <ul className="space-y-4 max-w-md mx-auto mb-10">
                                 {[
                                     "Influencer marketing agencies",
@@ -296,7 +281,7 @@ export default function LandingPage() {
                 <section id="pricing" className="py-16 md:py-24 bg-white">
                     <div className="container mx-auto max-w-xl px-4">
                         <div className="text-center mb-12">
-                            <h2 className="text-3xl font-bold text-slate-900">Simple Pricing</h2>
+                            <h2 className="text-3xl font-bold text-slate-900">Pricing</h2>
                         </div>
 
                         <motion.div
@@ -363,7 +348,7 @@ export default function LandingPage() {
                     >
                         <h2 className="text-2xl md:text-3xl font-bold mb-6">Still manually searching YouTube for creators?</h2>
                         <p className="text-lg md:text-xl text-slate-300 mb-10">
-                            Save hours of research and build creator lists in minutes with our influencer search tool.
+                            Save hours of research and build creator lists in minutes.
                         </p>
                         <Link to={user ? "/dashboard" : "/login"}>
                             <motion.button
