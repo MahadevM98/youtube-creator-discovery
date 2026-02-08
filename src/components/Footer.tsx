@@ -20,9 +20,9 @@ export default function Footer() {
                     <div>
                         <h4 className="font-bold text-xs uppercase tracking-wider text-slate-900 mb-4">Product</h4>
                         <ul className="space-y-2 text-xs text-slate-500">
-                            <li><a href="#" className="hover:text-primary">Search Engine</a></li>
-                            <li><a href="#" className="hover:text-primary">API Console</a></li>
-                            <li><a href="#" className="hover:text-primary">Export Tools</a></li>
+                            <li><Link to="/" className="hover:text-primary">Search Engine</Link></li>
+                            <li><Link to="/pricing" className="hover:text-primary">Pricing</Link></li>
+                            <li><Link to="/blog" className="hover:text-primary">Blog</Link></li>
                         </ul>
                     </div>
                     <div>

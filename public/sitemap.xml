@@ -6,6 +6,31 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://mwebsdiscovery.com/pricing</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mwebsdiscovery.com/blog</loc>
+    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://mwebsdiscovery.com/blog/find-youtube-creators-2025</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mwebsdiscovery.com/blog/manual-vs-automated-influencer-research</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mwebsdiscovery.com/blog/micro-vs-macro-influencers-roi</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mwebsdiscovery.com/login</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>

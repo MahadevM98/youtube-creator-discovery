@@ -1,18 +1,24 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import Footer from '../components/Footer';
+import Header from '../components/Header';
+import PricingSection from '../components/PricingSection';
+import SEO from '../components/SEO';
 
 export default function PricingPage() {
-    const navigate = useNavigate();
-
-    useEffect(() => {
-        // Redirect to landing page pricing section
-        // We use window.location to ensure the hash works correctly if we are already in the app
-        window.location.replace('/#pricing');
-    }, [navigate]);
-
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-50">
-            <p className="text-slate-500">Redirecting to pricing...</p>
+        <div className="min-h-screen font-sans text-slate-900 bg-white">
+             <SEO
+                title="Pricing - Early Adopter Plan"
+                description="Simple, transparent pricing for Mwebs Discovery. Get early access to the most efficient YouTube creator search tool."
+                url="https://mwebsdiscovery.com/pricing"
+            />
+
+            <Header />
+
+            <main className="pt-10">
+                <PricingSection />
+            </main>
+
+            <Footer />
         </div>
     );
 }

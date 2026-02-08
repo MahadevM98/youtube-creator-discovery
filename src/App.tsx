@@ -7,6 +7,8 @@ import HistoryPage from './pages/HistoryPage';
 import SettingsPage from './pages/SettingsPage';
 import LandingPage from './pages/LandingPage';
 import PricingPage from './pages/PricingPage';
+import BlogIndex from './pages/BlogIndex';
+import BlogPost from './pages/BlogPost';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import CompliancePage from './pages/CompliancePage';
@@ -31,6 +33,8 @@ function App() {
           {/* Public Landing Page */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
 
           {/* Legal Pages */}
           <Route path="/terms" element={<TermsPage />} />
