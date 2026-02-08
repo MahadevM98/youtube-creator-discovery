@@ -7,6 +7,7 @@ interface SEOProps {
   image?: string;
   url?: string;
   type?: string;
+  structuredData?: Record<string, any>;
 }
 
 export default function SEO({
@@ -15,7 +16,8 @@ export default function SEO({
   keywords,
   image,
   url,
-  type = 'website'
+  type = 'website',
+  structuredData
 }: SEOProps) {
   const siteTitle = 'Mwebs Discovery';
   const defaultDescription = 'Mwebs Discovery helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach.';
@@ -50,6 +52,11 @@ export default function SEO({
 
       {/* Canonical */}
       <link rel="canonical" href={currentUrl} />
+
+      {/* Structured Data (JSON-LD) */}
+      {structuredData && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      )}
     </Helmet>
   );
 }
