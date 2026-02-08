@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { Terminal, Loader2, AlertCircle, User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import SEO from '../components/SEO';
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -54,6 +55,10 @@ export default function LoginPage() {
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-900 px-4 py-12 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
+            <SEO
+                title="Login"
+                description="Login to Mwebs Discovery to access your dashboard and manage your influencer campaigns."
+            />
             {/* Clean Background */}
             <div className="absolute top-0 left-0 right-0 h-[500px] opacity-10 pointer-events-none">
                  <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-orange-200 rounded-full blur-[120px]" />

@@ -5,6 +5,7 @@ import { Menu, X, Check, Terminal } from 'lucide-react';
 import Footer from '../components/Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer, slideDown, buttonClick } from '../lib/animations';
+import SEO from '../components/SEO';
 
 export default function LandingPage() {
     const { user } = useAuth();
@@ -20,6 +21,11 @@ export default function LandingPage() {
 
     return (
         <div className="min-h-screen font-sans text-slate-900 bg-white overflow-x-hidden">
+            <SEO
+                title="Find YouTube Creators in Minutes"
+                description="Mwebs Discovery helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach."
+                keywords="YouTube influencer marketing, find youtube creators, youtube creator search, influencer discovery tool, youtube agency software"
+            />
             {/* Header */}
             <motion.header
                 initial={{ y: -20, opacity: 0 }}

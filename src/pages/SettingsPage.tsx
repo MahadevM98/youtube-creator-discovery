@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { Key, Save, User, Mail, Shield, Trash2, Eye, EyeOff } from 'lucide-react';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { motion, AnimatePresence } from 'framer-motion';
+import SEO from '../components/SEO';
 
 export default function SettingsPage() {
     const { user, profile } = useAuth();
@@ -158,6 +159,7 @@ export default function SettingsPage() {
             animate="visible"
             className="space-y-8 pb-10"
         >
+            <SEO title="Settings" />
             <motion.div variants={itemVariants}>
                 <h2 className="text-3xl font-bold tracking-tight text-slate-900">Settings</h2>
                 <p className="text-slate-500 text-sm">Manage system preferences</p>

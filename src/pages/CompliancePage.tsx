@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Terminal } from 'lucide-react';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 
 export default function CompliancePage() {
     return (
         <div className="min-h-screen font-sans text-foreground bg-white flex flex-col">
+            <SEO title="Compliance" />
              {/* Header */}
             <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/90 backdrop-blur-xl">
                 <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
