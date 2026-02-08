@@ -3,7 +3,7 @@ import { useAuth } from '../contexts/AuthContext';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { YouTubeService, type SearchFilters, type YouTubeChannel } from '../services/youtube';
 import { supabase } from '../lib/supabase';
-import { sanitizeForCsv } from '../lib/security';
+import { sanitizeForCsv, validateSearchQuery } from '../lib/security';
 import { TrendingUp } from 'lucide-react';
 import Papa from 'papaparse';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -165,7 +165,8 @@ export default function Dashboard() {
                     let searchId: string | null = null;
 
                     if (!pageToken) {
-                        const kwList = keywords.split(/,| /).map(k => k.trim()).filter(k => k);
+                        const safeKeywords = validateSearchQuery(keywords);
+                        const kwList = safeKeywords.split(/,| /).map(k => k.trim()).filter(k => k);
                         const { data: searchData, error: searchError } = await supabase
                             .from('searches')
                             .insert({
@@ -249,8 +250,8 @@ export default function Dashboard() {
         const rows = results.map(r => ({
             Channel: sanitizeForCsv(r.title),
             URL: sanitizeForCsv(`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`),
-            Subscribers: r.statistics?.subscriberCount || 0,
-            Videos: r.statistics?.videoCount || 0,
+            Subscribers: sanitizeForCsv(r.statistics?.subscriberCount || 0),
+            Videos: sanitizeForCsv(r.statistics?.videoCount || 0),
             Country: sanitizeForCsv(r.country),
             Description: sanitizeForCsv(r.description)
         }));
