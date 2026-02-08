@@ -90,8 +90,9 @@ export function SearchForm({
             <div className="glass-panel p-4 md:p-6 rounded-xl">
                 <form onSubmit={onSearch} className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-4 items-end">
                     <div className="lg:col-span-2">
-                        <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Keywords <span className="text-red-500">*</span></label>
+                        <label htmlFor="keywords" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Keywords <span className="text-red-500">*</span></label>
                         <input
+                            id="keywords"
                             type="text"
                             className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
                             placeholder="vlog, tech, gaming..."
@@ -117,9 +118,10 @@ export function SearchForm({
                     </div>
 
                     <div>
-                        <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Language</label>
+                        <label htmlFor="language" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Language</label>
                         <div className="relative mt-2">
                             <select
+                                id="language"
                                 className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-base md:text-sm bg-white"
                                 value={language}
                                 onChange={(e) => setLanguage(e.target.value)}
@@ -134,9 +136,10 @@ export function SearchForm({
                     </div>
 
                     <div>
-                        <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Category</label>
+                        <label htmlFor="category" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Category</label>
                         <div className="relative mt-2">
                             <select
+                                id="category"
                                 className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-base md:text-sm bg-white"
                                 value={category}
                                 onChange={(e) => setCategory(e.target.value)}
@@ -151,9 +154,10 @@ export function SearchForm({
                     </div>
 
                     <div>
-                        <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Sort By</label>
+                        <label htmlFor="sortBy" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Sort By</label>
                         <div className="relative mt-2">
                             <select
+                                id="sortBy"
                                 className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-base md:text-sm bg-white"
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value)}
@@ -172,9 +176,10 @@ export function SearchForm({
                     </div>
 
                     <div>
-                        <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Max Results</label>
+                        <label htmlFor="maxResults" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Max Results</label>
                         <div className="relative mt-2">
                             <select
+                                id="maxResults"
                                 className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 shadow-sm appearance-none focus:outline-none focus:ring-1 text-base md:text-sm bg-white"
                                 value={maxResults}
                                 onChange={(e) => setMaxResults(Number(e.target.value))}
@@ -191,18 +196,24 @@ export function SearchForm({
 
                     <div className="flex gap-3 lg:col-span-2">
                         <div className="flex-1">
-                            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Min Subs</label>
+                            <label htmlFor="minSubs" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Min Subs</label>
                             <input
+                                id="minSubs"
                                 type="number"
+                                min="0"
+                                placeholder="0"
                                 className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
                                 value={minSubs}
                                 onChange={(e) => setMinSubs(e.target.value === '' ? '' : Number(e.target.value))}
                             />
                         </div>
                         <div className="flex-1">
-                            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Max Subs</label>
+                            <label htmlFor="maxSubs" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Max Subs</label>
                             <input
+                                id="maxSubs"
                                 type="number"
+                                min="0"
+                                placeholder="100000"
                                 className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
                                 value={maxSubs}
                                 onChange={(e) => setMaxSubs(e.target.value === '' ? '' : Number(e.target.value))}
@@ -250,8 +261,14 @@ export function SearchForm({
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
                                     <div className="group relative flex items-center">
-                                        <AlertCircle className="h-4 w-4 text-orange-500 cursor-help" />
-                                        <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-white text-[10px] rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                                        <button
+                                            type="button"
+                                            className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
+                                            aria-label="Information about hiding saved channels"
+                                        >
+                                            <AlertCircle className="h-4 w-4 text-orange-500 cursor-help" />
+                                        </button>
+                                        <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-white text-[10px] rounded shadow-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none z-10">
                                             Checking this will filter out any channels you have previously saved to the database.
                                         </div>
                                     </div>
