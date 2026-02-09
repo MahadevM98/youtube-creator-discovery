@@ -65,8 +65,8 @@ export default function HistoryPage() {
             const rows = data.map((r: any) => ({
                 Channel: sanitizeForCsv(r.channel_name),
                 URL: sanitizeForCsv(r.channel_url),
-                Subscribers: r.subscriber_count,
-                Videos: r.video_count,
+                Subscribers: sanitizeForCsv(r.subscriber_count),
+                Videos: sanitizeForCsv(r.video_count),
                 Country: sanitizeForCsv(r.country),
                 Description: sanitizeForCsv(r.description)
             }));
