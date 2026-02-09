@@ -62,4 +62,31 @@ describe('SearchForm', () => {
     expect(specificButton).toHaveAttribute('aria-pressed', 'true');
     expect(broadButton).toHaveAttribute('aria-pressed', 'false');
   });
+
+  it('has accessible min/max subscriber inputs', () => {
+    render(
+      <MemoryRouter>
+        <SearchForm {...defaultProps} />
+      </MemoryRouter>
+    );
+
+    const minSubsInput = screen.getByLabelText(/min subs/i);
+    const maxSubsInput = screen.getByLabelText(/max subs/i);
+
+    expect(minSubsInput).toHaveAttribute('min', '0');
+    expect(maxSubsInput).toHaveAttribute('min', '0');
+    expect(minSubsInput).toHaveAttribute('placeholder', '0');
+    expect(maxSubsInput).toHaveAttribute('placeholder', '100000');
+  });
+
+  it('has accessible hide saved info button', () => {
+    render(
+      <MemoryRouter>
+        <SearchForm {...defaultProps} />
+      </MemoryRouter>
+    );
+
+    const infoButton = screen.getByRole('button', { name: /information about hiding saved channels/i });
+    expect(infoButton).toBeInTheDocument();
+  });
 });
