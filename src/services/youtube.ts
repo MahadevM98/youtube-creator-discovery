@@ -34,9 +34,29 @@ export interface SearchFilters {
 export class YouTubeService {
     private apiKey: string;
     private baseUrl = 'https://www.googleapis.com/youtube/v3';
+    private timeout = 10000; // 10 seconds timeout
 
     constructor(apiKey: string) {
         this.apiKey = apiKey;
+    }
+
+    private async fetchWithTimeout(url: string, options: RequestInit = {}): Promise<Response> {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), this.timeout);
+        try {
+            const response = await fetch(url, {
+                ...options,
+                signal: controller.signal
+            });
+            clearTimeout(id);
+            return response;
+        } catch (error) {
+            clearTimeout(id);
+            if (error instanceof Error && error.name === 'AbortError') {
+                throw new Error('Request timed out');
+            }
+            throw error;
+        }
     }
 
     async searchChannels(filters: SearchFilters): Promise<{ channels: YouTubeChannel[], nextPageToken?: string, totalResults?: number }> {
@@ -109,7 +129,7 @@ export class YouTubeService {
                 searchUrl.searchParams.append('order', filters.order);
             }
 
-            const searchRes = await fetch(searchUrl.toString());
+            const searchRes = await this.fetchWithTimeout(searchUrl.toString());
             const searchData = await searchRes.json();
 
             if (!searchRes.ok) {
@@ -191,7 +211,7 @@ export class YouTubeService {
             channelsUrl.searchParams.append('id', chunk.join(','));
             channelsUrl.searchParams.append('key', this.apiKey);
 
-            const channelsRes = await fetch(channelsUrl.toString());
+            const channelsRes = await this.fetchWithTimeout(channelsUrl.toString());
             const channelsData = await channelsRes.json();
 
             if (!channelsRes.ok) {
