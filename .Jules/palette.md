@@ -9,3 +9,7 @@
 ## 2026-02-06 - Custom Toggle Focus Visibility
 **Learning:** Custom checkboxes (like toggle switches) styled with `appearance-none` and `focus:outline-none` often become invisible to keyboard users because the default focus ring is removed.
 **Action:** Always replace `focus:outline-none` with explicit `focus-visible` styles (e.g., `focus-visible:ring-2`) on custom form controls to ensure accessibility.
+
+## 2026-02-09 - Character Counters for Limited Inputs
+**Learning:** Inputs with `maxLength` attributes often frustrate users when they hit the limit unexpectedly without visual feedback. A simple "current/max" counter provides necessary context.
+**Action:** Always include a visual character counter for inputs with `maxLength` < 200, positioned near the label or input.

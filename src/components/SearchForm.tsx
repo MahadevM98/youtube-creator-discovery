@@ -90,7 +90,12 @@ export function SearchForm({
             <div className="glass-panel p-4 md:p-6 rounded-xl">
                 <form onSubmit={onSearch} className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-4 items-end">
                     <div className="lg:col-span-2">
-                        <label htmlFor="keywords" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Keywords <span className="text-red-500">*</span></label>
+                        <div className="flex justify-between items-center mb-2">
+                            <label htmlFor="keywords" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide">Keywords <span className="text-red-500">*</span></label>
+                            <span className="text-xs text-slate-400 font-medium" aria-hidden="true">
+                                {keywords.length}/100
+                            </span>
+                        </div>
                         <input
                             id="keywords"
                             type="text"
