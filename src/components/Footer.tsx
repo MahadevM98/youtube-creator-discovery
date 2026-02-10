@@ -43,9 +43,9 @@ export default function Footer() {
                 <div className="mt-12 border-t border-slate-200 pt-8 flex justify-between items-center text-xs text-slate-500">
                     <p>© 2026 Mwebs.io. All rights reserved.</p>
                     <div className="flex gap-4">
-                        <a href="#" className="hover:text-slate-900">Twitter</a>
-                        <a href="#" className="hover:text-slate-900">LinkedIn</a>
-                        <a href="#" className="hover:text-slate-900">Github</a>
+                        <a href="https://twitter.com/mwebsdiscovery" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900" aria-label="Twitter">Twitter</a>
+                        <a href="https://linkedin.com/company/mwebs" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900" aria-label="LinkedIn">LinkedIn</a>
+                        <a href="https://github.com/mwebs" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900" aria-label="GitHub">Github</a>
                     </div>
                 </div>
             </div>
