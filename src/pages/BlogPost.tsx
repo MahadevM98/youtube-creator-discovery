@@ -21,18 +21,45 @@ export default function BlogPost() {
 
     const structuredData = {
         "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": post.title,
-        "description": post.excerpt,
-        "author": {
-            "@type": "Organization",
-            "name": post.author
-        },
-        "datePublished": post.date,
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": `https://mwebsdiscovery.com/blog/${post.slug}`
-        }
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://mwebsdiscovery.com"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Blog",
+                        "item": "https://mwebsdiscovery.com/blog"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": post.title,
+                        "item": `https://mwebsdiscovery.com/blog/${post.slug}`
+                    }
+                ]
+            },
+            {
+                "@type": "BlogPosting",
+                "headline": post.title,
+                "description": post.excerpt,
+                "author": {
+                    "@type": "Organization",
+                    "name": post.author
+                },
+                "datePublished": post.date,
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": `https://mwebsdiscovery.com/blog/${post.slug}`
+                }
+            }
+        ]
     };
 
     return (
