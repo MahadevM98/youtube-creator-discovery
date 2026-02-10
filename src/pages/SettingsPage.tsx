@@ -244,7 +244,7 @@ export default function SettingsPage() {
                                         whileTap={{ scale: 0.98 }}
                                         type="submit"
                                         disabled={updatingProfile}
-                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-md hover:bg-primary/90 transition-all disabled:opacity-50"
+                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-md hover:bg-primary/90 transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                                     >
                                         {updatingProfile ? 'Saving...' : <><Save className="mr-2 h-4 w-4" /> Save Changes</>}
                                     </motion.button>
@@ -281,7 +281,7 @@ export default function SettingsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setShowApiKey(!showApiKey)}
-                                            className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600"
+                                            className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 rounded-r-lg"
                                             aria-label={showApiKey ? "Hide API Key" : "Show API Key"}
                                         >
                                             {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -295,7 +295,7 @@ export default function SettingsPage() {
                                         whileTap={{ scale: 0.98 }}
                                         type="submit"
                                         disabled={keyLoading}
-                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-md hover:bg-primary/90 transition-all disabled:opacity-50"
+                                        className="flex items-center justify-center bg-primary text-white border border-transparent rounded-lg px-4 py-2.5 text-sm font-semibold shadow-md hover:bg-primary/90 transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                                     >
                                         {keyLoading ? 'Saving...' : <><Save className="mr-2 h-4 w-4" /> Save API Key</>}
                                     </motion.button>
@@ -307,7 +307,7 @@ export default function SettingsPage() {
                                             type="button"
                                             onClick={handleDeleteKey}
                                             disabled={keyLoading}
-                                            className="flex items-center justify-center border border-red-200 bg-red-50 rounded-lg px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 transition-all disabled:opacity-50"
+                                            className="flex items-center justify-center border border-red-200 bg-red-50 rounded-lg px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
                                         >
                                             <Trash2 className="mr-2 h-4 w-4" /> Delete Key
                                         </motion.button>

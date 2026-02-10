@@ -13,3 +13,7 @@
 ## 2026-02-09 - Character Counters for Limited Inputs
 **Learning:** Inputs with `maxLength` attributes often frustrate users when they hit the limit unexpectedly without visual feedback. A simple "current/max" counter provides necessary context.
 **Action:** Always include a visual character counter for inputs with `maxLength` < 200, positioned near the label or input.
+
+## 2026-02-19 - Consistent Focus on Embedded Toggles
+**Learning:** Interactive elements embedded within inputs (like password or API key visibility toggles) are often overlooked for focus styles, making them invisible to keyboard navigation despite having `aria-label`.
+**Action:** Ensure embedded buttons have explicit `focus:ring-2` styles that match the input's focus state, including `rounded-r-lg` or `ring-offset` adjustments for visual continuity.
