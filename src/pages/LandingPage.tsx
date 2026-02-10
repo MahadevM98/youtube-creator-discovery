@@ -38,9 +38,9 @@ export default function LandingPage() {
     return (
         <div className="min-h-screen font-sans text-slate-900 bg-white overflow-x-hidden">
             <SEO
-                title="Find YouTube Creators in Minutes"
-                description="Mwebs Discovery helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach."
-                keywords="YouTube influencer marketing, find youtube creators, youtube creator search, influencer discovery tool, youtube agency software"
+                title="Find YouTube Creators | Best Modash Alternative 2026"
+                description="The most precise tool to find YouTube creators in 2026. Mwebs Discovery is the affordable Modash alternative for agencies and brands. Search by niche, engagement, and more."
+                keywords="find youtube creators, youtube influencer search, modash alternative, youtube creator discovery, influencer marketing tools 2026, find micro influencers"
                 structuredData={structuredData}
             />
             {/* Header */}
@@ -178,13 +178,13 @@ export default function LandingPage() {
                             variants={fadeInUp}
                             className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6"
                         >
-                            Find niche-relevant YouTube creators in minutes
+                            The Best Way to <span className="text-orange-600">Find YouTube Creators</span> in 2026
                         </motion.h1>
                         <motion.p
                             variants={fadeInUp}
                             className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed"
                         >
-                            Built for influencer marketers and agencies who are tired of manually searching YouTube to find creators for campaigns.
+                            Stop wasting time on manual searches. Mwebs Discovery is the high-precision, affordable <strong>Modash alternative</strong> for agencies and brands.
                         </motion.p>
 
                         <motion.div variants={fadeInUp} className="flex flex-col items-center gap-3">
@@ -293,6 +293,71 @@ export default function LandingPage() {
                                 Not built for creators or casual users.<br />This filters the right buyers.
                             </p>
                         </motion.div>
+                    </div>
+                </section>
+
+                {/* 4. WHY CHOOSE MWEBS (Comparison) */}
+                <section className="py-16 md:py-24 bg-white">
+                    <div className="container mx-auto max-w-5xl px-4">
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="text-3xl font-bold text-slate-900 text-center mb-16"
+                        >
+                            Why Agencies Switch from Competitors
+                        </motion.h2>
+
+                        <div className="grid md:grid-cols-2 gap-8">
+                            <motion.div
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                className="bg-slate-50 rounded-2xl p-8 border border-slate-200"
+                            >
+                                <h3 className="text-xl font-bold text-slate-900 mb-4">Other Tools (e.g., Modash, Tagger)</h3>
+                                <ul className="space-y-4">
+                                    <li className="flex items-start gap-3 text-slate-600">
+                                        <X className="h-5 w-5 text-red-500 shrink-0 mt-0.5" />
+                                        <span>Expensive enterprise contracts ($500+/mo)</span>
+                                    </li>
+                                    <li className="flex items-start gap-3 text-slate-600">
+                                        <X className="h-5 w-5 text-red-500 shrink-0 mt-0.5" />
+                                        <span>Complex interfaces with steep learning curves</span>
+                                    </li>
+                                    <li className="flex items-start gap-3 text-slate-600">
+                                        <X className="h-5 w-5 text-red-500 shrink-0 mt-0.5" />
+                                        <span>Often include bloated features you don't use</span>
+                                    </li>
+                                </ul>
+                            </motion.div>
+
+                            <motion.div
+                                initial={{ opacity: 0, x: 20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                className="bg-orange-50 rounded-2xl p-8 border border-orange-100 relative overflow-hidden"
+                            >
+                                <div className="absolute top-0 right-0 bg-orange-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                                    RECOMMENDED
+                                </div>
+                                <h3 className="text-xl font-bold text-slate-900 mb-4">Mwebs Discovery</h3>
+                                <ul className="space-y-4">
+                                    <li className="flex items-start gap-3 text-slate-700">
+                                        <Check className="h-5 w-5 text-orange-600 shrink-0 mt-0.5" />
+                                        <span>Affordable, transparent pricing</span>
+                                    </li>
+                                    <li className="flex items-start gap-3 text-slate-700">
+                                        <Check className="h-5 w-5 text-orange-600 shrink-0 mt-0.5" />
+                                        <span>Laser-focused on <strong>finding creators</strong> fast</span>
+                                    </li>
+                                    <li className="flex items-start gap-3 text-slate-700">
+                                        <Check className="h-5 w-5 text-orange-600 shrink-0 mt-0.5" />
+                                        <span>Real-time data directly from YouTube API</span>
+                                    </li>
+                                </ul>
+                            </motion.div>
+                        </div>
                     </div>
                 </section>
 
