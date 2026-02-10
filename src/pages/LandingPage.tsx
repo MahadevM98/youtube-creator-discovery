@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { Menu, X, Check, Terminal } from 'lucide-react';
+import { Menu, X, Check, Terminal, Search, Globe, Zap, Users } from 'lucide-react';
 import Footer from '../components/Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer, slideDown, buttonClick } from '../lib/animations';
@@ -32,7 +32,36 @@ export default function LandingPage() {
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock"
         },
-        "description": "Mwebs Discovery helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach."
+        "description": "Mwebs Discovery helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach.",
+        "mainEntity": {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How does Mwebs help me find YouTube creators?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Mwebs Discovery uses advanced filters to search millions of YouTube channels. You can filter by niche keywords, subscriber count, country, and engagement metrics to find the perfect influencers for your brand."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is this a good Modash alternative?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, Mwebs Discovery is designed as an affordable Modash alternative. We provide high-precision data directly from the YouTube API without the enterprise price tag."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Can I search for creators by location?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Absolutely. You can filter creators by country to ensure your influencer marketing campaigns target the right geographic audience."
+                    }
+                }
+            ]
+        }
     };
 
     return (
@@ -64,6 +93,7 @@ export default function LandingPage() {
                     {/* Desktop Nav */}
                     <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
                         <button onClick={() => scrollToSection('how-it-works')} className="hover:text-orange-600 transition-colors">How it works</button>
+                        <button onClick={() => scrollToSection('features')} className="hover:text-orange-600 transition-colors">Features</button>
                         <button onClick={() => scrollToSection('pricing')} className="hover:text-orange-600 transition-colors">Pricing</button>
                         <Link to="/blog" className="hover:text-orange-600 transition-colors">Blog</Link>
                     </nav>
@@ -137,6 +167,7 @@ export default function LandingPage() {
                         >
                             <div className="p-4 flex flex-col space-y-4 text-sm font-medium text-slate-600">
                                 <button onClick={() => scrollToSection('how-it-works')} className="text-left py-2 hover:text-orange-600">How it works</button>
+                                <button onClick={() => scrollToSection('features')} className="text-left py-2 hover:text-orange-600">Features</button>
                                 <button onClick={() => scrollToSection('pricing')} className="text-left py-2 hover:text-orange-600">Pricing</button>
                                 <Link to="/blog" className="text-left py-2 hover:text-orange-600">Blog</Link>
                                 <hr className="border-slate-200" />
@@ -257,15 +288,72 @@ export default function LandingPage() {
                     </div>
                 </section>
 
+                {/* FEATURES SECTION (New) */}
+                <section id="features" className="py-16 md:py-24 bg-slate-50">
+                    <div className="container mx-auto max-w-5xl px-4">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="text-center mb-16"
+                        >
+                            <h2 className="text-3xl font-bold text-slate-900 mb-4">Powerful Features for Modern Agencies</h2>
+                            <p className="text-slate-600 text-lg max-w-2xl mx-auto">
+                                Everything you need to discover and vet YouTube influencers, faster and more accurately.
+                            </p>
+                        </motion.div>
+
+                        <div className="grid md:grid-cols-2 gap-8">
+                            {[
+                                {
+                                    icon: Search,
+                                    title: "Advanced Search Filters",
+                                    desc: "Drill down by subscriber count, view counts, and specific keywords to find creators that match your exact criteria. No more sifting through irrelevant channels."
+                                },
+                                {
+                                    icon: Globe,
+                                    title: "Location-Based Discovery",
+                                    desc: "Need creators in the UK, US, or Germany? Filter by country to ensure your influencer marketing budget reaches the right audience."
+                                },
+                                {
+                                    icon: Zap,
+                                    title: "Real-Time API Data",
+                                    desc: "We don't use stale databases. Our tool pulls data directly from the YouTube API, ensuring you see the most current subscriber and view metrics."
+                                },
+                                {
+                                    icon: Users,
+                                    title: "Micro-Influencer Discovery",
+                                    desc: "Find hidden gems with high engagement. Perfect for brands looking to maximize ROI with micro-influencers."
+                                }
+                            ].map((feature, i) => (
+                                <motion.div
+                                    key={i}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.1 }}
+                                    className="bg-white p-6 rounded-xl shadow-sm border border-slate-200"
+                                >
+                                    <div className="h-10 w-10 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center mb-4">
+                                        <feature.icon className="h-6 w-6" />
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-900 mb-2">{feature.title}</h3>
+                                    <p className="text-slate-600">{feature.desc}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
                 {/* 3. WHO IT'S FOR */}
-                <section className="py-16 md:py-24 bg-slate-50">
+                <section className="py-16 md:py-24 bg-white">
                     <div className="container mx-auto max-w-3xl px-4">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5 }}
-                            className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200"
+                            className="bg-slate-50 rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200"
                         >
                             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">Who this is for</h2>
                             <ul className="space-y-4 max-w-md mx-auto mb-10">
@@ -297,7 +385,7 @@ export default function LandingPage() {
                 </section>
 
                 {/* 4. WHY CHOOSE MWEBS (Comparison) */}
-                <section className="py-16 md:py-24 bg-white">
+                <section className="py-16 md:py-24 bg-slate-50">
                     <div className="container mx-auto max-w-5xl px-4">
                         <motion.h2
                             initial={{ opacity: 0, y: 20 }}
@@ -313,7 +401,7 @@ export default function LandingPage() {
                                 initial={{ opacity: 0, x: -20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
-                                className="bg-slate-50 rounded-2xl p-8 border border-slate-200"
+                                className="bg-white rounded-2xl p-8 border border-slate-200"
                             >
                                 <h3 className="text-xl font-bold text-slate-900 mb-4">Other Tools (e.g., Modash, Tagger)</h3>
                                 <ul className="space-y-4">
@@ -357,6 +445,53 @@ export default function LandingPage() {
                                     </li>
                                 </ul>
                             </motion.div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* FAQ SECTION (New) */}
+                <section className="py-16 md:py-24 bg-white">
+                    <div className="container mx-auto max-w-3xl px-4">
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="text-3xl font-bold text-slate-900 text-center mb-12"
+                        >
+                            Frequently Asked Questions
+                        </motion.h2>
+
+                        <div className="space-y-8">
+                            {[
+                                {
+                                    q: "What is Mwebs Discovery?",
+                                    a: "Mwebs Discovery is a search engine designed specifically for finding YouTube creators. It helps agencies and brands filter through millions of channels to find the perfect match for their influencer marketing campaigns."
+                                },
+                                {
+                                    q: "How does the search work?",
+                                    a: "You enter a niche keyword (like 'tech reviews' or 'vegan cooking'), set filters for subscriber count and location, and our system queries the YouTube API to return relevant, active channels."
+                                },
+                                {
+                                    q: "Is this a free tool?",
+                                    a: "We offer a paid subscription that gives you unlimited access to search and filtering. This sustainable model allows us to provide high-quality, real-time data without selling your information."
+                                },
+                                {
+                                    q: "Can I cancel anytime?",
+                                    a: "Yes, you can cancel your subscription at any time from your dashboard settings. There are no long-term contracts."
+                                }
+                            ].map((faq, i) => (
+                                <motion.div
+                                    key={i}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.1 }}
+                                    className="border-b border-slate-100 pb-6"
+                                >
+                                    <h3 className="text-xl font-bold text-slate-900 mb-2">{faq.q}</h3>
+                                    <p className="text-slate-600 leading-relaxed">{faq.a}</p>
+                                </motion.div>
+                            ))}
                         </div>
                     </div>
                 </section>
