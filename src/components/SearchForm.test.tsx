@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { SearchForm } from './SearchForm';
 import { MemoryRouter } from 'react-router-dom';
@@ -88,5 +88,31 @@ describe('SearchForm', () => {
 
     const infoButton = screen.getByRole('button', { name: /information about hiding saved channels/i });
     expect(infoButton).toBeInTheDocument();
+  });
+
+  it('shows clear button when keywords are present and clears input on click', () => {
+    const setKeywords = vi.fn();
+    render(
+      <MemoryRouter>
+        <SearchForm {...defaultProps} keywords="gaming" setKeywords={setKeywords} />
+      </MemoryRouter>
+    );
+
+    const clearButton = screen.getByRole('button', { name: /clear keywords/i });
+    expect(clearButton).toBeInTheDocument();
+
+    fireEvent.click(clearButton);
+    expect(setKeywords).toHaveBeenCalledWith('');
+  });
+
+  it('hides clear button when keywords are empty', () => {
+    render(
+      <MemoryRouter>
+        <SearchForm {...defaultProps} keywords="" />
+      </MemoryRouter>
+    );
+
+    const clearButton = screen.queryByRole('button', { name: /clear keywords/i });
+    expect(clearButton).not.toBeInTheDocument();
   });
 });
