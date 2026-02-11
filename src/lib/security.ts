@@ -39,3 +39,14 @@ export function validateSearchQuery(query: string, maxLength = 500): string {
     // eslint-disable-next-line no-control-regex
     return query.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
 }
+
+/**
+ * Safely stringifies a JSON object, escaping HTML characters to prevent XSS
+ * when embedding JSON in HTML (e.g., in <script> tags).
+ *
+ * @param value The value to stringify
+ * @returns The safe JSON string
+ */
+export function safeJsonStringify(value: unknown): string {
+    return JSON.stringify(value).replace(/</g, '\\u003c');
+}
