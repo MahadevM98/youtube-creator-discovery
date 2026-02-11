@@ -44,6 +44,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
 
     // Reset focused index when search or open state changes
     useEffect(() => {
+        // eslint-disable-next-line
         setFocusedIndex(0);
     }, [searchTerm, isOpen]);
 

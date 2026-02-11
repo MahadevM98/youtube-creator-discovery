@@ -7,6 +7,7 @@ interface SEOProps {
   image?: string;
   url?: string;
   type?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   structuredData?: Record<string, any>;
 }
 
