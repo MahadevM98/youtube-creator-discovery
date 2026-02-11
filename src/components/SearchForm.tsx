@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Search, AlertCircle, Info, Loader2, RotateCcw } from 'lucide-react';
+import { Search, AlertCircle, Info, Loader2, RotateCcw, X } from 'lucide-react';
 import { MultiSelect } from './MultiSelect';
 import { countries } from '../data/countries';
 import { languages } from '../data/languages';
@@ -96,16 +96,28 @@ export function SearchForm({
                                 {keywords.length}/100
                             </span>
                         </div>
-                        <input
-                            id="keywords"
-                            type="text"
-                            className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
-                            placeholder="vlog, tech, gaming..."
-                            value={keywords}
-                            onChange={(e) => setKeywords(e.target.value)}
-                            maxLength={100}
-                            required
-                        />
+                        <div className="relative">
+                            <input
+                                id="keywords"
+                                type="text"
+                                className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
+                                placeholder="vlog, tech, gaming..."
+                                value={keywords}
+                                onChange={(e) => setKeywords(e.target.value)}
+                                maxLength={100}
+                                required
+                            />
+                            {keywords.length > 0 && (
+                                <button
+                                    type="button"
+                                    onClick={() => setKeywords('')}
+                                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 rounded-r-lg"
+                                    aria-label="Clear keywords"
+                                >
+                                    <X className="h-4 w-4" />
+                                </button>
+                            )}
+                        </div>
                     </div>
 
                     <div>
