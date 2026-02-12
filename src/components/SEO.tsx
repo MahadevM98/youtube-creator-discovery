@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { safeJsonStringify } from '../lib/security';
 
 interface SEOProps {
   title?: string;
@@ -56,7 +57,7 @@ export default function SEO({
 
       {/* Structured Data (JSON-LD) */}
       {structuredData && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(structuredData) }} />
       )}
     </Helmet>
   );
