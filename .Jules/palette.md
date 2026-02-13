@@ -17,3 +17,7 @@
 ## 2026-02-19 - Consistent Focus on Embedded Toggles
 **Learning:** Interactive elements embedded within inputs (like password or API key visibility toggles) are often overlooked for focus styles, making them invisible to keyboard navigation despite having `aria-label`.
 **Action:** Ensure embedded buttons have explicit `focus:ring-2` styles that match the input's focus state, including `rounded-r-lg` or `ring-offset` adjustments for visual continuity.
+
+## 2026-02-20 - Clear Button for Search Inputs
+**Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
+**Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
