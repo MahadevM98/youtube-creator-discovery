@@ -1,6 +1,6 @@
 
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, FileText, LogOut, Settings, X } from 'lucide-react';
+import { LayoutDashboard, FileText, LogOut, Settings, X, Key } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { motion, type Variants } from 'framer-motion';
 
@@ -20,6 +20,7 @@ export default function Sidebar({ className = '', onClose, isMobile = false }: S
         { name: 'DASHBOARD', to: '/dashboard', icon: LayoutDashboard },
         { name: 'HISTORY', to: '/dashboard/history', icon: FileText },
         { name: 'SETTINGS', to: '/dashboard/settings', icon: Settings },
+        { name: 'API GUIDE', to: '/dashboard/settings/youtube-api-guide', icon: Key },
     ];
 
     const desktopVariants: Variants = {
