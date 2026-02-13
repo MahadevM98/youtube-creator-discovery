@@ -8,8 +8,8 @@
  */
 export function sanitizeForCsv(value: unknown): unknown {
     if (typeof value === 'string') {
-        // Regex checks for strings starting with =, +, -, or @
-        if (/^[=+\-@]/.test(value)) {
+        // Regex checks for strings starting with =, +, -, @, Tab (\t), or Carriage Return (\r)
+        if (/^[=+\-@\t\r]/.test(value)) {
             return `'${value}`;
         }
     }
