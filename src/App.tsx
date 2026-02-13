@@ -12,6 +12,7 @@ import BlogPost from './pages/BlogPost';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import CompliancePage from './pages/CompliancePage';
+import ProgrammaticSEOPage from './pages/ProgrammaticSEOPage';
 
 function PrivateRoute({ children }: { children: React.ReactElement }) {
   const { session, loading } = useAuth();
@@ -40,6 +41,11 @@ function App() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/compliance" element={<CompliancePage />} />
+
+          {/* Programmatic SEO Pages */}
+          <Route path="/creators/location/:slug" element={<ProgrammaticSEOPage type="country" />} />
+          <Route path="/creators/niche/:slug" element={<ProgrammaticSEOPage type="niche" />} />
+          <Route path="/creators/language/:slug" element={<ProgrammaticSEOPage type="language" />} />
 
           {/* Protected Routes */}
           <Route
