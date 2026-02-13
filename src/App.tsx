@@ -13,6 +13,7 @@ import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import CompliancePage from './pages/CompliancePage';
 import ProgrammaticSEOPage from './pages/ProgrammaticSEOPage';
+import YouTubeKeyGuidePage from './pages/YouTubeKeyGuidePage';
 
 function PrivateRoute({ children }: { children: React.ReactElement }) {
   const { session, loading } = useAuth();
@@ -58,6 +59,7 @@ function App() {
           >
             <Route index element={<Dashboard />} />
             <Route path="settings" element={<SettingsPage />} />
+            <Route path="settings/youtube-api-guide" element={<YouTubeKeyGuidePage />} />
             <Route path="history" element={<HistoryPage />} />
           </Route>
 
