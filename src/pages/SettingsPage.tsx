@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { Key, Save, User, Mail, Shield, Trash2, Eye, EyeOff } from 'lucide-react';
@@ -264,6 +265,10 @@ export default function SettingsPage() {
                         <div className="p-6">
                             <p className="text-xs text-slate-500 mb-6">
                                 Required for search operations. Obtain key from <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="text-primary underline hover:text-orange-700 transition-colors">Google Cloud Console</a>.
+                                <br />
+                                <Link to="/dashboard/settings/youtube-api-guide" className="text-primary underline hover:text-orange-700 transition-colors font-medium mt-1 inline-block">
+                                    Need help? View our step-by-step guide.
+                                </Link>
                             </p>
 
                             <form onSubmit={handleSaveKey} className="space-y-4">
