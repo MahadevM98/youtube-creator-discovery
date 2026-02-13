@@ -12,7 +12,7 @@ export default function BlogIndex() {
             <SEO
                 title="Blog - Influencer Marketing Insights"
                 description="Latest strategies, guides, and insights for YouTube influencer marketing and creator discovery."
-                url="https://mwebsdiscovery.com/blog"
+                url="https://mwebs.io/blog"
             />
 
             <Header />

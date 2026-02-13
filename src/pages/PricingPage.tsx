@@ -8,8 +8,8 @@ export default function PricingPage() {
         <div className="min-h-screen font-sans text-slate-900 bg-white">
              <SEO
                 title="Pricing - Early Adopter Plan"
-                description="Simple, transparent pricing for Mwebs Discovery. Get early access to the most efficient YouTube creator search tool."
-                url="https://mwebsdiscovery.com/pricing"
+                description="Simple, transparent pricing for Mwebs.io. Get early access to the most efficient YouTube creator search tool."
+                url="https://mwebs.io/pricing"
             />
 
             <Header />
