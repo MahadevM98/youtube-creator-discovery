@@ -37,7 +37,7 @@ export default function ProgrammaticSEOPage({ type }: ProgrammaticSEOPageProps) 
     ? `Find ${data.label} YouTube Creators | Top Influencers`
     : `Find ${data.label} Speaking YouTube Creators`;
 
-  const description = `The best tool to find YouTube creators in ${data.label}. Search ${data.count} active channels. Filter by engagement, subscribers, and more.`;
+  const description = `The best tool to find YouTube creators in ${data.label}. Search ${data.count} active channels using live YouTube API data. Filter by engagement, subscribers, and more.`;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -107,7 +107,7 @@ export default function ProgrammaticSEOPage({ type }: ProgrammaticSEOPageProps) 
               variants={fadeInUp}
               className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed"
             >
-              Stop searching manually. Access our database of <strong>{data.count}</strong> active channels in {data.label}. Filter by engagement, views, and more.
+              Stop searching manually. Search through <strong>{data.count}</strong> active channels in {data.label} directly via the YouTube API. Filter by engagement, views, and more.
             </motion.p>
 
             <motion.div variants={fadeInUp} className="flex justify-center">
@@ -131,8 +131,8 @@ export default function ProgrammaticSEOPage({ type }: ProgrammaticSEOPageProps) 
           <div className="container mx-auto max-w-5xl px-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
-                { label: 'Active Creators', value: data.count, icon: Users },
-                { label: 'Data Freshness', value: 'Real-time', icon: Zap },
+                { label: 'Searchable Channels', value: data.count, icon: Users },
+                { label: 'Data Freshness', value: 'Live API', icon: Zap },
                 { label: 'Search Depth', value: 'Unlimited', icon: Globe },
               ].map((stat, i) => (
                 <div key={i} className="flex flex-col items-center p-6 bg-slate-50 rounded-2xl border border-slate-100 text-center">
@@ -160,9 +160,9 @@ export default function ProgrammaticSEOPage({ type }: ProgrammaticSEOPageProps) 
                   <Check className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Laser-Focused Search</h3>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Live API Data</h3>
                   <p className="text-slate-600 leading-relaxed">
-                    Most tools give you generic results. Our "Specific Mode" ensures you only see creators who are truly relevant to <strong>{data.label}</strong>, avoiding waste of budget.
+                    Don't rely on stale databases. We connect directly to the YouTube API using your key (or ours), ensuring you see real-time subscriber counts and view metrics for <strong>{data.label}</strong> channels.
                   </p>
                 </div>
               </div>
@@ -172,9 +172,9 @@ export default function ProgrammaticSEOPage({ type }: ProgrammaticSEOPageProps) 
                   <Check className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Verified Contact Info</h3>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Find Contact Info</h3>
                   <p className="text-slate-600 leading-relaxed">
-                    Get direct email addresses for {data.label} channels. No more DMs that get ignored. We verify emails so your outreach lands in the inbox.
+                    Easily find contact information for {data.label} channels. Streamline your outreach process without manually visiting hundreds of "About" pages.
                   </p>
                 </div>
               </div>

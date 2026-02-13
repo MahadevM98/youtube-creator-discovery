@@ -2,7 +2,7 @@ export interface ProgrammaticPageData {
   slug: string;
   label: string;
   type: 'country' | 'niche' | 'language';
-  count: string; // Approximate count of creators
+  count: string; // Approximate searchable channels
   description?: string; // Custom description if needed
 }
 
