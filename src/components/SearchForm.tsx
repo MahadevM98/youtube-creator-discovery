@@ -214,27 +214,51 @@ export function SearchForm({
                     <div className="flex gap-3 lg:col-span-2">
                         <div className="flex-1">
                             <label htmlFor="minSubs" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Min Subs</label>
-                            <input
-                                id="minSubs"
-                                type="number"
-                                min="0"
-                                placeholder="0"
-                                className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
-                                value={minSubs}
-                                onChange={(e) => setMinSubs(e.target.value === '' ? '' : Number(e.target.value))}
-                            />
+                            <div className="relative">
+                                <input
+                                    id="minSubs"
+                                    type="number"
+                                    min="0"
+                                    placeholder="0"
+                                    className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
+                                    value={minSubs}
+                                    onChange={(e) => setMinSubs(e.target.value === '' ? '' : Number(e.target.value))}
+                                />
+                                {minSubs !== '' && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setMinSubs('')}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-1 transition-colors"
+                                        aria-label="Clear minimum subscribers"
+                                    >
+                                        <X className="h-4 w-4" />
+                                    </button>
+                                )}
+                            </div>
                         </div>
                         <div className="flex-1">
                             <label htmlFor="maxSubs" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Max Subs</label>
-                            <input
-                                id="maxSubs"
-                                type="number"
-                                min="0"
-                                placeholder="100000"
-                                className="glass-input block w-full rounded-lg py-2.5 px-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
-                                value={maxSubs}
-                                onChange={(e) => setMaxSubs(e.target.value === '' ? '' : Number(e.target.value))}
-                            />
+                            <div className="relative">
+                                <input
+                                    id="maxSubs"
+                                    type="number"
+                                    min="0"
+                                    placeholder="100000"
+                                    className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
+                                    value={maxSubs}
+                                    onChange={(e) => setMaxSubs(e.target.value === '' ? '' : Number(e.target.value))}
+                                />
+                                {maxSubs !== '' && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setMaxSubs('')}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-1 transition-colors"
+                                        aria-label="Clear maximum subscribers"
+                                    >
+                                        <X className="h-4 w-4" />
+                                    </button>
+                                )}
+                            </div>
                         </div>
                     </div>
 
