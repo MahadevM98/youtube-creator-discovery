@@ -104,4 +104,32 @@ describe('SearchForm', () => {
     fireEvent.click(clearButton);
     expect(setKeywords).toHaveBeenCalledWith('');
   });
+
+  it('shows clear buttons when min/max subs are present and clears them on click', () => {
+    const setMinSubs = vi.fn();
+    const setMaxSubs = vi.fn();
+    render(
+      <MemoryRouter>
+        <SearchForm
+          {...defaultProps}
+          minSubs={100}
+          setMinSubs={setMinSubs}
+          maxSubs={1000}
+          setMaxSubs={setMaxSubs}
+        />
+      </MemoryRouter>
+    );
+
+    const clearMinButton = screen.getByRole('button', { name: /clear minimum subscribers/i });
+    const clearMaxButton = screen.getByRole('button', { name: /clear maximum subscribers/i });
+
+    expect(clearMinButton).toBeInTheDocument();
+    expect(clearMaxButton).toBeInTheDocument();
+
+    fireEvent.click(clearMinButton);
+    expect(setMinSubs).toHaveBeenCalledWith('');
+
+    fireEvent.click(clearMaxButton);
+    expect(setMaxSubs).toHaveBeenCalledWith('');
+  });
 });
