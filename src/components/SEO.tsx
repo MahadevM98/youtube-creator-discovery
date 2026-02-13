@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { safeJsonStringify } from '../lib/security';
 
 interface SEOProps {
@@ -21,9 +20,9 @@ export default function SEO({
   type = 'website',
   structuredData
 }: SEOProps) {
-  const siteTitle = 'Mwebs Discovery';
-  const defaultDescription = 'Mwebs Discovery helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach.';
-  const defaultKeywords = 'YouTube influencer marketing, find youtube creators, youtube creator search, influencer discovery tool, youtube agency software';
+  const siteTitle = 'Mwebs.io';
+  const defaultDescription = 'Mwebs.io helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach.';
+  const defaultKeywords = 'YouTube influencer marketing, find youtube creators, youtube creator search, influencer discovery tool, youtube agency software, modash alternative, find micro influencers, youtube api search, creator database, influencer marketing platform';
 
   // Use current window location as fallback for URL if not provided
   // Note: In a real SSR setup, we'd need to pass the URL from the server or build time configuration
@@ -32,7 +31,7 @@ export default function SEO({
   const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
 
   return (
-    <Helmet>
+    <>
       {/* Basic */}
       <title>{fullTitle}</title>
       <meta name="description" content={description || defaultDescription} />
@@ -59,6 +58,6 @@ export default function SEO({
       {structuredData && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(structuredData) }} />
       )}
-    </Helmet>
+    </>
   );
 }

@@ -22,54 +22,72 @@ export default function LandingPage() {
 
     const structuredData = {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Mwebs Discovery",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "offers": {
-            "@type": "Offer",
-            "price": "49",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-        },
-        "description": "Mwebs Discovery helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach.",
-        "mainEntity": {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "How does Mwebs help me find YouTube creators?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Mwebs Discovery uses advanced filters to search millions of YouTube channels. You can filter by niche keywords, subscriber count, country, and engagement metrics to find the perfect influencers for your brand."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Is this a good Modash alternative?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, Mwebs Discovery is designed as an affordable Modash alternative. We provide high-precision data directly from the YouTube API without the enterprise price tag."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I search for creators by location?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Absolutely. You can filter creators by country to ensure your influencer marketing campaigns target the right geographic audience."
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "Mwebs.io",
+                "url": "https://mwebs.io",
+                "description": "The best way to find YouTube creators.",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Mwebs.io",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://mwebs.io/vite.svg"
                     }
                 }
-            ]
-        }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Mwebs.io",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "49",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock"
+                },
+                "description": "Mwebs.io helps influencer marketers and agencies find niche-relevant YouTube creators in minutes. Automate your creator research and outreach.",
+                "mainEntity": {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "How does Mwebs help me find YouTube creators?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Mwebs.io uses advanced filters to search millions of YouTube channels. You can filter by niche keywords, subscriber count, country, and engagement metrics to find the perfect influencers for your brand."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Is this a good Modash alternative?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes, Mwebs.io is designed as an affordable Modash alternative. We provide high-precision data directly from the YouTube API without the enterprise price tag."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Can I search for creators by location?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Absolutely. You can filter creators by country to ensure your influencer marketing campaigns target the right geographic audience."
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
     };
 
     return (
         <div className="min-h-screen font-sans text-slate-900 bg-white overflow-x-hidden">
             <SEO
                 title="Find YouTube Creators | Best Modash Alternative 2026"
-                description="The most precise tool to find YouTube creators in 2026. Mwebs Discovery is the affordable Modash alternative for agencies and brands. Search by niche, engagement, and more."
-                keywords="find youtube creators, youtube influencer search, modash alternative, youtube creator discovery, influencer marketing tools 2026, find micro influencers"
+                description="The most precise tool to find YouTube creators in 2026. Mwebs.io is the affordable Modash alternative for agencies and brands. Search by niche, engagement, and more."
+                keywords="find youtube creators, youtube influencer search, modash alternative, youtube creator discovery, influencer marketing tools 2026, find micro influencers, youtube api search, creator database, influencer marketing platform, youtube channel search"
                 structuredData={structuredData}
             />
             {/* Header */}

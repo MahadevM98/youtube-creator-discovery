@@ -29,19 +29,19 @@ export default function BlogPost() {
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://mwebsdiscovery.com"
+                        "item": "https://mwebs.io"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Blog",
-                        "item": "https://mwebsdiscovery.com/blog"
+                        "item": "https://mwebs.io/blog"
                     },
                     {
                         "@type": "ListItem",
                         "position": 3,
                         "name": post.title,
-                        "item": `https://mwebsdiscovery.com/blog/${post.slug}`
+                        "item": `https://mwebs.io/blog/${post.slug}`
                     }
                 ]
             },
@@ -56,7 +56,7 @@ export default function BlogPost() {
                 "datePublished": post.date,
                 "mainEntityOfPage": {
                     "@type": "WebPage",
-                    "@id": `https://mwebsdiscovery.com/blog/${post.slug}`
+                    "@id": `https://mwebs.io/blog/${post.slug}`
                 }
             }
         ]
@@ -68,7 +68,7 @@ export default function BlogPost() {
                 title={post.title}
                 description={post.excerpt}
                 keywords={post.keywords}
-                url={`https://mwebsdiscovery.com/blog/${post.slug}`}
+                url={`https://mwebs.io/blog/${post.slug}`}
                 type="article"
                 structuredData={structuredData}
             />
