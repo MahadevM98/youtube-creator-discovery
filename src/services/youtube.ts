@@ -40,7 +40,8 @@ export class YouTubeService {
         this.apiKey = apiKey;
     }
 
-    private async fetchWithTimeout(url: string, options: RequestInit = {}): Promise<Response> {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    private async fetchJsonWithTimeout(url: string, options: RequestInit = {}): Promise<{ ok: boolean, data: any, status: number }> {
         const controller = new AbortController();
         const id = setTimeout(() => controller.abort(), this.timeout);
         try {
@@ -48,11 +49,16 @@ export class YouTubeService {
                 ...options,
                 signal: controller.signal
             });
+            // We do NOT clear timeout here yet. We must read the body first.
+            const data = await response.json();
+
             clearTimeout(id);
-            return response;
+            return { ok: response.ok, data, status: response.status };
         } catch (error) {
             clearTimeout(id);
-            if (error instanceof Error && error.name === 'AbortError') {
+            // Check for AbortError (can be DOMException or Error)
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            if (error && (error as any).name === 'AbortError') {
                 throw new Error('Request timed out');
             }
             throw error;
@@ -129,10 +135,9 @@ export class YouTubeService {
                 searchUrl.searchParams.append('order', filters.order);
             }
 
-            const searchRes = await this.fetchWithTimeout(searchUrl.toString());
-            const searchData = await searchRes.json();
+            const { ok, data: searchData } = await this.fetchJsonWithTimeout(searchUrl.toString());
 
-            if (!searchRes.ok) {
+            if (!ok) {
                 console.warn('YouTube Search API Warning:', searchData.error?.message);
                 break; // Stop if API errors
             }
@@ -211,10 +216,9 @@ export class YouTubeService {
             channelsUrl.searchParams.append('id', chunk.join(','));
             channelsUrl.searchParams.append('key', this.apiKey);
 
-            const channelsRes = await this.fetchWithTimeout(channelsUrl.toString());
-            const channelsData = await channelsRes.json();
+            const { ok, data: channelsData } = await this.fetchJsonWithTimeout(channelsUrl.toString());
 
-            if (!channelsRes.ok) {
+            if (!ok) {
                 console.error('YouTube Channels API Error:', channelsData.error?.message);
                 return [];
             }
