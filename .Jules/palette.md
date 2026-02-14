@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-02-23 - Number Input Spinners vs Clear Buttons
+**Learning:** Default browser spinners on `number` inputs can visually clash with custom "Clear" buttons positioned inside the input, creating a cluttered and potentially overlapping UI.
+**Action:** When adding custom action buttons inside number inputs, hide the default spinners using CSS (`-webkit-appearance: none; margin: 0;`) to ensure a clean, consistent interface while maintaining keyboard accessibility.
