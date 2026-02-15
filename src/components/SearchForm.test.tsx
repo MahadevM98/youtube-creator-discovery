@@ -104,4 +104,51 @@ describe('SearchForm', () => {
     fireEvent.click(clearButton);
     expect(setKeywords).toHaveBeenCalledWith('');
   });
+
+  it('shows clear button for Min Subs input when value is present', () => {
+    const setMinSubs = vi.fn();
+    render(
+      <MemoryRouter>
+        <SearchForm {...defaultProps} minSubs={100} setMinSubs={setMinSubs} />
+      </MemoryRouter>
+    );
+
+    const input = screen.getByRole('spinbutton', { name: 'Min Subs' });
+    expect(input).toHaveValue(100);
+
+    const clearButton = screen.getByLabelText('Clear min subs');
+    expect(clearButton).toBeInTheDocument();
+
+    fireEvent.click(clearButton);
+    expect(setMinSubs).toHaveBeenCalledWith('');
+  });
+
+  it('shows clear button for Max Subs input when value is present', () => {
+    const setMaxSubs = vi.fn();
+    render(
+      <MemoryRouter>
+        <SearchForm {...defaultProps} maxSubs={5000} setMaxSubs={setMaxSubs} />
+      </MemoryRouter>
+    );
+
+    const input = screen.getByRole('spinbutton', { name: 'Max Subs' });
+    expect(input).toHaveValue(5000);
+
+    const clearButton = screen.getByLabelText('Clear max subs');
+    expect(clearButton).toBeInTheDocument();
+
+    fireEvent.click(clearButton);
+    expect(setMaxSubs).toHaveBeenCalledWith('');
+  });
+
+  it('does not show clear button for Min/Max Subs when empty', () => {
+    render(
+      <MemoryRouter>
+        <SearchForm {...defaultProps} minSubs="" maxSubs="" />
+      </MemoryRouter>
+    );
+
+    expect(screen.queryByLabelText('Clear min subs')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Clear max subs')).not.toBeInTheDocument();
+  });
 });
