@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { HelmetProvider } from 'react-helmet-async';
+import { MemoryRouter } from 'react-router-dom';
 import SettingsPage from './SettingsPage';
 
 // Mock dependencies
@@ -33,7 +34,9 @@ describe('SettingsPage', () => {
   it('enforces input length limits on sensitive fields for security', async () => {
     render(
       <HelmetProvider>
-        <SettingsPage />
+        <MemoryRouter>
+          <SettingsPage />
+        </MemoryRouter>
       </HelmetProvider>
     );
 
