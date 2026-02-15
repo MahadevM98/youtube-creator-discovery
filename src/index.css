@@ -19,6 +19,17 @@
     background-color: #F8FAFC;
     /* Clean background, no blobs */
   }
+
+  /* Hide default browser spinners for number inputs */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
 }
 
 @layer utilities {
