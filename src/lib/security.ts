@@ -52,3 +52,19 @@ export function safeJsonStringify(value: unknown): string {
     if (!json) return '';
     return json.replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
 }
+
+/**
+ * Validates a YouTube Data API Key format.
+ * Checks for 'AIza' prefix and valid characters.
+ *
+ * @param key The API key to validate
+ * @returns True if valid, false otherwise
+ */
+export function isValidYouTubeApiKey(key: string): boolean {
+    if (!key) return false;
+    // Google API keys start with AIza and are 39 chars long.
+    // We strictly enforce 39 chars as per standard Google Cloud API key format.
+    // Regex: Start with AIza, followed by 35 alphanumeric/underscore/hyphen characters.
+    const googleApiKeyRegex = /^AIza[0-9A-Za-z\-_]{35}$/;
+    return googleApiKeyRegex.test(key);
+}
