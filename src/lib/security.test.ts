@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { safeJsonStringify, sanitizeForCsv, validateSearchQuery } from './security';
+import { safeJsonStringify, sanitizeForCsv, validateSearchQuery, isValidYouTubeApiKey } from './security';
 
 describe('security', () => {
     describe('safeJsonStringify', () => {
@@ -56,7 +56,6 @@ describe('security', () => {
 
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
-            // @ts-expect-error Testing runtime check if TS doesn't catch it or for empty string
             expect(validateSearchQuery('')).toBe('');
             // @ts-expect-error Testing potentially unsafe input
             expect(validateSearchQuery(null)).toBe('');
@@ -87,6 +86,36 @@ describe('security', () => {
         it('should handle normal strings correctly', () => {
             const input = 'search query';
             expect(validateSearchQuery(input)).toBe(input);
+        });
+    });
+
+    describe('isValidYouTubeApiKey', () => {
+        it('should validate correct Google API keys', () => {
+            // 39 chars starting with AIza
+            const validKey = 'AIzaSyA_abcdefghijklmnopqrstuvwxyz12345';
+            expect(isValidYouTubeApiKey(validKey)).toBe(true);
+        });
+
+        it('should return false for keys without AIza prefix', () => {
+            const invalidKey = 'BIzaSyA_abcdefghijklmnopqrstuvwxyz12345';
+            expect(isValidYouTubeApiKey(invalidKey)).toBe(false);
+        });
+
+        it('should return false for keys with invalid characters', () => {
+            // ! is not allowed
+            const invalidKey = 'AIzaSyA_abcdefghi!klmnopqrstuvwxyz12345';
+            expect(isValidYouTubeApiKey(invalidKey)).toBe(false);
+        });
+
+        it('should return false for keys with incorrect length', () => {
+            const shortKey = 'AIzaSyA_abc'; // Too short
+            expect(isValidYouTubeApiKey(shortKey)).toBe(false);
+            const longKey = 'AIzaSyA_abcdefghijklmnopqrstuvwxyz1234567890'; // Too long
+            expect(isValidYouTubeApiKey(longKey)).toBe(false);
+        });
+
+        it('should return false for empty keys', () => {
+            expect(isValidYouTubeApiKey('')).toBe(false);
         });
     });
 });
