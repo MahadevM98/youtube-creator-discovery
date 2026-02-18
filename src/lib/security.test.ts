@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { safeJsonStringify, sanitizeForCsv, validateSearchQuery } from './security';
+import { safeJsonStringify, sanitizeForCsv, validateSearchQuery, validateApiKey } from './security';
 
 describe('security', () => {
     describe('safeJsonStringify', () => {
@@ -87,6 +87,36 @@ describe('security', () => {
         it('should handle normal strings correctly', () => {
             const input = 'search query';
             expect(validateSearchQuery(input)).toBe(input);
+        });
+    });
+
+    describe('validateApiKey', () => {
+        it('should return true for valid Google API keys', () => {
+            // AIza (4) + 35 chars = 39.
+            const validKey39 = 'AIzaSyD1234567890abcdefghijklmno_qrstuv';
+            expect(validateApiKey(validKey39)).toBe(true);
+        });
+
+        it('should return false for keys with wrong prefix', () => {
+            const invalidPrefix = 'BIzaSyD1234567890abcdefghijklmno_qrstuv';
+            expect(validateApiKey(invalidPrefix)).toBe(false);
+        });
+
+        it('should return false for keys with wrong length', () => {
+            const shortKey = 'AIzaShort';
+            expect(validateApiKey(shortKey)).toBe(false);
+
+            const longKey = 'AIza' + 'a'.repeat(40);
+            expect(validateApiKey(longKey)).toBe(false);
+        });
+
+        it('should return false for keys with invalid characters', () => {
+            const invalidCharKey = 'AIzaSyD1234567890abcdefghijklmno$qrstuv';
+            expect(validateApiKey(invalidCharKey)).toBe(false);
+        });
+
+        it('should return false for empty keys', () => {
+            expect(validateApiKey('')).toBe(false);
         });
     });
 });
