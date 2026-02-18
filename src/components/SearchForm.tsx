@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Search, AlertCircle, Info, Loader2, RotateCcw, X } from 'lucide-react';
@@ -65,6 +65,26 @@ export function SearchForm({
     onSearch,
     onReset
 }: SearchFormProps) {
+    const keywordsInputRef = useRef<HTMLInputElement>(null);
+    const [shortcutLabel] = useState(() => {
+        if (typeof navigator !== 'undefined' && /Mac|iPod|iPhone|iPad/.test(navigator.userAgent)) {
+            return '⌘K';
+        }
+        return 'Ctrl+K';
+    });
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                keywordsInputRef.current?.focus();
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, []);
+
     return (
         <div className="space-y-6">
             <div className="flex justify-between items-center">
@@ -98,6 +118,7 @@ export function SearchForm({
                         </div>
                         <div className="relative">
                             <input
+                                ref={keywordsInputRef}
                                 id="keywords"
                                 type="text"
                                 className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
@@ -107,6 +128,13 @@ export function SearchForm({
                                 maxLength={100}
                                 required
                             />
+                            {keywords.length === 0 && (
+                                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                                    <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 rounded shadow-sm font-sans">
+                                        {shortcutLabel}
+                                    </kbd>
+                                </div>
+                            )}
                             {keywords.length > 0 && (
                                 <button
                                     type="button"
