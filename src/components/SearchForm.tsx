@@ -75,6 +75,7 @@ export function SearchForm({
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
+                    role="alert"
                     className="rounded-xl bg-orange-50 p-4 border border-orange-200 flex items-start sm:items-center"
                 >
                     <AlertCircle className="h-5 w-5 text-orange-600 mr-3 mt-0.5 sm:mt-0" />
