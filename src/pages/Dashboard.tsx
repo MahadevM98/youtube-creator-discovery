@@ -391,7 +391,7 @@ export default function Dashboard() {
                         {error === 'No channels found matching criteria.' ? (
                             <EmptyState onReset={handleReset} />
                         ) : (
-                            <div className="rounded-xl bg-red-50 p-4 border border-red-200 text-center">
+                            <div className="rounded-xl bg-red-50 p-4 border border-red-200 text-center" role="alert">
                                 <h3 className="text-sm font-bold text-red-800">Search Failed</h3>
                                 <p className="text-sm text-red-600 mt-1">{error}</p>
                             </div>

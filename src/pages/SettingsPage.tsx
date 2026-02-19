@@ -234,6 +234,7 @@ export default function SettingsPage() {
                                                 initial={{ opacity: 0, height: 0 }}
                                                 animate={{ opacity: 1, height: 'auto' }}
                                                 exit={{ opacity: 0, height: 0 }}
+                                                role={profileMessage.type === 'error' ? 'alert' : 'status'}
                                                 className={`mb-4 p-3 border text-xs font-bold rounded-lg ${profileMessage.type === 'success' ? 'border-green-200 bg-green-50 text-green-700' : 'border-red-200 bg-red-50 text-red-700'}`}
                                             >
                                                 {profileMessage.text}
@@ -324,6 +325,7 @@ export default function SettingsPage() {
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
                                             exit={{ opacity: 0 }}
+                                            role={keyMessage.type === 'error' ? 'alert' : 'status'}
                                             className={`mt-2 text-sm ${keyMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}
                                         >
                                             {keyMessage.text}

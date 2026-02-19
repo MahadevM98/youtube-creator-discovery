@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-02-19 - Accessible Feedback Messages
+**Learning:** Dynamic status messages (like "Saved successfully" or "Error occurred") are often invisible to screen readers unless explicitly marked with `role="alert"` or `role="status"`.
+**Action:** Always wrap dynamic feedback messages in a container with the appropriate ARIA role to ensure they are announced immediately.
