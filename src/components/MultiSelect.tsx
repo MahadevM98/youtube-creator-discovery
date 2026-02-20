@@ -186,12 +186,27 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                 <div className="flex-1 flex flex-wrap gap-1">
                     {displayValue()}
                 </div>
-                <motion.div
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
-                >
-                    <ChevronDown className="h-4 w-4 text-slate-400" />
-                </motion.div>
+                <div className="flex items-center gap-1">
+                    {value.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onChange([]);
+                            }}
+                            className="text-slate-400 hover:text-slate-600 p-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            aria-label="Clear all selections"
+                        >
+                            <X className="h-4 w-4" />
+                        </button>
+                    )}
+                    <motion.div
+                        animate={{ rotate: isOpen ? 180 : 0 }}
+                        transition={{ duration: 0.2 }}
+                    >
+                        <ChevronDown className="h-4 w-4 text-slate-400" />
+                    </motion.div>
+                </div>
             </div>
 
             <AnimatePresence>
