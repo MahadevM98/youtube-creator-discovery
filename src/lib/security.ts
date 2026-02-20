@@ -52,3 +52,28 @@ export function safeJsonStringify(value: unknown): string {
     if (!json) return '';
     return json.replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
 }
+
+/**
+ * Validates a YouTube Data API Key.
+ * Checks for the 'AIza' prefix and correct length (39 characters).
+ *
+ * @param key The API key to validate
+ * @throws Error if the key is invalid
+ */
+export function validateApiKey(key: string): void {
+    if (!key) {
+        throw new Error('API Key is required');
+    }
+    // YouTube Data API keys start with "AIza"
+    if (!key.startsWith('AIza')) {
+        throw new Error('Invalid API Key: Must start with "AIza"');
+    }
+    // Standard length is 39 characters
+    if (key.length !== 39) {
+        throw new Error('Invalid API Key: Must be exactly 39 characters');
+    }
+    // Check for valid characters (base64url-like: A-Z, a-z, 0-9, -, _)
+    if (!/^[a-zA-Z0-9_\-]+$/.test(key)) {
+        throw new Error('Invalid API Key: Contains invalid characters');
+    }
+}
