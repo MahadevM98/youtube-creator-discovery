@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-02-23 - Grouping Embedded Input Actions
+**Learning:** When inputs require multiple actions (e.g., show/hide and copy), wrapping them in a flex container (`absolute right-0 flex items-center pr-2 gap-1`) maintains consistent layout and focus order.
+**Action:** Use a flex container with appropriate right padding on the input (`pr-20` for two buttons) to group multiple embedded actions.

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
-import { Key, Save, User, Mail, Shield, Trash2, Eye, EyeOff } from 'lucide-react';
+import { Key, Save, User, Mail, Shield, Trash2, Eye, EyeOff, Copy, Check } from 'lucide-react';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { motion, AnimatePresence } from 'framer-motion';
 import SEO from '../components/SEO';
@@ -20,6 +20,14 @@ export default function SettingsPage() {
     const [keyLoading, setKeyLoading] = useState(false);
     const [keyMessage, setKeyMessage] = useState({ type: '', text: '' });
     const [hasKey, setHasKey] = useState(false);
+    const [copied, setCopied] = useState(false);
+
+    const handleCopy = async () => {
+        if (!apiKey) return;
+        await navigator.clipboard.writeText(apiKey);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+    };
 
     const fetchApiKey = useCallback(async () => {
         try {
@@ -207,7 +215,12 @@ export default function SettingsPage() {
                         <div className="p-6">
                             <form onSubmit={handleUpdateProfile} className="space-y-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Display Name</label>
+                                    <div className="flex justify-between items-center mb-2">
+                                        <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide">Display Name</label>
+                                        <span className="text-xs text-slate-400 font-medium" aria-hidden="true">
+                                            {fullName.length}/100
+                                        </span>
+                                    </div>
                                     <input
                                         type="text"
                                         value={fullName}
@@ -279,18 +292,30 @@ export default function SettingsPage() {
                                             type={showApiKey ? 'text' : 'password'}
                                             value={apiKey}
                                             onChange={(e) => setApiKey(e.target.value)}
-                                            className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
+                                            className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-20 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-sm"
                                             placeholder="AIzaVy..."
                                             maxLength={64}
                                         />
-                                        <button
-                                            type="button"
-                                            onClick={() => setShowApiKey(!showApiKey)}
-                                            className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 rounded-r-lg"
-                                            aria-label={showApiKey ? "Hide API Key" : "Show API Key"}
-                                        >
-                                            {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                                        </button>
+                                        <div className="absolute inset-y-0 right-0 flex items-center pr-2 gap-1">
+                                            {apiKey && (
+                                                <button
+                                                    type="button"
+                                                    onClick={handleCopy}
+                                                    className="p-1.5 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 rounded-md transition-colors"
+                                                    aria-label={copied ? "Copied" : "Copy API Key"}
+                                                >
+                                                    {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                                                </button>
+                                            )}
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowApiKey(!showApiKey)}
+                                                className="p-1.5 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 rounded-md transition-colors"
+                                                aria-label={showApiKey ? "Hide API Key" : "Show API Key"}
+                                            >
+                                                {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
 
