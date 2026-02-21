@@ -18,7 +18,7 @@ vi.mock('../lib/supabase', () => ({
     from: () => ({
       select: () => ({
         eq: () => ({
-          single: () => Promise.resolve({ data: { key_value: 'test-api-key' } }),
+          single: () => Promise.resolve({ data: { key_value: 'AIzaSyTestKey12345678901234567890123456' } }),
           maybeSingle: () => Promise.resolve({ data: { id: 'existing-key-id' } }),
         }),
       }),
