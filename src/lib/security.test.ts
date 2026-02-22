@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { safeJsonStringify, sanitizeForCsv, validateSearchQuery } from './security';
+import { safeJsonStringify, sanitizeForCsv, validateSearchQuery, validateApiKey } from './security';
 
 describe('security', () => {
     describe('safeJsonStringify', () => {
@@ -56,7 +56,6 @@ describe('security', () => {
 
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
-            // @ts-expect-error Testing runtime check if TS doesn't catch it or for empty string
             expect(validateSearchQuery('')).toBe('');
             // @ts-expect-error Testing potentially unsafe input
             expect(validateSearchQuery(null)).toBe('');
@@ -87,6 +86,36 @@ describe('security', () => {
         it('should handle normal strings correctly', () => {
             const input = 'search query';
             expect(validateSearchQuery(input)).toBe(input);
+        });
+    });
+
+    describe('validateApiKey', () => {
+        it('should return trimmed key for valid input', () => {
+            const validKey = 'AIzaSyA_ValidKey1234567890abcdefABCDEFG';
+            expect(validateApiKey(validKey)).toBe(validKey);
+            expect(validateApiKey(`  ${validKey}  `)).toBe(validKey);
+        });
+
+        it('should throw error if key is empty', () => {
+            expect(() => validateApiKey('')).toThrow('API Key is required');
+        });
+
+        it('should throw error if key does not start with AIza', () => {
+            const invalidKey = 'BIzaSyA_InvalidKey1234567890abcdefABCDE';
+            expect(() => validateApiKey(invalidKey)).toThrow('Invalid API Key: Must start with "AIza"');
+        });
+
+        it('should throw error if key length is not 39', () => {
+            const shortKey = 'AIzaShort';
+            expect(() => validateApiKey(shortKey)).toThrow(/Invalid API Key: Must be exactly 39 characters/);
+
+            const longKey = 'AIzaLongKey' + 'a'.repeat(50);
+            expect(() => validateApiKey(longKey)).toThrow(/Invalid API Key: Must be exactly 39 characters/);
+        });
+
+        it('should throw error if key contains invalid characters', () => {
+            const invalidCharsKey = 'AIzaSyA_InvalidKey1234567890abcdefABCD$';
+            expect(() => validateApiKey(invalidCharsKey)).toThrow('Invalid API Key: Contains invalid characters');
         });
     });
 });
