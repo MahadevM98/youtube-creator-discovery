@@ -207,8 +207,9 @@ export default function SettingsPage() {
                         <div className="p-6">
                             <form onSubmit={handleUpdateProfile} className="space-y-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Display Name</label>
+                                    <label htmlFor="display-name" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Display Name</label>
                                     <input
+                                        id="display-name"
                                         type="text"
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
@@ -218,8 +219,9 @@ export default function SettingsPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Email Address</label>
+                                    <label htmlFor="email" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Email Address</label>
                                     <input
+                                        id="email"
                                         type="email"
                                         value={user?.email}
                                         disabled
@@ -273,9 +275,10 @@ export default function SettingsPage() {
 
                             <form onSubmit={handleSaveKey} className="space-y-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">API Key</label>
+                                    <label htmlFor="api-key" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">API Key</label>
                                     <div className="relative">
                                         <input
+                                            id="api-key"
                                             type={showApiKey ? 'text' : 'password'}
                                             value={apiKey}
                                             onChange={(e) => setApiKey(e.target.value)}
