@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
+import { validateApiKey } from '../lib/security';
 import { Key, Save, User, Mail, Shield, Trash2, Eye, EyeOff } from 'lucide-react';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -73,6 +74,8 @@ export default function SettingsPage() {
         setKeyMessage({ type: '', text: '' });
 
         try {
+            const validKey = validateApiKey(apiKey);
+
             // Check if key entry exists
             const { data: existing } = await supabase
                 .from('api_keys')
@@ -86,7 +89,7 @@ export default function SettingsPage() {
                 // Update
                 const { error: updateError } = await supabase
                     .from('api_keys')
-                    .update({ key_value: apiKey })
+                    .update({ key_value: validKey })
                     .eq('id', existing.id);
                 error = updateError;
             } else {
@@ -95,7 +98,7 @@ export default function SettingsPage() {
                     .from('api_keys')
                     .insert({
                         user_id: user?.id,
-                        key_value: apiKey
+                        key_value: validKey
                     });
                 error = insertError;
             }
