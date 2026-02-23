@@ -52,3 +52,16 @@ export function safeJsonStringify(value: unknown): string {
     if (!json) return '';
     return json.replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
 }
+
+/**
+ * Validates a Google API Key format.
+ *
+ * @param key The API key to validate
+ * @throws Error if the key is invalid
+ */
+export function validateGoogleApiKey(key: string): void {
+    if (!key) throw new Error('API Key is required');
+    if (!key.startsWith('AIza')) throw new Error('Invalid API Key: Must start with "AIza"');
+    if (key.length !== 39) throw new Error('Invalid API Key: Must be exactly 39 characters');
+    if (!/^[a-zA-Z0-9_-]+$/.test(key)) throw new Error('Invalid API Key: Contains invalid characters');
+}

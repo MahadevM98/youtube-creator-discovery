@@ -1,7 +1,37 @@
 import { describe, it, expect } from 'vitest';
-import { safeJsonStringify, sanitizeForCsv, validateSearchQuery } from './security';
+import { safeJsonStringify, sanitizeForCsv, validateSearchQuery, validateGoogleApiKey } from './security';
 
 describe('security', () => {
+    describe('validateGoogleApiKey', () => {
+        it('should accept valid API keys', () => {
+            const validKey = 'AIzaSyA_1234567890abcdefghijklmnopqrstU';
+            expect(() => validateGoogleApiKey(validKey)).not.toThrow();
+        });
+
+        it('should reject empty keys', () => {
+            expect(() => validateGoogleApiKey('')).toThrow('API Key is required');
+        });
+
+        it('should reject keys not starting with AIza', () => {
+            const invalidKey = 'BIzaSyA_1234567890abcdefghijklmnopqrstU';
+            expect(() => validateGoogleApiKey(invalidKey)).toThrow('Invalid API Key: Must start with "AIza"');
+        });
+
+        it('should reject keys with incorrect length', () => {
+            const shortKey = 'AIzaSyA_123';
+            expect(() => validateGoogleApiKey(shortKey)).toThrow('Invalid API Key: Must be exactly 39 characters');
+
+            const longKey = 'AIzaSyA_1234567890abcdefghijklmnopqrstuvwxyz';
+            expect(() => validateGoogleApiKey(longKey)).toThrow('Invalid API Key: Must be exactly 39 characters');
+        });
+
+        it('should reject keys with invalid characters', () => {
+            // 39 chars, but includes $
+            const invalidCharKey = 'AIzaSyA_1234567890abcdefghijklmnopqrs$1';
+            expect(() => validateGoogleApiKey(invalidCharKey)).toThrow('Invalid API Key: Contains invalid characters');
+        });
+    });
+
     describe('safeJsonStringify', () => {
         it('should escape <script> tags', () => {
             const data = {
@@ -56,7 +86,6 @@ describe('security', () => {
 
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
-            // @ts-expect-error Testing runtime check if TS doesn't catch it or for empty string
             expect(validateSearchQuery('')).toBe('');
             // @ts-expect-error Testing potentially unsafe input
             expect(validateSearchQuery(null)).toBe('');
