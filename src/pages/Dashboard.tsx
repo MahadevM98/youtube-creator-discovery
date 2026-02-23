@@ -13,6 +13,7 @@ import { SearchResults } from '../components/SearchResults';
 import { SkeletonLoader } from '../components/SkeletonLoader';
 import { EmptyState } from '../components/EmptyState';
 import SEO from '../components/SEO';
+import { ChannelAnalyticsModal } from '../components/ChannelAnalyticsModal';
 
 export default function Dashboard() {
     const { user, profile } = useAuth();
@@ -32,6 +33,11 @@ export default function Dashboard() {
     // New Toggles
     const [searchMode, setSearchMode] = useState<'specific' | 'broad'>('specific');
     const [hideSaved, setHideSaved] = useState(false);
+
+    // Analytics State
+    const [analyticsModalOpen, setAnalyticsModalOpen] = useState(false);
+    const [selectedChannel, setSelectedChannel] = useState<YouTubeChannel | null>(null);
+    const [analyticsLoading, setAnalyticsLoading] = useState(false);
 
     // Pagination State
     const [nextPageToken, setNextPageToken] = useState<string | undefined>(undefined);
@@ -245,6 +251,24 @@ export default function Dashboard() {
         }
     };
 
+    const handleViewAnalytics = async (channel: YouTubeChannel) => {
+        setAnalyticsModalOpen(true);
+        setSelectedChannel(channel);
+        setAnalyticsLoading(true);
+
+        try {
+            const service = new YouTubeService(apiKey);
+            const detailedChannel = await service.getChannelAnalytics(channel.id);
+            if (detailedChannel) {
+                setSelectedChannel(detailedChannel);
+            }
+        } catch (err) {
+            console.error('Failed to fetch analytics:', err);
+        } finally {
+            setAnalyticsLoading(false);
+        }
+    };
+
     const handleExportCSV = () => {
         if (results.length === 0) return;
         const rows = results.map(r => ({
@@ -374,6 +398,7 @@ export default function Dashboard() {
                             results={results}
                             hiddenCount={hiddenCount}
                             onExportCSV={handleExportCSV}
+                            onViewAnalytics={handleViewAnalytics}
                             onNextPage={handleNextPage}
                             onPrevPage={handlePrevPage}
                             hasNextPage={!!nextPageToken}
@@ -399,6 +424,13 @@ export default function Dashboard() {
                     </motion.div>
                 ) : null}
             </AnimatePresence>
+
+            <ChannelAnalyticsModal
+                isOpen={analyticsModalOpen}
+                onClose={() => setAnalyticsModalOpen(false)}
+                channel={selectedChannel}
+                isLoading={analyticsLoading}
+            />
         </motion.div>
     );
 }

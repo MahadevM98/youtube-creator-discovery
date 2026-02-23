@@ -14,6 +14,26 @@ export interface YouTubeChannel {
         videoCount: string;
         hiddenSubscriberCount: boolean;
     };
+    brandingSettings?: {
+        channel?: {
+            title?: string;
+            description?: string;
+            keywords?: string;
+            unsubscribedTrailer?: string;
+            country?: string;
+        };
+        image?: {
+            bannerExternalUrl?: string;
+        };
+    };
+    topicDetails?: {
+        topicCategories?: string[];
+    };
+    contentDetails?: {
+        relatedPlaylists?: {
+            uploads?: string;
+        };
+    };
 }
 
 export interface SearchFilters {
@@ -236,6 +256,43 @@ export class YouTubeService {
         allChannels.push(...results.flat());
 
         return allChannels;
+    }
+
+    async getChannelAnalytics(channelId: string): Promise<YouTubeChannel | null> {
+        if (!this.apiKey) throw new Error('API Key is required');
+
+        const channelsUrl = new URL(`${this.baseUrl}/channels`);
+        channelsUrl.searchParams.append('part', 'snippet,statistics,brandingSettings,topicDetails,contentDetails');
+        channelsUrl.searchParams.append('id', channelId);
+        channelsUrl.searchParams.append('key', this.apiKey);
+
+        const channelsRes = await this.fetchWithTimeout(channelsUrl.toString());
+        const channelsData = await channelsRes.json();
+
+        if (!channelsRes.ok) {
+            console.error('YouTube Channels API Error:', channelsData.error?.message);
+            return null;
+        }
+
+        const items = channelsData.items || [];
+        if (items.length === 0) return null;
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const item = items[0] as any;
+
+        return {
+            id: item.id,
+            title: item.snippet.title,
+            description: item.snippet.description,
+            customUrl: item.snippet.customUrl,
+            publishedAt: item.snippet.publishedAt,
+            thumbnailUrl: item.snippet.thumbnails?.default?.url,
+            country: item.snippet.country,
+            statistics: item.statistics,
+            brandingSettings: item.brandingSettings,
+            topicDetails: item.topicDetails,
+            contentDetails: item.contentDetails
+        };
     }
 
 }
