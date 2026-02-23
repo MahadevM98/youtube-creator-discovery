@@ -1,6 +1,6 @@
 
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, FileText, LogOut, Settings, X } from 'lucide-react';
+import { LayoutDashboard, FileText, LogOut, Settings, X, Search } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { motion, type Variants } from 'framer-motion';
 
@@ -18,6 +18,7 @@ export default function Sidebar({ className = '', onClose, isMobile = false }: S
 
     const navItems = [
         { name: 'DASHBOARD', to: '/dashboard', icon: LayoutDashboard },
+        { name: 'CHANNEL LOOKUP', to: '/dashboard/analysis', icon: Search },
         { name: 'HISTORY', to: '/dashboard/history', icon: FileText },
         { name: 'SETTINGS', to: '/dashboard/settings', icon: Settings },
     ];
