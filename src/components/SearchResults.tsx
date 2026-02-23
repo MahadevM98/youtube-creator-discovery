@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Users, Video, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Download, Users, Video, ChevronLeft, ChevronRight, BarChart2 } from 'lucide-react';
 import type { YouTubeChannel } from '../services/youtube';
 import { fadeInUp } from '../lib/animations';
 
@@ -7,6 +7,7 @@ interface SearchResultsProps {
     results: YouTubeChannel[];
     hiddenCount: number;
     onExportCSV: () => void;
+    onViewAnalytics?: (channel: YouTubeChannel) => void;
     onNextPage?: () => void;
     onPrevPage?: () => void;
     hasNextPage?: boolean;
@@ -18,6 +19,7 @@ export function SearchResults({
     results,
     hiddenCount,
     onExportCSV,
+    onViewAnalytics,
     onNextPage,
     onPrevPage,
     hasNextPage,
@@ -103,15 +105,26 @@ export function SearchResults({
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-right text-xs font-bold">
-                                        <a
-                                            href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="text-primary hover:text-orange-700 inline-flex items-center gap-1 uppercase tracking-wider transition-colors"
-                                            aria-label={`View channel ${r.title} on YouTube`}
-                                        >
-                                            View <ArrowRight className="h-3 w-3" />
-                                        </a>
+                                        <div className="flex items-center justify-end gap-3">
+                                            {onViewAnalytics && (
+                                                <button
+                                                    onClick={() => onViewAnalytics(r)}
+                                                    className="text-slate-500 hover:text-primary inline-flex items-center gap-1 uppercase tracking-wider transition-colors"
+                                                    aria-label={`View analytics for ${r.title}`}
+                                                >
+                                                    <BarChart2 className="h-4 w-4" />
+                                                </button>
+                                            )}
+                                            <a
+                                                href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="text-primary hover:text-orange-700 inline-flex items-center gap-1 uppercase tracking-wider transition-colors"
+                                                aria-label={`View channel ${r.title} on YouTube`}
+                                            >
+                                                View <ArrowRight className="h-3 w-3" />
+                                            </a>
+                                        </div>
                                     </td>
                                 </motion.tr>
                             );
@@ -175,14 +188,24 @@ export function SearchResults({
                                 </div>
                             </div>
 
-                            <a
-                                href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-slate-100 py-2.5 text-xs font-bold text-primary uppercase tracking-wider hover:bg-orange-50 transition-colors"
-                            >
-                                View Channel <ArrowRight className="h-3 w-3" />
-                            </a>
+                            <div className="mt-3 flex gap-2">
+                                {onViewAnalytics && (
+                                    <button
+                                        onClick={() => onViewAnalytics(r)}
+                                        className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-slate-100 py-2.5 text-xs font-bold text-slate-600 uppercase tracking-wider hover:bg-slate-200 transition-colors"
+                                    >
+                                        <BarChart2 className="h-3 w-3" /> Analytics
+                                    </button>
+                                )}
+                                <a
+                                    href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-slate-100 py-2.5 text-xs font-bold text-primary uppercase tracking-wider hover:bg-orange-50 transition-colors"
+                                >
+                                    View Channel <ArrowRight className="h-3 w-3" />
+                                </a>
+                            </div>
                         </motion.div>
                     );
                 })}
