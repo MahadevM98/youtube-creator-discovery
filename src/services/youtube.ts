@@ -295,4 +295,41 @@ export class YouTubeService {
         };
     }
 
+    async getChannelByHandle(handle: string): Promise<YouTubeChannel | null> {
+        if (!this.apiKey) throw new Error('API Key is required');
+
+        const channelsUrl = new URL(`${this.baseUrl}/channels`);
+        channelsUrl.searchParams.append('part', 'snippet,statistics,brandingSettings,topicDetails,contentDetails');
+        channelsUrl.searchParams.append('forHandle', handle);
+        channelsUrl.searchParams.append('key', this.apiKey);
+
+        const channelsRes = await this.fetchWithTimeout(channelsUrl.toString());
+        const channelsData = await channelsRes.json();
+
+        if (!channelsRes.ok) {
+            console.error('YouTube Channels API Error:', channelsData.error?.message);
+            return null;
+        }
+
+        const items = channelsData.items || [];
+        if (items.length === 0) return null;
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const item = items[0] as any;
+
+        return {
+            id: item.id,
+            title: item.snippet.title,
+            description: item.snippet.description,
+            customUrl: item.snippet.customUrl,
+            publishedAt: item.snippet.publishedAt,
+            thumbnailUrl: item.snippet.thumbnails?.default?.url,
+            country: item.snippet.country,
+            statistics: item.statistics,
+            brandingSettings: item.brandingSettings,
+            topicDetails: item.topicDetails,
+            contentDetails: item.contentDetails
+        };
+    }
+
 }

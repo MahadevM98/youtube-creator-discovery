@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import LoginPage from './pages/LoginPage';
 import DashboardLayout from './layouts/DashboardLayout';
 import Dashboard from './pages/Dashboard';
+import ChannelAnalysisPage from './pages/ChannelAnalysisPage';
 import HistoryPage from './pages/HistoryPage';
 import SettingsPage from './pages/SettingsPage';
 import LandingPage from './pages/LandingPage';
@@ -58,6 +59,7 @@ function App() {
             }
           >
             <Route index element={<Dashboard />} />
+            <Route path="analysis" element={<ChannelAnalysisPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="settings/youtube-api-guide" element={<YouTubeKeyGuidePage />} />
             <Route path="history" element={<HistoryPage />} />
