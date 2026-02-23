@@ -56,7 +56,6 @@ describe('security', () => {
 
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
-            // @ts-expect-error Testing runtime check if TS doesn't catch it or for empty string
             expect(validateSearchQuery('')).toBe('');
             // @ts-expect-error Testing potentially unsafe input
             expect(validateSearchQuery(null)).toBe('');

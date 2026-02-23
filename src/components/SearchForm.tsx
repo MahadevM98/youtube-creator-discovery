@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Search, AlertCircle, Info, Loader2, RotateCcw, X } from 'lucide-react';
@@ -65,6 +65,23 @@ export function SearchForm({
     onSearch,
     onReset
 }: SearchFormProps) {
+    const inputRef = useRef<HTMLInputElement>(null);
+    const [isMac] = useState(() =>
+        typeof navigator !== 'undefined' ? navigator.userAgent.toUpperCase().indexOf('MAC') >= 0 : false
+    );
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                inputRef.current?.focus();
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, []);
+
     return (
         <div className="space-y-6">
             <div className="flex justify-between items-center">
@@ -98,6 +115,7 @@ export function SearchForm({
                         </div>
                         <div className="relative">
                             <input
+                                ref={inputRef}
                                 id="keywords"
                                 type="text"
                                 className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
@@ -106,11 +124,22 @@ export function SearchForm({
                                 onChange={(e) => setKeywords(e.target.value)}
                                 maxLength={100}
                                 required
+                                aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
                             />
+                            {keywords.length === 0 && (
+                                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                                    <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-slate-400 bg-slate-100 border border-slate-200 rounded-md font-sans shadow-sm">
+                                        <span className="text-[10px]">{isMac ? '⌘' : 'Ctrl'}</span>K
+                                    </kbd>
+                                </div>
+                            )}
                             {keywords.length > 0 && (
                                 <button
                                     type="button"
-                                    onClick={() => setKeywords('')}
+                                    onClick={() => {
+                                        setKeywords('');
+                                        inputRef.current?.focus();
+                                    }}
                                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-1 transition-colors"
                                     aria-label="Clear keywords"
                                 >

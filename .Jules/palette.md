@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-02-21 - Keyboard Shortcuts for Search
+**Learning:** Global keyboard shortcuts (like Cmd+K) significantly improve search accessibility, but require platform-aware visual hints (badges) to be discoverable.
+**Action:** Implement global shortcuts for primary search inputs with a visual badge inside the input, ensuring platform-specific keys (Cmd vs Ctrl) and aria-keyshortcuts.
