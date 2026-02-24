@@ -104,4 +104,50 @@ describe('SearchForm', () => {
     fireEvent.click(clearButton);
     expect(setKeywords).toHaveBeenCalledWith('');
   });
+
+  it('shows keyboard shortcut badge when keywords are empty', () => {
+      render(
+          <MemoryRouter>
+              <SearchForm {...defaultProps} keywords="" />
+          </MemoryRouter>
+      );
+      // We look for text because it might be "Cmd+K" or "Ctrl+K" depending on environment.
+      // But we know it defaults to Ctrl K in test environment usually.
+      // Or we can query by a more specific selector if needed.
+      // Let's check if the element exists.
+      const badge = screen.getByText(/Ctrl K|⌘K/);
+      expect(badge).toBeInTheDocument();
+  });
+
+  it('hides keyboard shortcut badge when keywords are present', () => {
+      render(
+          <MemoryRouter>
+              <SearchForm {...defaultProps} keywords="test" />
+          </MemoryRouter>
+      );
+      const badge = screen.queryByText(/Ctrl K|⌘K/);
+      expect(badge).not.toBeInTheDocument();
+  });
+
+  it('focuses keywords input when Cmd+K or Ctrl+K is pressed', () => {
+      render(
+          <MemoryRouter>
+              <SearchForm {...defaultProps} />
+          </MemoryRouter>
+      );
+
+      const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming.../i);
+
+      // Simulate Ctrl+K
+      fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+      expect(keywordsInput).toHaveFocus();
+
+      // Blur to reset
+      keywordsInput.blur();
+      expect(keywordsInput).not.toHaveFocus();
+
+      // Simulate Cmd+K
+      fireEvent.keyDown(window, { key: 'k', metaKey: true });
+      expect(keywordsInput).toHaveFocus();
+  });
 });
