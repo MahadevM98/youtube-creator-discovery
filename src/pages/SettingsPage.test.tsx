@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
@@ -46,5 +46,27 @@ describe('SettingsPage', () => {
 
     expect(fullNameInput).toHaveAttribute('maxLength', '100');
     expect(apiKeyInput).toHaveAttribute('maxLength', '64');
+  });
+
+  it('displays error when saving invalid API key', async () => {
+    render(
+      <MemoryRouter>
+        <HelmetProvider>
+          <SettingsPage />
+        </HelmetProvider>
+      </MemoryRouter>
+    );
+
+    const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
+    const saveButton = screen.getByText(/Save API Key/i).closest('button');
+
+    expect(saveButton).not.toBeNull();
+
+    // Try to save an invalid key
+    fireEvent.change(apiKeyInput, { target: { value: 'invalid-key' } });
+    fireEvent.click(saveButton!);
+
+    const errorMessage = await screen.findByText(/Invalid API Key format/i);
+    expect(errorMessage).toBeInTheDocument();
   });
 });

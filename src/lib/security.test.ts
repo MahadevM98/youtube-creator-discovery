@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { safeJsonStringify, sanitizeForCsv, validateSearchQuery } from './security';
+import { safeJsonStringify, sanitizeForCsv, validateSearchQuery, validateGoogleApiKey } from './security';
 
 describe('security', () => {
     describe('safeJsonStringify', () => {
@@ -57,7 +57,9 @@ describe('security', () => {
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
             expect(validateSearchQuery('')).toBe('');
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(validateSearchQuery(null as any)).toBe('');
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(validateSearchQuery(undefined as any)).toBe('');
         });
 
@@ -83,6 +85,36 @@ describe('security', () => {
         it('should handle normal strings correctly', () => {
             const input = 'search query';
             expect(validateSearchQuery(input)).toBe(input);
+        });
+    });
+
+    describe('validateGoogleApiKey', () => {
+        it('should accept valid key', () => {
+            // 39 chars, starts with AIza
+            const validKey = 'AIzaSyD-1234567890abcdefghijklmnopqrstu';
+            expect(() => validateGoogleApiKey(validKey)).not.toThrow();
+        });
+
+        it('should throw if empty', () => {
+            expect(() => validateGoogleApiKey('')).toThrow('API Key is required');
+        });
+
+        it('should throw if does not start with AIza', () => {
+            // 39 chars but wrong prefix
+            const invalidPrefix = 'BIzaSyD-1234567890abcdefghijklmnopqrstu';
+            expect(() => validateGoogleApiKey(invalidPrefix)).toThrow('Invalid API Key format: Must start with "AIza"');
+        });
+
+        it('should throw if length is not 39', () => {
+            // 38 chars
+            const shortKey = 'AIzaSyD-1234567890abcdefghijklmnopqrstuv';
+            expect(() => validateGoogleApiKey(shortKey)).toThrow('Invalid API Key format: Must be exactly 39 characters long');
+        });
+
+        it('should throw if contains invalid characters', () => {
+            // 39 chars, ends with $
+            const invalidChars = 'AIzaSyD-1234567890abcdefghijklmnopqrsT$';
+            expect(() => validateGoogleApiKey(invalidChars)).toThrow('Invalid API Key format: Contains invalid characters');
         });
     });
 });

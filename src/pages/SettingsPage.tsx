@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
+import { validateGoogleApiKey } from '../lib/security';
 import { Key, Save, User, Mail, Shield, Trash2, Eye, EyeOff } from 'lucide-react';
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -73,6 +74,9 @@ export default function SettingsPage() {
         setKeyMessage({ type: '', text: '' });
 
         try {
+            // Validate API Key format
+            validateGoogleApiKey(apiKey);
+
             // Check if key entry exists
             const { data: existing } = await supabase
                 .from('api_keys')
