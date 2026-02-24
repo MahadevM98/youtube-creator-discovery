@@ -57,7 +57,9 @@ describe('security', () => {
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
             expect(validateSearchQuery('')).toBe('');
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(validateSearchQuery(null as any)).toBe('');
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(validateSearchQuery(undefined as any)).toBe('');
         });
 
