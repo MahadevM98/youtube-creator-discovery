@@ -56,12 +56,9 @@ describe('security', () => {
 
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
-            // @ts-expect-error Testing runtime check if TS doesn't catch it or for empty string
             expect(validateSearchQuery('')).toBe('');
-            // @ts-expect-error Testing potentially unsafe input
-            expect(validateSearchQuery(null)).toBe('');
-            // @ts-expect-error Testing potentially unsafe input
-            expect(validateSearchQuery(undefined)).toBe('');
+            expect(validateSearchQuery(null as any)).toBe('');
+            expect(validateSearchQuery(undefined as any)).toBe('');
         });
 
         it('should throw error if query exceeds maxLength', () => {
@@ -74,7 +71,6 @@ describe('security', () => {
         });
 
         it('should remove control characters', () => {
-            // \x00 is NULL, \x1F is Unit Separator. Both should be removed.
             const input = 'a\x00b\x1Fc';
             expect(validateSearchQuery(input)).toBe('abc');
         });
