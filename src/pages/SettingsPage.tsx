@@ -6,6 +6,7 @@ import { Key, Save, User, Mail, Shield, Trash2, Eye, EyeOff } from 'lucide-react
 import ActivationPlaceholder from '../components/ActivationPlaceholder';
 import { motion, AnimatePresence } from 'framer-motion';
 import SEO from '../components/SEO';
+import { validateGoogleApiKey } from '../lib/security';
 
 export default function SettingsPage() {
     const { user, profile } = useAuth();
@@ -71,6 +72,12 @@ export default function SettingsPage() {
         e.preventDefault();
         setKeyLoading(true);
         setKeyMessage({ type: '', text: '' });
+
+        if (!validateGoogleApiKey(apiKey)) {
+            setKeyMessage({ type: 'error', text: 'Invalid API Key format. Must start with AIza and be 39 characters long.' });
+            setKeyLoading(false);
+            return;
+        }
 
         try {
             // Check if key entry exists

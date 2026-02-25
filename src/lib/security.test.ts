@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { safeJsonStringify, sanitizeForCsv, validateSearchQuery } from './security';
+import { safeJsonStringify, sanitizeForCsv, validateSearchQuery, validateGoogleApiKey } from './security';
 
 describe('security', () => {
     describe('safeJsonStringify', () => {
@@ -83,6 +83,37 @@ describe('security', () => {
         it('should handle normal strings correctly', () => {
             const input = 'search query';
             expect(validateSearchQuery(input)).toBe(input);
+        });
+    });
+
+    describe('validateGoogleApiKey', () => {
+        it('should validate correct API key', () => {
+            const validKey = 'AIzaSyD_EXAMPLE_KEY_1234567890123456789';
+            expect(validKey.length).toBe(39);
+            expect(validateGoogleApiKey(validKey)).toBe(true);
+        });
+
+        it('should invalidate key with wrong prefix', () => {
+            expect(validateGoogleApiKey('BIzaSyD_EXAMPLE_KEY_1234567890123456789')).toBe(false);
+        });
+
+        it('should invalidate key that is too short', () => {
+            expect(validateGoogleApiKey('AIzaSyD_EXAMPLE')).toBe(false);
+        });
+
+        it('should invalidate key that is too long', () => {
+            expect(validateGoogleApiKey('AIzaSyD_EXAMPLE_KEY_12345678901234567890')).toBe(false);
+        });
+
+        it('should invalidate key with invalid characters', () => {
+            expect(validateGoogleApiKey('AIzaSyD_EXAMPLE_KEY_123456789012345678!')).toBe(false); // ! is invalid
+            expect(validateGoogleApiKey('AIzaSyD_EXAMPLE_KEY_123456789012345678 ')).toBe(false); // space is invalid
+        });
+
+        it('should invalidate empty or null key', () => {
+            expect(validateGoogleApiKey('')).toBe(false);
+            expect(validateGoogleApiKey(null as any)).toBe(false);
+            expect(validateGoogleApiKey(undefined as any)).toBe(false);
         });
     });
 });
