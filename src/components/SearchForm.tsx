@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Search, AlertCircle, Info, Loader2, RotateCcw, X } from 'lucide-react';
@@ -65,6 +65,10 @@ export function SearchForm({
     onSearch,
     onReset
 }: SearchFormProps) {
+    const keywordsInputRef = useRef<HTMLInputElement>(null);
+    const minSubsInputRef = useRef<HTMLInputElement>(null);
+    const maxSubsInputRef = useRef<HTMLInputElement>(null);
+
     return (
         <div className="space-y-6">
             <div className="flex justify-between items-center">
@@ -98,6 +102,7 @@ export function SearchForm({
                         </div>
                         <div className="relative">
                             <input
+                                ref={keywordsInputRef}
                                 id="keywords"
                                 type="text"
                                 className="glass-input block w-full rounded-lg py-2.5 pl-4 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base md:text-sm"
@@ -110,7 +115,10 @@ export function SearchForm({
                             {keywords.length > 0 && (
                                 <button
                                     type="button"
-                                    onClick={() => setKeywords('')}
+                                    onClick={() => {
+                                        setKeywords('');
+                                        keywordsInputRef.current?.focus();
+                                    }}
                                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-1 transition-colors"
                                     aria-label="Clear keywords"
                                 >
@@ -216,6 +224,7 @@ export function SearchForm({
                             <label htmlFor="minSubs" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Min Subs</label>
                             <div className="relative">
                                 <input
+                                    ref={minSubsInputRef}
                                     id="minSubs"
                                     type="number"
                                     min="0"
@@ -227,7 +236,10 @@ export function SearchForm({
                                 {minSubs !== '' && (
                                     <button
                                         type="button"
-                                        onClick={() => setMinSubs('')}
+                                        onClick={() => {
+                                            setMinSubs('');
+                                            minSubsInputRef.current?.focus();
+                                        }}
                                         className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-1 transition-colors"
                                         aria-label="Clear min subs"
                                     >
@@ -240,6 +252,7 @@ export function SearchForm({
                             <label htmlFor="maxSubs" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Max Subs</label>
                             <div className="relative">
                                 <input
+                                    ref={maxSubsInputRef}
                                     id="maxSubs"
                                     type="number"
                                     min="0"
@@ -251,7 +264,10 @@ export function SearchForm({
                                 {maxSubs !== '' && (
                                     <button
                                         type="button"
-                                        onClick={() => setMaxSubs('')}
+                                        onClick={() => {
+                                            setMaxSubs('');
+                                            maxSubsInputRef.current?.focus();
+                                        }}
                                         className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-1 transition-colors"
                                         aria-label="Clear max subs"
                                     >
