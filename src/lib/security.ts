@@ -52,3 +52,17 @@ export function safeJsonStringify(value: unknown): string {
     if (!json) return '';
     return json.replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
 }
+
+/**
+ * Validates a Google API Key format.
+ * Checks for "AIza" prefix and 39-character length.
+ *
+ * @param apiKey The API key to validate
+ * @returns true if the key matches the expected format
+ */
+export function validateGoogleApiKey(apiKey: string): boolean {
+    if (!apiKey) return false;
+    // Google API keys start with "AIza", are base64url safe, and are typically 39 characters long.
+    // Using strict length check to prevent junk data.
+    return /^AIza[0-9A-Za-z\-_]{35}$/.test(apiKey);
+}

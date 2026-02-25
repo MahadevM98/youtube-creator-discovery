@@ -1,8 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import SettingsPage from './SettingsPage';
+
+// Valid mock key (39 chars, starts with AIza)
+const VALID_MOCK_KEY = 'AIzaSyD_EXAMPLE_KEY_1234567890123456789';
 
 // Mock dependencies
 vi.mock('../contexts/AuthContext', () => ({
@@ -18,7 +21,7 @@ vi.mock('../lib/supabase', () => ({
     from: () => ({
       select: () => ({
         eq: () => ({
-          single: () => Promise.resolve({ data: { key_value: 'test-api-key' } }),
+          single: () => Promise.resolve({ data: { key_value: VALID_MOCK_KEY } }),
           maybeSingle: () => Promise.resolve({ data: { id: 'existing-key-id' } }),
         }),
       }),
@@ -42,9 +45,35 @@ describe('SettingsPage', () => {
 
     // Wait for async effects if necessary, but initial render should show inputs
     const fullNameInput = await screen.findByDisplayValue('Test User');
+    // The key might be hidden (type="password") but we can find by placeholder
     const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
 
     expect(fullNameInput).toHaveAttribute('maxLength', '100');
     expect(apiKeyInput).toHaveAttribute('maxLength', '64');
+  });
+
+  it('shows error for invalid API key format', async () => {
+    render(
+      <MemoryRouter>
+        <HelmetProvider>
+          <SettingsPage />
+        </HelmetProvider>
+      </MemoryRouter>
+    );
+
+    const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
+    const saveButton = screen.getByRole('button', { name: /Save API Key/i });
+
+    // Enter invalid key
+    fireEvent.change(apiKeyInput, { target: { value: 'invalid-key' } });
+    fireEvent.click(saveButton);
+
+    // Expect error message
+    // Note: This test will fail until the implementation is updated in SettingsPage.tsx
+    // But since we update tests first, we expect this failure if we ran it now.
+    // However, the task is to update the test file.
+    await waitFor(() => {
+        expect(screen.getByText(/Invalid API Key format/i)).toBeInTheDocument();
+    });
   });
 });
