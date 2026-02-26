@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-03-01 - Refocusing Input After Clearing
+**Learning:** When a user clicks a "Clear" button inside an input, focus is often lost or shifts unexpectedly, interrupting the keyboard flow for users who intend to type immediately.
+**Action:** Always use `useRef` to programmatically refocus the input field after the clear action is triggered, ensuring a seamless typing experience.

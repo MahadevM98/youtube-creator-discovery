@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { YouTubeService, type YouTubeChannel } from '../services/youtube';
 import { supabase } from '../lib/supabase';
@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../lib/animations';
 import SEO from '../components/SEO';
 import { ChannelDetails } from '../components/ChannelDetails';
-import { Search, AlertCircle, Loader2 } from 'lucide-react';
+import { Search, AlertCircle, Loader2, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function ChannelAnalysisPage() {
@@ -20,6 +20,8 @@ export default function ChannelAnalysisPage() {
 
     const [apiKey, setApiKey] = useState('');
     const [apiKeyMissing, setApiKeyMissing] = useState(false);
+
+    const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         const fetchApiKey = async () => {
@@ -160,14 +162,28 @@ export default function ChannelAnalysisPage() {
                             <div className="relative">
                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
                                 <input
+                                    ref={inputRef}
                                     id="channelInput"
                                     type="text"
-                                    className="glass-input block w-full rounded-lg py-3 pl-10 pr-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base"
+                                    className="glass-input block w-full rounded-lg py-3 pl-10 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base"
                                     placeholder="e.g. @MrBeast, UCX6OQ3DkcsbYNE6H8uQQuVA, or https://youtube.com/@..."
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
                                     required
                                 />
+                                {input.length > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setInput('');
+                                            inputRef.current?.focus();
+                                        }}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-1 transition-colors"
+                                        aria-label="Clear input"
+                                    >
+                                        <X className="h-4 w-4" />
+                                    </button>
+                                )}
                             </div>
                         </div>
                         <button
