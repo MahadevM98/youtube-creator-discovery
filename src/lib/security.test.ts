@@ -57,7 +57,9 @@ describe('security', () => {
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
             expect(validateSearchQuery('')).toBe('');
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(validateSearchQuery(null as any)).toBe('');
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(validateSearchQuery(undefined as any)).toBe('');
         });
 
@@ -112,7 +114,9 @@ describe('security', () => {
 
         it('should invalidate empty or null key', () => {
             expect(validateGoogleApiKey('')).toBe(false);
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(validateGoogleApiKey(null as any)).toBe(false);
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             expect(validateGoogleApiKey(undefined as any)).toBe(false);
         });
     });
