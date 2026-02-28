@@ -293,7 +293,7 @@ export default function SettingsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setShowApiKey(!showApiKey)}
-                                            className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 rounded-r-lg"
+                                            className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 rounded-r-lg h-full px-3"
                                             aria-label={showApiKey ? "Hide API Key" : "Show API Key"}
                                         >
                                             {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
