@@ -73,7 +73,7 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
                             <a
                                 href={`https://www.youtube.com/${channel.customUrl || 'channel/' + channel.id}`}
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="text-slate-400 hover:text-primary transition-colors"
                                 aria-label="View on YouTube"
                             >

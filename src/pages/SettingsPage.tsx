@@ -271,7 +271,7 @@ export default function SettingsPage() {
                         </div>
                         <div className="p-6">
                             <p className="text-xs text-slate-500 mb-6">
-                                Required for search operations. Obtain key from <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="text-primary underline hover:text-orange-700 transition-colors">Google Cloud Console</a>.
+                                Required for search operations. Obtain key from <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:text-orange-700 transition-colors">Google Cloud Console</a>.
                                 <br />
                                 <Link to="/dashboard/settings/youtube-api-guide" className="text-primary underline hover:text-orange-700 transition-colors font-medium mt-1 inline-block">
                                     Need help? View our step-by-step guide.
@@ -359,7 +359,7 @@ export default function SettingsPage() {
                             <a
                                 href="https://forms.gle/5ipnsL9hGcDoSdvFA"
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="flex items-center gap-3 bg-white border border-slate-200 rounded-lg hover:border-primary/50 p-3 transition-colors text-left group hover:bg-slate-50 shadow-sm"
                             >
                                 <div className="p-2 bg-orange-50 border border-orange-100 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors text-primary">
