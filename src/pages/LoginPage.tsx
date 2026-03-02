@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { Terminal, Loader2, AlertCircle, User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import SEO from '../components/SEO';
 
 export default function LoginPage() {
@@ -54,54 +54,79 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-900 px-4 py-12 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
+        <div className="flex min-h-screen font-sans">
             <SEO
                 title="Login"
                 description="Login to Mwebs Discovery to access your dashboard and manage your influencer campaigns."
             />
-            {/* Clean Background */}
-            <div className="absolute top-0 left-0 right-0 h-[500px] opacity-10 pointer-events-none">
-                 <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-orange-200 rounded-full blur-[120px]" />
-            </div>
 
-            <div className="w-full max-w-md space-y-8 bg-white border border-slate-200 shadow-xl rounded-2xl p-10 relative z-10">
-                <div className="text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-primary mb-4 border border-orange-200">
-                        <Terminal className="h-6 w-6" />
+            {/* Left brand panel — hidden on mobile */}
+            <div className="hidden lg:flex lg:w-[45%] bg-slate-900 text-white flex-col justify-between p-12 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full -translate-y-1/2 translate-x-1/3" />
+                <div className="absolute bottom-0 left-0 w-72 h-72 bg-orange-500/5 rounded-full translate-y-1/2 -translate-x-1/4" />
+
+                <div className="relative z-10">
+                    <div className="flex items-center gap-3 mb-16">
+                        <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center shadow-lg">
+                            <span className="text-white font-bold text-sm">M</span>
+                        </div>
+                        <span className="text-base font-semibold text-white/90">Mwebs Discovery</span>
                     </div>
-                    <h2 className="text-3xl font-bold tracking-tight text-slate-900">
-                        {isSignUp ? 'Create an account' : 'Sign in'}
+
+                    <h2 className="text-4xl font-bold leading-tight tracking-tight mb-4">
+                        Find the right<br />creators, faster.
                     </h2>
-                    <p className="mt-2 text-sm text-slate-500">
-                        {isSignUp ? 'Start your journey with Mwebs Discovery' : 'Access the Mwebs Discovery Platform'}
+                    <p className="text-slate-400 text-lg max-w-md leading-relaxed">
+                        Search YouTube by niche, filter by subscriber count, and build your creator lists — all in one place.
                     </p>
                 </div>
 
-                <form className="mt-8 space-y-6" onSubmit={handleAuth}>
-                    {error && (
-                        <div className="rounded-lg bg-red-50 p-4 border border-red-200 flex items-center gap-3">
-                            <AlertCircle className="h-5 w-5 text-red-500" />
-                            <p className="text-sm font-medium text-red-700">{error}</p>
-                        </div>
-                    )}
+                <p className="relative z-10 text-sm text-slate-500">
+                    © {new Date().getFullYear()} Mwebs.io
+                </p>
+            </div>
 
-                    {message && (
-                        <div className="rounded-lg bg-green-50 p-4 border border-green-200 flex items-center gap-3">
-                            <AlertCircle className="h-5 w-5 text-green-500" />
-                            <p className="text-sm font-medium text-green-700">{message}</p>
+            {/* Right form panel */}
+            <div className="flex-1 flex items-center justify-center bg-slate-50 px-6 py-12">
+                <div className="w-full max-w-sm">
+                    {/* Mobile logo */}
+                    <div className="lg:hidden flex items-center gap-3 mb-10">
+                        <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center shadow-sm">
+                            <span className="text-white font-bold text-sm">M</span>
                         </div>
-                    )}
+                        <span className="text-base font-semibold text-slate-800">Mwebs Discovery</span>
+                    </div>
 
-                    <div className="space-y-4">
-                        {isSignUp && (
-                            <div>
-                                <label htmlFor="full-name" className="block text-sm font-medium text-slate-700 mb-1">
-                                    Full Name
-                                </label>
-                                <div className="relative">
-                                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                                        <User className="h-5 w-5 text-slate-400" />
-                                    </div>
+                    <div className="mb-8">
+                        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
+                            {isSignUp ? 'Create your account' : 'Welcome back'}
+                        </h2>
+                        <p className="mt-2 text-sm text-slate-500">
+                            {isSignUp ? 'Get started with Mwebs Discovery' : 'Sign in to your account to continue'}
+                        </p>
+                    </div>
+
+                    <form className="space-y-5" onSubmit={handleAuth}>
+                        {error && (
+                            <div className="rounded-lg bg-red-50 p-3.5 border border-red-200 flex items-start gap-3">
+                                <AlertCircle className="h-4 w-4 text-red-400 mt-0.5 shrink-0" />
+                                <p className="text-sm text-red-600">{error}</p>
+                            </div>
+                        )}
+
+                        {message && (
+                            <div className="rounded-lg bg-green-50 p-3.5 border border-green-200 flex items-start gap-3">
+                                <AlertCircle className="h-4 w-4 text-green-400 mt-0.5 shrink-0" />
+                                <p className="text-sm text-green-600">{message}</p>
+                            </div>
+                        )}
+
+                        <div className="space-y-4">
+                            {isSignUp && (
+                                <div>
+                                    <label htmlFor="full-name" className="block text-sm font-medium text-slate-700 mb-1.5">
+                                        Full name
+                                    </label>
                                     <input
                                         id="full-name"
                                         name="fullName"
@@ -111,20 +136,15 @@ export default function LoginPage() {
                                         maxLength={100}
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
-                                        className="block w-full rounded-lg border border-slate-300 pl-10 px-3 py-2 text-slate-900 placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm bg-white"
+                                        className="block w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100 bg-white transition-colors"
                                         placeholder="John Doe"
                                     />
                                 </div>
-                            </div>
-                        )}
-                        <div>
-                            <label htmlFor="email-address" className="block text-sm font-medium text-slate-700 mb-1">
-                                Email address
-                            </label>
-                            <div className="relative">
-                                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                                    <Mail className="h-5 w-5 text-slate-400" />
-                                </div>
+                            )}
+                            <div>
+                                <label htmlFor="email-address" className="block text-sm font-medium text-slate-700 mb-1.5">
+                                    Email
+                                </label>
                                 <input
                                     id="email-address"
                                     name="email"
@@ -134,96 +154,67 @@ export default function LoginPage() {
                                     maxLength={254}
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="block w-full rounded-lg border border-slate-300 pl-10 px-3 py-2 text-slate-900 placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm bg-white"
-                                    placeholder="name@company.com"
+                                    className="block w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100 bg-white transition-colors"
+                                    placeholder="you@example.com"
                                 />
                             </div>
-                        </div>
-                        <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1">
-                                Password
-                            </label>
-                            <div className="relative">
-                                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                                    <Lock className="h-5 w-5 text-slate-400" />
-                                </div>
-                                <input
-                                    id="password"
-                                    name="password"
-                                    type={showPassword ? 'text' : 'password'}
-                                    autoComplete="current-password"
-                                    required
-                                    maxLength={128}
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    className="block w-full rounded-lg border border-slate-300 pl-10 pr-10 px-3 py-2 text-slate-900 placeholder-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm bg-white"
-                                    placeholder="••••••••"
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 rounded-r-lg"
-                                    aria-label={showPassword ? "Hide password" : "Show password"}
-                                >
-                                    {showPassword ? (
-                                        <EyeOff className="h-5 w-5" />
-                                    ) : (
-                                        <Eye className="h-5 w-5" />
-                                    )}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    {!isSignUp && (
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-center">
-                                <input
-                                    id="remember-me"
-                                    name="remember-me"
-                                    type="checkbox"
-                                    className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary"
-                                />
-                                <label htmlFor="remember-me" className="ml-2 block text-sm text-slate-500">
-                                    Remember me
+                            <div>
+                                <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1.5">
+                                    Password
                                 </label>
-                            </div>
-                            <div className="text-sm">
-                                <a href="#" className="font-medium text-primary hover:text-orange-700">
-                                    Forgot password?
-                                </a>
+                                <div className="relative">
+                                    <input
+                                        id="password"
+                                        name="password"
+                                        type={showPassword ? 'text' : 'password'}
+                                        autoComplete="current-password"
+                                        required
+                                        maxLength={128}
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        className="block w-full rounded-lg border border-slate-200 px-3.5 py-2.5 pr-10 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100 bg-white transition-colors"
+                                        placeholder="••••••••"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600"
+                                        aria-label={showPassword ? "Hide password" : "Show password"}
+                                    >
+                                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    )}
 
-                    <div>
                         <button
                             type="submit"
                             disabled={loading}
-                            className="group relative flex w-full justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-orange-600 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                            className="flex w-full justify-center rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-orange-600 shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-orange-300 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                             {loading ? (
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            ) : null}
-                            {loading ? (isSignUp ? 'Creating account...' : 'Signing in...') : (isSignUp ? 'Create account' : 'Sign in')}
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                                isSignUp ? 'Create account' : 'Sign in'
+                            )}
                         </button>
-                    </div>
 
-                    <div className="text-center text-sm">
-                        <span className="text-slate-500">{isSignUp ? 'Already have an account? ' : "Don't have an account? "}</span>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setIsSignUp(!isSignUp);
-                                setError(null);
-                                setMessage(null);
-                            }}
-                            className="font-medium text-primary hover:text-orange-700 focus:outline-none"
-                        >
-                            {isSignUp ? 'Sign in' : 'Create one now'}
-                        </button>
-                    </div>
-                </form>
+                        <p className="text-center text-sm text-slate-500">
+                            {isSignUp ? 'Already have an account? ' : "Don't have an account? "}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setIsSignUp(!isSignUp);
+                                    setError(null);
+                                    setMessage(null);
+                                }}
+                                className="font-medium text-orange-600 hover:text-orange-700"
+                            >
+                                {isSignUp ? 'Sign in' : 'Create one'}
+                            </button>
+                        </p>
+                    </form>
+                </div>
             </div>
         </div>
     );

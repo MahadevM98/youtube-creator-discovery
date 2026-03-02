@@ -46,7 +46,7 @@ export default function ChannelAnalysisPage() {
         e.preventDefault();
         if (!input.trim()) return;
         if (!apiKey) {
-            setError('Please add your YouTube API Key in settings first.');
+            setError('Add your YouTube API key in Settings first.');
             return;
         }
 
@@ -59,36 +59,31 @@ export default function ChannelAnalysisPage() {
             const trimmedInput = input.trim();
             let result: YouTubeChannel | null = null;
 
-            // Simple Heuristic for detection
             if (trimmedInput.startsWith('UC') && trimmedInput.length === 24) {
-                 // Likely a Channel ID
-                 result = await service.getChannelAnalytics(trimmedInput);
+                result = await service.getChannelAnalytics(trimmedInput);
             } else if (trimmedInput.startsWith('@')) {
-                 // Handle
-                 result = await service.getChannelByHandle(trimmedInput);
+                result = await service.getChannelByHandle(trimmedInput);
             } else if (trimmedInput.includes('youtube.com/')) {
-                 // URL Parsing
-                 if (trimmedInput.includes('/channel/')) {
-                     const id = trimmedInput.split('/channel/')[1].split('/')[0];
-                     result = await service.getChannelAnalytics(id);
-                 } else if (trimmedInput.includes('/@')) {
-                     const handle = '@' + trimmedInput.split('/@')[1].split('/')[0];
-                     result = await service.getChannelByHandle(handle);
-                 } else if (trimmedInput.includes('/c/')) {
-                      setError('Custom URLs (/c/) are not directly supported. Please use the Channel ID or Handle (@name).');
-                      setLoading(false);
-                      return;
-                 } else {
-                      setError('Please enter a valid Channel ID (starts with UC) or Handle (@name).');
-                      setLoading(false);
-                      return;
-                 }
-            } else {
-                // Fallback: assume it is a handle if it doesn't look like an ID?
-                if (!trimmedInput.includes(' ')) {
-                     result = await service.getChannelByHandle(trimmedInput.startsWith('@') ? trimmedInput : '@' + trimmedInput);
+                if (trimmedInput.includes('/channel/')) {
+                    const id = trimmedInput.split('/channel/')[1].split('/')[0];
+                    result = await service.getChannelAnalytics(id);
+                } else if (trimmedInput.includes('/@')) {
+                    const handle = '@' + trimmedInput.split('/@')[1].split('/')[0];
+                    result = await service.getChannelByHandle(handle);
+                } else if (trimmedInput.includes('/c/')) {
+                    setError('Custom URLs (/c/) aren\'t directly supported. Try the channel ID or handle (@name) instead.');
+                    setLoading(false);
+                    return;
                 } else {
-                    setError('Invalid input. Please enter a Channel ID or Handle.');
+                    setError('Please enter a valid channel ID (starts with UC) or handle (@name).');
+                    setLoading(false);
+                    return;
+                }
+            } else {
+                if (!trimmedInput.includes(' ')) {
+                    result = await service.getChannelByHandle(trimmedInput.startsWith('@') ? trimmedInput : '@' + trimmedInput);
+                } else {
+                    setError('Enter a channel ID, handle, or URL to look up.');
                     setLoading(false);
                     return;
                 }
@@ -96,13 +91,26 @@ export default function ChannelAnalysisPage() {
 
             if (result) {
                 setChannel(result);
+
+                if (user?.id) {
+                    supabase.from('channel_history').insert({
+                        user_id: user.id,
+                        channel_id: result.id,
+                        channel_title: result.title,
+                        subscriber_count: result.statistics?.subscriberCount ? parseInt(result.statistics.subscriberCount) : null,
+                        video_count: result.statistics?.videoCount ? parseInt(result.statistics.videoCount) : null,
+                        view_count: result.statistics?.viewCount ? parseInt(result.statistics.viewCount) : null
+                    }).then(({ error }) => {
+                        if (error) console.error('Failed to save channel history:', error);
+                    });
+                }
             } else {
-                setError('Channel not found. Please check the ID or Handle.');
+                setError('Channel not found. Double-check the ID or handle and try again.');
             }
 
         } catch (err: unknown) {
-             console.error(err);
-             setError('Failed to fetch channel analytics.');
+            console.error(err);
+            setError('Something went wrong while fetching channel data.');
         } finally {
             setLoading(false);
         }
@@ -110,15 +118,15 @@ export default function ChannelAnalysisPage() {
 
     if (!isActive) {
         return (
-             <motion.div
+            <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
             >
                 <SEO title="Channel Lookup" />
-                <div className="text-center p-10">
-                     <h2 className="text-2xl font-bold">Access Restricted</h2>
-                     <p className="text-slate-500">Please activate your account to use this feature.</p>
+                <div className="text-center py-16">
+                    <h2 className="text-xl font-bold text-slate-900">Activate your account</h2>
+                    <p className="text-slate-500 text-sm mt-2">You need an active subscription to use Channel Lookup.</p>
                 </div>
             </motion.div>
         );
@@ -129,41 +137,41 @@ export default function ChannelAnalysisPage() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="space-y-8 pb-10"
+            className="space-y-6 pb-10"
         >
             <SEO title="Channel Lookup" />
 
-            <motion.div variants={fadeInUp} className="space-y-6">
-                 <div>
-                    <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Channel Lookup</h2>
-                    <p className="text-slate-500 text-sm">Analyze any YouTube channel by ID, Handle, or URL.</p>
+            <motion.div variants={fadeInUp} className="space-y-5">
+                <div>
+                    <h2 className="text-2xl font-bold tracking-tight text-slate-900">Channel Lookup</h2>
+                    <p className="text-slate-500 text-sm mt-1">Paste a channel ID, handle, or URL to see detailed analytics.</p>
                 </div>
 
                 {apiKeyMissing && (
-                    <div className="rounded-xl bg-orange-50 p-4 border border-orange-200 flex items-start sm:items-center">
-                        <AlertCircle className="h-5 w-5 text-orange-600 mr-3 mt-0.5 sm:mt-0" />
+                    <div className="rounded-xl bg-amber-50 p-4 border border-amber-200 flex items-start gap-3">
+                        <AlertCircle className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
                         <div>
-                            <h3 className="text-sm font-semibold text-orange-800">Missing API Key</h3>
-                            <p className="mt-1 text-sm text-orange-700">
-                                You need to set up your YouTube Data API Key in <Link to="/dashboard/settings" className="underline font-medium hover:text-orange-900">Settings</Link> to use this feature.
+                            <p className="text-sm text-amber-800">
+                                You need a YouTube API key to use this feature.{' '}
+                                <Link to="/dashboard/settings" className="underline font-medium hover:text-amber-900">Add one in Settings</Link>
                             </p>
                         </div>
                     </div>
                 )}
 
-                <div className="glass-panel p-6 rounded-xl">
-                    <form onSubmit={handleAnalyze} className="flex flex-col md:flex-row gap-4 items-end">
+                <div className="bg-white rounded-xl border border-slate-200 p-5">
+                    <form onSubmit={handleAnalyze} className="flex flex-col md:flex-row gap-3 items-end">
                         <div className="w-full">
-                            <label htmlFor="channelInput" className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">
-                                Channel ID, Handle, or URL <span className="text-red-500">*</span>
+                            <label htmlFor="channelInput" className="block text-sm font-medium text-slate-700 mb-1.5">
+                                Channel
                             </label>
                             <div className="relative">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+                                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                                 <input
                                     id="channelInput"
                                     type="text"
-                                    className="glass-input block w-full rounded-lg py-3 pl-10 pr-4 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 text-base"
-                                    placeholder="e.g. @MrBeast, UCX6OQ3DkcsbYNE6H8uQQuVA, or https://youtube.com/@..."
+                                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100 bg-white transition-colors"
+                                    placeholder="@MrBeast, UCX6OQ3DkcsbYNE6H8uQQuVA, or a YouTube URL"
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
                                     required
@@ -173,15 +181,15 @@ export default function ChannelAnalysisPage() {
                         <button
                             type="submit"
                             disabled={loading || apiKeyMissing || !input}
-                            className="w-full md:w-auto flex items-center justify-center gap-2 bg-primary text-white border border-transparent rounded-lg px-6 py-3 text-sm font-bold shadow-md hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider shrink-0"
+                            className="w-full md:w-auto flex items-center justify-center gap-2 bg-orange-500 text-white rounded-lg px-5 py-2.5 text-sm font-medium hover:bg-orange-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm shrink-0"
                         >
                             {loading ? (
                                 <>
                                     <Loader2 className="h-4 w-4 animate-spin" />
-                                    Analyzing...
+                                    Analyzing…
                                 </>
                             ) : (
-                                'Analyze Channel'
+                                'Analyze'
                             )}
                         </button>
                     </form>
@@ -190,16 +198,16 @@ export default function ChannelAnalysisPage() {
 
             <AnimatePresence mode="wait">
                 {loading ? (
-                     <motion.div
+                    <motion.div
                         key="loader"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         className="py-12 flex justify-center"
                     >
-                         <div className="flex flex-col items-center gap-4">
-                            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-                            <p className="text-sm font-medium text-slate-500">Fetching channel data...</p>
+                        <div className="flex flex-col items-center gap-3">
+                            <div className="animate-spin rounded-full h-10 w-10 border-2 border-slate-200 border-t-orange-500"></div>
+                            <p className="text-sm text-slate-400">Fetching channel data…</p>
                         </div>
                     </motion.div>
                 ) : error ? (
@@ -209,9 +217,8 @@ export default function ChannelAnalysisPage() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
                     >
-                         <div className="rounded-xl bg-red-50 p-4 border border-red-200 text-center">
-                            <h3 className="text-sm font-bold text-red-800">Analysis Failed</h3>
-                            <p className="text-sm text-red-600 mt-1">{error}</p>
+                        <div className="rounded-xl bg-red-50 p-4 border border-red-200 text-center">
+                            <p className="text-sm text-red-600">{error}</p>
                         </div>
                     </motion.div>
                 ) : channel ? (
@@ -220,7 +227,7 @@ export default function ChannelAnalysisPage() {
                         variants={fadeInUp}
                         initial="hidden"
                         animate="visible"
-                        className="glass-panel rounded-xl overflow-hidden shadow-lg border border-slate-200"
+                        className="bg-white rounded-xl border border-slate-200 overflow-hidden"
                     >
                         <ChannelDetails channel={channel} isLoading={false} />
                     </motion.div>

@@ -7,22 +7,35 @@ import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../lib/animations';
 
 export default function BlogIndex() {
+    const structuredData = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "The Discovery Blog",
+        "description": "Actionable insights for agencies and brands scaling their YouTube influencer marketing.",
+        "url": "https://mwebs.io/blog",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Mwebs.io"
+        }
+    };
+
     return (
         <div className="min-h-screen font-sans text-slate-900 bg-white">
             <SEO
-                title="Blog - Influencer Marketing Insights"
+                title="Blog — Influencer marketing insights"
                 description="Latest strategies, guides, and insights for YouTube influencer marketing and creator discovery."
                 url="https://mwebs.io/blog"
+                structuredData={structuredData}
             />
 
             <Header />
 
-            <main className="container mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl mb-4">
+            <main className="container mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+                <div className="text-center mb-12">
+                    <h1 className="text-3xl font-bold tracking-tight text-slate-900 mb-3">
                         The Discovery Blog
                     </h1>
-                    <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                    <p className="text-base text-slate-500 max-w-lg mx-auto">
                         Actionable insights for agencies and brands scaling their YouTube influencer marketing.
                     </p>
                 </div>
@@ -31,33 +44,33 @@ export default function BlogIndex() {
                     variants={staggerContainer}
                     initial="hidden"
                     animate="visible"
-                    className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+                    className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
                 >
                     {blogPosts.map((post) => (
                         <motion.article
                             key={post.slug}
                             variants={fadeInUp}
-                            className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+                            className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-md"
                         >
-                            <div className="flex-1 p-6 flex flex-col">
-                                <div className="text-sm text-orange-600 font-medium mb-3">
+                            <div className="flex-1 p-5 flex flex-col">
+                                <span className="text-xs text-orange-500 font-medium mb-2">
                                     {post.readTime}
-                                </div>
-                                <Link to={`/blog/${post.slug}`} className="block mt-2 mb-3">
-                                    <h3 className="text-xl font-bold text-slate-900 hover:text-orange-600 transition-colors line-clamp-2 leading-tight">
+                                </span>
+                                <Link to={`/blog/${post.slug}`} className="block mb-2">
+                                    <h2 className="text-lg font-semibold text-slate-900 hover:text-orange-500 transition-colors line-clamp-2 leading-snug">
                                         {post.title}
-                                    </h3>
+                                    </h2>
                                 </Link>
-                                <p className="text-base text-slate-500 line-clamp-3 flex-1 mb-4 leading-relaxed">
+                                <p className="text-sm text-slate-500 line-clamp-3 flex-1 mb-4 leading-relaxed">
                                     {post.excerpt}
                                 </p>
-                                <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-100 w-full">
-                                    <span className="text-sm text-slate-400">{post.date}</span>
+                                <div className="flex items-center justify-between mt-auto pt-3 border-t border-slate-100">
+                                    <span className="text-xs text-slate-400">{post.date}</span>
                                     <Link
                                         to={`/blog/${post.slug}`}
-                                        className="text-sm font-semibold text-orange-600 hover:text-orange-700 flex items-center gap-1"
+                                        className="text-xs font-medium text-orange-500 hover:text-orange-600 flex items-center gap-1"
                                     >
-                                        Read more <span aria-hidden="true">&rarr;</span>
+                                        Read more →
                                     </Link>
                                 </div>
                             </div>

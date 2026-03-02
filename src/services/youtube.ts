@@ -122,9 +122,9 @@ export class YouTubeService {
             } else {
                 // Broad: "tech|uk" -> YouTube finds items with EITHER
                 // Existing logic usually passed "tech|uk" directly, but let's ensure it
-                 if (!query.includes('|') && query.includes(',')) {
-                     query = query.split(',').map(s => s.trim()).join('|');
-                 }
+                if (!query.includes('|') && query.includes(',')) {
+                    query = query.split(',').map(s => s.trim()).join('|');
+                }
             }
             searchUrl.searchParams.append('q', query);
 
@@ -178,8 +178,8 @@ export class YouTubeService {
             });
 
             if (batchChannelIds.length === 0) {
-                 if (!currentLoopToken) break;
-                 continue; // All duplicates, try next page
+                if (!currentLoopToken) break;
+                continue; // All duplicates, try next page
             }
 
             // Fetch Details for this batch
@@ -330,6 +330,109 @@ export class YouTubeService {
             topicDetails: item.topicDetails,
             contentDetails: item.contentDetails
         };
+    }
+
+    async estimateEngagementRate(channelId: string): Promise<number | null> {
+        if (!this.apiKey) throw new Error('API Key is required');
+
+        try {
+            // Step 1: Search for the 5 most recent videos from this channel
+            const searchUrl = new URL(`${this.baseUrl}/search`);
+            searchUrl.searchParams.append('part', 'id');
+            searchUrl.searchParams.append('channelId', channelId);
+            searchUrl.searchParams.append('maxResults', '5');
+            searchUrl.searchParams.append('order', 'date');
+            searchUrl.searchParams.append('type', 'video');
+            searchUrl.searchParams.append('key', this.apiKey);
+
+            const searchRes = await this.fetchWithTimeout(searchUrl.toString());
+            const searchData = await searchRes.json();
+
+            if (!searchRes.ok || !searchData.items || searchData.items.length === 0) {
+                return null;
+            }
+
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const videoIds = searchData.items.map((item: any) => item.id.videoId).filter(Boolean);
+
+            if (videoIds.length === 0) return null;
+
+            // Step 2: Fetch statistics for those videos
+            const videosUrl = new URL(`${this.baseUrl}/videos`);
+            videosUrl.searchParams.append('part', 'statistics');
+            videosUrl.searchParams.append('id', videoIds.join(','));
+            videosUrl.searchParams.append('key', this.apiKey);
+
+            const videosRes = await this.fetchWithTimeout(videosUrl.toString());
+            const videosData = await videosRes.json();
+
+            if (!videosRes.ok || !videosData.items) {
+                return null;
+            }
+
+            // Step 3: Calculate engagement (likes + comments) / views
+            let totalLikes = 0;
+            let totalComments = 0;
+            let totalViews = 0;
+
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            videosData.items.forEach((video: any) => {
+                const stats = video.statistics || {};
+                totalLikes += parseInt(stats.likeCount || '0', 10);
+                totalComments += parseInt(stats.commentCount || '0', 10);
+                totalViews += parseInt(stats.viewCount || '0', 10);
+            });
+
+            if (totalViews === 0) return 0; // Prevent division by zero
+
+            const engagementRate = ((totalLikes + totalComments) / totalViews) * 100;
+            return parseFloat(engagementRate.toFixed(2));
+
+        } catch (error) {
+            console.error('Error estimating engagement rate:', error);
+            return null;
+        }
+    }
+
+    async getSimilarChannels(channelId: string, limit: number = 3): Promise<YouTubeChannel[]> {
+        if (!this.apiKey) throw new Error('API Key is required');
+
+        try {
+            // Step 1: Search for the channel to get context
+            const baseChannel = await this.getChannelAnalytics(channelId);
+            if (!baseChannel) return [];
+
+            const keywordsArray = baseChannel.brandingSettings?.channel?.keywords?.split(' ').map(k => k.replace(/"/g, '')) || [];
+            const topKeywords = keywordsArray.slice(0, 3).join('|');
+
+            let query = topKeywords;
+            if (!query) {
+                query = baseChannel.title;
+            }
+
+            // Step 2: Use our existing powerful search method which already filters subscribers and details cleanly.
+            const baseSubs = parseInt(baseChannel.statistics?.subscriberCount || '0', 10);
+
+            // Aim for 50% to 200% of the base channel's subscribers
+            const minSubs = baseSubs > 0 ? Math.floor(baseSubs * 0.5) : undefined;
+            const maxSubs = baseSubs > 0 ? Math.floor(baseSubs * 2.0) : undefined;
+
+            const { channels } = await this.searchChannels({
+                q: query,
+                maxResults: limit + 5, // fetch a bit more in case we hit the same channel or dead channels
+                mode: 'broad',
+                minSubs,
+                maxSubs
+            });
+
+            // Exclude the original channel and slice
+            const similarChannels = channels.filter(c => c.id !== channelId).slice(0, limit);
+            return similarChannels;
+
+        } catch (error) {
+            console.error('Error fetching similar channels:', error);
+            return [];
+        }
     }
 
 }
