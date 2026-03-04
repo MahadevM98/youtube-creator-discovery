@@ -36,6 +36,18 @@ export interface YouTubeChannel {
     };
 }
 
+export interface YouTubeVideo {
+    id: string;
+    title: string;
+    description: string;
+    publishedAt: string;
+    thumbnailUrl: string;
+    viewCount?: string;
+    likeCount?: string;
+    commentCount?: string;
+    categoryId?: string;
+}
+
 export interface SearchFilters {
     q: string;
     relevanceLanguage?: string; // ISO 639-1 two-letter language code
@@ -332,15 +344,15 @@ export class YouTubeService {
         };
     }
 
-    async estimateEngagementRate(channelId: string): Promise<number | null> {
+    async getRecentVideos(channelId: string, limit: number = 5): Promise<YouTubeVideo[]> {
         if (!this.apiKey) throw new Error('API Key is required');
 
         try {
-            // Step 1: Search for the 5 most recent videos from this channel
+            // Step 1: Search for the most recent videos from this channel
             const searchUrl = new URL(`${this.baseUrl}/search`);
-            searchUrl.searchParams.append('part', 'id');
+            searchUrl.searchParams.append('part', 'id,snippet'); // Get snippet for basic info
             searchUrl.searchParams.append('channelId', channelId);
-            searchUrl.searchParams.append('maxResults', '5');
+            searchUrl.searchParams.append('maxResults', limit.toString());
             searchUrl.searchParams.append('order', 'date');
             searchUrl.searchParams.append('type', 'video');
             searchUrl.searchParams.append('key', this.apiKey);
@@ -349,17 +361,23 @@ export class YouTubeService {
             const searchData = await searchRes.json();
 
             if (!searchRes.ok || !searchData.items || searchData.items.length === 0) {
-                return null;
+                return [];
             }
 
+            const itemsMap = new Map();
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const videoIds = searchData.items.map((item: any) => item.id.videoId).filter(Boolean);
+            const videoIds = searchData.items.map((item: any) => {
+                const id = item.id.videoId;
+                if (!id) return;
+                itemsMap.set(id, item.snippet);
+                return id;
+            }).filter(Boolean);
 
-            if (videoIds.length === 0) return null;
+            if (videoIds.length === 0) return [];
 
-            // Step 2: Fetch statistics for those videos
+            // Step 2: Fetch statistics and category for those videos
             const videosUrl = new URL(`${this.baseUrl}/videos`);
-            videosUrl.searchParams.append('part', 'statistics');
+            videosUrl.searchParams.append('part', 'statistics,snippet');
             videosUrl.searchParams.append('id', videoIds.join(','));
             videosUrl.searchParams.append('key', this.apiKey);
 
@@ -367,27 +385,50 @@ export class YouTubeService {
             const videosData = await videosRes.json();
 
             if (!videosRes.ok || !videosData.items) {
-                return null;
+                return [];
             }
 
-            // Step 3: Calculate engagement (likes + comments) / views
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            return videosData.items.map((video: any) => {
+                const snip = video.snippet || itemsMap.get(video.id);
+                return {
+                    id: video.id,
+                    title: snip?.title,
+                    description: snip?.description,
+                    publishedAt: snip?.publishedAt,
+                    thumbnailUrl: snip?.thumbnails?.medium?.url || snip?.thumbnails?.default?.url,
+                    viewCount: video.statistics?.viewCount,
+                    likeCount: video.statistics?.likeCount,
+                    commentCount: video.statistics?.commentCount,
+                    categoryId: video.snippet?.categoryId,
+                };
+            });
+
+        } catch (error) {
+            console.error('Error fetching recent videos:', error);
+            return [];
+        }
+    }
+
+    async estimateEngagementRate(channelId: string): Promise<number | null> {
+        try {
+            const recentVideos = await this.getRecentVideos(channelId, 5);
+            if (recentVideos.length === 0) return null;
+
             let totalLikes = 0;
             let totalComments = 0;
             let totalViews = 0;
 
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            videosData.items.forEach((video: any) => {
-                const stats = video.statistics || {};
-                totalLikes += parseInt(stats.likeCount || '0', 10);
-                totalComments += parseInt(stats.commentCount || '0', 10);
-                totalViews += parseInt(stats.viewCount || '0', 10);
+            recentVideos.forEach(video => {
+                totalLikes += parseInt(video.likeCount || '0', 10);
+                totalComments += parseInt(video.commentCount || '0', 10);
+                totalViews += parseInt(video.viewCount || '0', 10);
             });
 
             if (totalViews === 0) return 0; // Prevent division by zero
 
             const engagementRate = ((totalLikes + totalComments) / totalViews) * 100;
             return parseFloat(engagementRate.toFixed(2));
-
         } catch (error) {
             console.error('Error estimating engagement rate:', error);
             return null;
@@ -435,4 +476,48 @@ export class YouTubeService {
         }
     }
 
+    async getAgencyInsights(channel: YouTubeChannel) {
+        const videos = await this.getRecentVideos(channel.id, 10);
+        if (videos.length === 0) return null;
+
+        const sponsorshipKeywords = ['sponsored', 'partnership', 'partnership', 'affiliate', 'discount code', 'brand deal', 'paid promotion', '#ad', '#sponsored'];
+        const detectedSponsorships = videos.filter(v =>
+            sponsorshipKeywords.some(key => v.description.toLowerCase().includes(key))
+        ).map(v => v.title);
+
+        const categoryCounts: Record<string, number> = {};
+        videos.forEach(v => {
+            if (v.categoryId) {
+                categoryCounts[v.categoryId] = (categoryCounts[v.categoryId] || 0) + 1;
+            }
+        });
+
+        // Simple revenue estimation logic
+        const avgViews = videos.reduce((acc, v) => acc + parseInt(v.viewCount || '0'), 0) / videos.length;
+        const estCPM = 5; // Typical $5 CPM for broad estimation
+        const estimatedMonthlyRevenue = (avgViews * videos.length * (estCPM / 1000)); // Est based on recent activity
+
+        return {
+            detectedSponsorships,
+            categoryBreakdown: categoryCounts,
+            estimatedValue: {
+                min: Math.round(estimatedMonthlyRevenue * 0.7),
+                max: Math.round(estimatedMonthlyRevenue * 1.5)
+            }
+        };
+    }
+
+    static getCategoryName(id: string): string {
+        const categories: Record<string, string> = {
+            '1': 'Film & Animation', '2': 'Autos & Vehicles', '10': 'Music', '15': 'Pets & Animals',
+            '17': 'Sports', '18': 'Short Movies', '19': 'Travel & Events', '20': 'Gaming',
+            '21': 'Videoblogging', '22': 'People & Blogs', '23': 'Comedy', '24': 'Entertainment',
+            '25': 'News & Politics', '26': 'Howto & Style', '27': 'Education', '28': 'Science & Technology',
+            '29': 'Nonprofits & Activism', '30': 'Movies', '31': 'Anime/Animation', '32': 'Action/Adventure',
+            '33': 'Classics', '34': 'Comedy', '35': 'Documentary', '36': 'Drama', '37': 'Family',
+            '38': 'Foreign', '39': 'Horror', '40': 'Sci-Fi/Fantasy', '41': 'Thriller', '42': 'Shorts',
+            '43': 'Shows', '44': 'Trailers'
+        };
+        return categories[id] || 'Other';
+    }
 }

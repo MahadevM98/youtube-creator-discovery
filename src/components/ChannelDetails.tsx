@@ -1,6 +1,6 @@
-import { Users, Video, Eye, Globe, Calendar, Tag, ExternalLink, Activity, ArrowUpRight, ArrowDownRight, Loader2 } from 'lucide-react';
+import { Users, Video, Eye, Globe, Calendar, Tag, ExternalLink, Activity, ArrowUpRight, ArrowDownRight, Loader2, DollarSign, ShieldCheck, PieChart, Briefcase } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import type { YouTubeChannel } from '../services/youtube';
+import type { YouTubeChannel, YouTubeVideo } from '../services/youtube';
 import { YouTubeService } from '../services/youtube';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -18,7 +18,13 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
     const [similarChannels, setSimilarChannels] = useState<YouTubeChannel[]>([]);
     const [isLoadingSimilar, setIsLoadingSimilar] = useState(false);
 
+    const [recentVideos, setRecentVideos] = useState<YouTubeVideo[]>([]);
+    const [isLoadingVideos, setIsLoadingVideos] = useState(false);
+
     const [historicalGrowth, setHistoricalGrowth] = useState<number | null>(null);
+
+    const [agencyInsights, setAgencyInsights] = useState<any | null>(null);
+    const [isLoadingAgency, setIsLoadingAgency] = useState(false);
 
     useEffect(() => {
         if (!channel || !user) return;
@@ -26,6 +32,8 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
         // Reset state on new channel
         setEngagementRate(null);
         setSimilarChannels([]);
+        setRecentVideos([]);
+        setAgencyInsights(null);
 
         // Fetch historical context
         const fetchHistory = async () => {
@@ -86,6 +94,40 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
             console.error('Failed to find similar channels', error);
         } finally {
             setIsLoadingSimilar(false);
+        }
+    };
+
+    const handleGetRecentVideos = async () => {
+        if (!channel || !user) return;
+        setIsLoadingVideos(true);
+        try {
+            const { data } = await supabase.from('api_keys').select('key_value').eq('user_id', user.id).single();
+            if (data?.key_value) {
+                const service = new YouTubeService(data.key_value);
+                const videos = await service.getRecentVideos(channel.id, 5);
+                setRecentVideos(videos);
+            }
+        } catch (error) {
+            console.error('Failed to get recent videos', error);
+        } finally {
+            setIsLoadingVideos(false);
+        }
+    };
+
+    const handleGetAgencyInsights = async () => {
+        if (!channel || !user) return;
+        setIsLoadingAgency(true);
+        try {
+            const { data } = await supabase.from('api_keys').select('key_value').eq('user_id', user.id).single();
+            if (data?.key_value) {
+                const service = new YouTubeService(data.key_value);
+                const insights = await service.getAgencyInsights(channel);
+                setAgencyInsights(insights);
+            }
+        } catch (error) {
+            console.error('Failed to get agency insights', error);
+        } finally {
+            setIsLoadingAgency(false);
         }
     };
     if (isLoading) {
@@ -319,6 +361,137 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
                         </div>
                     </div>
                 )}
+
+                {/* Recent Videos Section */}
+                <div className="space-y-4 pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-between">
+                        <div className="flex flex-col gap-1">
+                            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2">
+                                <Video className="h-4 w-4 text-red-500" /> Recent Uploads
+                            </h3>
+                            {recentVideos.length > 1 && (
+                                <p className="text-xs text-slate-500 flex items-center gap-1 font-medium">
+                                    <Activity className="h-3 w-3 text-emerald-500" />
+                                    Avg. Cadence: 1 post every {Math.max(1, Math.round((new Date(recentVideos[0].publishedAt).getTime() - new Date(recentVideos[recentVideos.length - 1].publishedAt).getTime()) / (1000 * 60 * 60 * 24 * (recentVideos.length - 1))))} days
+                                </p>
+                            )}
+                        </div>
+                        {recentVideos.length === 0 && (
+                            <button
+                                onClick={handleGetRecentVideos}
+                                disabled={isLoadingVideos}
+                                className="text-xs font-bold text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors flex items-center disabled:opacity-50"
+                            >
+                                {isLoadingVideos ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : 'Fetch Videos'}
+                            </button>
+                        )}
+                    </div>
+
+                    {recentVideos.length > 0 && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {recentVideos.map(video => (
+                                <a
+                                    key={video.id}
+                                    href={`https://www.youtube.com/watch?v=${video.id}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow group flex flex-col"
+                                >
+                                    <div className="relative aspect-video bg-slate-100">
+                                        <img src={video.thumbnailUrl} alt={video.title || 'Video Thumbnail'} className="w-full h-full object-cover" />
+                                        <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                                    </div>
+                                    <div className="p-3">
+                                        <h4 className="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors line-clamp-2 leading-tight mb-2">
+                                            {video.title || 'Untitled Video'}
+                                        </h4>
+                                        <div className="flex items-center justify-between text-xs text-slate-500 font-medium mt-auto">
+                                            <span className="flex items-center gap-1">
+                                                <Eye className="h-3.5 w-3.5" />
+                                                {video.viewCount ? parseInt(video.viewCount).toLocaleString() : 'N/A'}
+                                            </span>
+                                            <span className="flex items-center gap-1">
+                                                <Calendar className="h-3 w-3" />
+                                                {video.publishedAt ? new Date(video.publishedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </a>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
+                {/* Agency Toolkit Section */}
+                <div className="space-y-4 pt-6 border-t border-slate-100">
+                    <div className="flex items-center justify-between">
+                        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2">
+                            <Briefcase className="h-4 w-4 text-primary" /> Agency Toolkit
+                        </h3>
+                        {!agencyInsights && (
+                            <button
+                                onClick={handleGetAgencyInsights}
+                                disabled={isLoadingAgency}
+                                className="text-xs font-bold text-white bg-primary hover:bg-primary/90 px-4 py-2 rounded-lg transition-all shadow-sm flex items-center disabled:opacity-50"
+                            >
+                                {isLoadingAgency ? <Loader2 className="h-3 w-3 animate-spin mr-2" /> : <ShieldCheck className="h-3 w-3 mr-2" />}
+                                Run Impact Analysis
+                            </button>
+                        )}
+                    </div>
+
+                    {agencyInsights && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {/* Monetization */}
+                            <div className="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-100 relative overflow-hidden">
+                                <DollarSign className="absolute -right-4 -top-4 h-24 w-24 text-emerald-100/50" />
+                                <h4 className="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-4 flex items-center gap-2">
+                                    <DollarSign className="h-4 w-4" /> Commercial Value Est.
+                                </h4>
+                                <div className="text-3xl font-black text-emerald-900">
+                                    ${agencyInsights.estimatedValue.min.toLocaleString()} - ${agencyInsights.estimatedValue.max.toLocaleString()}
+                                </div>
+                                <p className="text-[10px] text-emerald-600 font-bold uppercase mt-2 opacity-75">Estimated Monthly Revenue (AdSense + Base Deals)</p>
+                            </div>
+
+                            {/* Content Focus */}
+                            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-4 flex items-center gap-2">
+                                    <PieChart className="h-4 w-4" /> Niche Specialization
+                                </h4>
+                                <div className="flex flex-wrap gap-2">
+                                    {Object.entries(agencyInsights.categoryBreakdown as Record<string, number>).map(([catId, count]) => (
+                                        <div key={catId} className="flex flex-col flex-1 min-w-[100px] p-2 bg-white rounded-xl border border-slate-100 shadow-sm">
+                                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">{YouTubeService.getCategoryName(catId)}</span>
+                                            <span className="text-lg font-bold text-slate-900">{Math.round((count / 10) * 100)}%</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Sponsorship History */}
+                            <div className="bg-indigo-50/50 p-5 rounded-2xl border border-indigo-100 md:col-span-2">
+                                <h4 className="text-xs font-bold text-indigo-800 uppercase tracking-wider mb-4 flex items-center gap-2">
+                                    <ShieldCheck className="h-4 w-4" /> Sponsorship & Brand History
+                                </h4>
+                                {agencyInsights.detectedSponsorships.length > 0 ? (
+                                    <div className="space-y-3">
+                                        <p className="text-sm text-indigo-900 font-medium">Potential brand integrations detected in {agencyInsights.detectedSponsorships.length} of the last 10 videos:</p>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            {agencyInsights.detectedSponsorships.map((title: string, i: number) => (
+                                                <div key={i} className="px-3 py-2 bg-white rounded-lg border border-indigo-100 text-xs text-indigo-700 font-medium truncate italic shadow-sm">
+                                                    "{title}"
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <p className="text-sm text-slate-500 italic">No explicit brand sponsorships detected in the most recent 10 videos.</p>
+                                )}
+                            </div>
+                        </div>
+                    )}
+                </div>
 
                 {/* Similar Channels Section */}
                 <div className="space-y-4 pt-4 border-t border-slate-100">
