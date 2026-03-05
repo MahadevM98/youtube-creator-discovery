@@ -209,7 +209,12 @@ export default function SettingsPage() {
                         <div className="border-t border-slate-100 px-6 py-5">
                             <form onSubmit={handleUpdateProfile} className="space-y-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Display name</label>
+                                    <div className="flex justify-between items-center mb-1.5">
+                                        <label className="block text-sm font-medium text-slate-700">Display name</label>
+                                        <span className="text-xs text-slate-400">
+                                            {fullName.length}/100
+                                        </span>
+                                    </div>
                                     <input
                                         type="text"
                                         value={fullName}
@@ -273,7 +278,12 @@ export default function SettingsPage() {
 
                             <form onSubmit={handleSaveKey} className="space-y-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-1.5">API key</label>
+                                    <div className="flex justify-between items-center mb-1.5">
+                                        <label className="block text-sm font-medium text-slate-700">API key</label>
+                                        <span className="text-xs text-slate-400">
+                                            {apiKey.length}/64
+                                        </span>
+                                    </div>
                                     <div className="relative">
                                         <input
                                             type={showApiKey ? 'text' : 'password'}
