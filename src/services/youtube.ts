@@ -476,7 +476,7 @@ export class YouTubeService {
         }
     }
 
-    async getAgencyInsights(channel: YouTubeChannel) {
+    async getAgencyInsights(channel: YouTubeChannel): Promise<{ estimatedValue: { min: number, max: number }, categoryBreakdown: Record<string, number>, detectedSponsorships: string[] } | null> {
         const videos = await this.getRecentVideos(channel.id, 10);
         if (videos.length === 0) return null;
 
