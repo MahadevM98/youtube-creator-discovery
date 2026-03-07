@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-02-20 - Focus Rings on Absolutely Positioned Buttons
+**Learning:** Icon-only utility buttons (like "clear input" or "show password") that are absolutely positioned inside an input field often miss default focus styles because they blend into the input's visual container. This creates an accessibility barrier for keyboard users.
+**Action:** Always ensure embedded interactive elements have explicit `focus-visible:ring-2` styles. Also, match their rounding (e.g., `rounded-r-lg`) to the container for visual consistency.
