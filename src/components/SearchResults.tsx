@@ -115,7 +115,7 @@ export function SearchResults({
                                             <a
                                                 href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
                                                 target="_blank"
-                                                rel="noreferrer"
+                                                rel="noopener noreferrer"
                                                 className="text-sm font-medium text-orange-600 hover:text-orange-700 inline-flex items-center gap-1 transition-colors"
                                                 aria-label={`View ${r.title} on YouTube`}
                                             >
@@ -195,7 +195,7 @@ export function SearchResults({
                                 <a
                                     href={`https://www.youtube.com/${r.customUrl || 'channel/' + r.id}`}
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-slate-50 py-2 text-xs font-medium text-orange-600 hover:bg-orange-50 transition-colors"
                                 >
                                     View channel <ArrowRight className="h-3 w-3" />
