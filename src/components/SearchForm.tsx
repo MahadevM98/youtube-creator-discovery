@@ -136,7 +136,7 @@ export function SearchForm({
                                         setKeywords('');
                                         keywordsInputRef.current?.focus();
                                     }}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-full transition-colors"
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-inset"
                                     aria-label="Clear keywords"
                                 >
                                     <X className="h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ export function SearchForm({
                                             setMinSubs('');
                                             minSubsInputRef.current?.focus();
                                         }}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-full transition-colors"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-inset"
                                         aria-label="Clear min subs"
                                     >
                                         <X className="h-3.5 w-3.5" />
@@ -283,7 +283,7 @@ export function SearchForm({
                                             setMaxSubs('');
                                             maxSubsInputRef.current?.focus();
                                         }}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-full transition-colors"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-inset"
                                         aria-label="Clear max subs"
                                     >
                                         <X className="h-3.5 w-3.5" />
@@ -334,7 +334,7 @@ export function SearchForm({
                                         <button
                                             type="button"
                                             className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-                                            aria-label="About hide saved"
+                                            aria-label="Information about hiding saved channels"
                                         >
                                             <AlertCircle className="h-3.5 w-3.5 text-orange-400 cursor-help" />
                                         </button>
