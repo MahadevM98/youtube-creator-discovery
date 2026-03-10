@@ -62,7 +62,7 @@ describe('SettingsPage', () => {
     );
 
     const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
-    const saveButton = screen.getByRole('button', { name: /Save API Key/i });
+    const saveButton = screen.getByRole('button', { name: /Save key/i });
 
     // Enter invalid key
     fireEvent.change(apiKeyInput, { target: { value: 'invalid-key' } });
