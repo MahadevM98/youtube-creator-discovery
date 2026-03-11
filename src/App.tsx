@@ -65,6 +65,7 @@ function App() {
             <Route path="history" element={<HistoryPage />} />
           </Route>
 
+          <Route path="/test-analysis" element={<ChannelAnalysisPage />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

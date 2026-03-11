@@ -6,11 +6,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../lib/animations';
 import SEO from '../components/SEO';
 import { ChannelDetails } from '../components/ChannelDetails';
-import { Search, AlertCircle, Loader2 } from 'lucide-react';
+import { Search, AlertCircle, Loader2, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useRef } from 'react';
 
 export default function ChannelAnalysisPage() {
     const { user, profile } = useAuth();
+    const inputRef = useRef<HTMLInputElement>(null);
     const isActive = profile?.is_active;
 
     const [input, setInput] = useState('');
@@ -168,14 +170,28 @@ export default function ChannelAnalysisPage() {
                             <div className="relative">
                                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                                 <input
+                                    ref={inputRef}
                                     id="channelInput"
                                     type="text"
-                                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100 bg-white transition-colors"
+                                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100 bg-white transition-colors"
                                     placeholder="@MrBeast, UCX6OQ3DkcsbYNE6H8uQQuVA, or a YouTube URL"
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
                                     required
                                 />
+                                {input.length > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setInput('');
+                                            inputRef.current?.focus();
+                                        }}
+                                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-inset rounded-r-lg"
+                                        aria-label="Clear channel input"
+                                    >
+                                        <X className="h-4 w-4" />
+                                    </button>
+                                )}
                             </div>
                         </div>
                         <button
