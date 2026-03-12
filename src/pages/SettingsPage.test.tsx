@@ -48,8 +48,8 @@ describe('SettingsPage', () => {
     // The key might be hidden (type="password") but we can find by placeholder
     const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
 
-    expect(fullNameInput).toHaveAttribute('maxLength', '100');
-    expect(apiKeyInput).toHaveAttribute('maxLength', '64');
+    expect(fullNameInput).toHaveAttribute('maxlength', '100');
+    expect(apiKeyInput).toHaveAttribute('maxlength', '64');
   });
 
   it('shows error for invalid API key format', async () => {
@@ -62,7 +62,7 @@ describe('SettingsPage', () => {
     );
 
     const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
-    const saveButton = screen.getByRole('button', { name: /Save API Key/i });
+    const saveButton = screen.getByRole('button', { name: /Save key/i });
 
     // Enter invalid key
     fireEvent.change(apiKeyInput, { target: { value: 'invalid-key' } });
