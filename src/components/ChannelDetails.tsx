@@ -23,6 +23,7 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
 
     const [historicalGrowth, setHistoricalGrowth] = useState<number | null>(null);
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [agencyInsights, setAgencyInsights] = useState<any | null>(null);
     const [isLoadingAgency, setIsLoadingAgency] = useState(false);
 
@@ -196,7 +197,7 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
                             <a
                                 href={`https://www.youtube.com/${channel.customUrl || 'channel/' + channel.id}`}
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="text-slate-400 hover:text-primary transition-colors"
                                 aria-label="View on YouTube"
                             >
@@ -394,7 +395,7 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
                                     key={video.id}
                                     href={`https://www.youtube.com/watch?v=${video.id}`}
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow group flex flex-col"
                                 >
                                     <div className="relative aspect-video bg-slate-100">
@@ -517,7 +518,7 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
                                     key={sim.id}
                                     href={`https://www.youtube.com/${sim.customUrl || 'channel/' + sim.id}`}
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col items-center text-center group block"
                                 >
                                     <img src={sim.thumbnailUrl} alt={sim.title} className="w-16 h-16 rounded-full mb-3 shadow-inner" />
