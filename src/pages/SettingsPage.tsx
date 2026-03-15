@@ -263,7 +263,7 @@ export default function SettingsPage() {
                         <div className="border-t border-slate-100 px-6 py-5">
                             <p className="text-sm text-slate-500 mb-5">
                                 Get your key from the{' '}
-                                <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer" className="text-orange-600 hover:text-orange-700 underline underline-offset-2">
+                                <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline underline-offset-2">
                                     Google Cloud Console
                                 </a>.{' '}
                                 <Link to="/dashboard/settings/youtube-api-guide" className="text-orange-600 hover:text-orange-700 underline underline-offset-2">
@@ -346,7 +346,7 @@ export default function SettingsPage() {
                             <a
                                 href="https://forms.gle/5ipnsL9hGcDoSdvFA"
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="flex items-center gap-3 rounded-lg border border-slate-200 hover:border-orange-200 p-3 transition-colors group"
                             >
                                 <div className="p-2 bg-slate-50 rounded-lg group-hover:bg-orange-50 transition-colors">
