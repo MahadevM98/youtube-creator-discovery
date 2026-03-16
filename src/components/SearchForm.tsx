@@ -97,6 +97,7 @@ export function SearchForm({
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="rounded-xl bg-amber-50 p-4 border border-amber-200 flex items-start gap-3"
+                    role="alert"
                 >
                     <AlertCircle className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
                     <div>
@@ -334,7 +335,7 @@ export function SearchForm({
                                         <button
                                             type="button"
                                             className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-                                            aria-label="About hide saved"
+                                            aria-label="Information about hiding saved channels"
                                         >
                                             <AlertCircle className="h-3.5 w-3.5 text-orange-400 cursor-help" />
                                         </button>

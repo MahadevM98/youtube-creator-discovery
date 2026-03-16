@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-03-16 - Dynamic Feedback Accessibility and Typographical Testing
+**Learning:** Screen readers may miss dynamic inline warnings (like missing API keys) unless explicitly marked with `role="alert"`. Additionally, React Testing Library string matchers fail when UI typography (like the proper ellipsis `…`) doesn't match standard ASCII (`...`).
+**Action:** Always verify dynamic warnings have `role="alert"` (or `status` for success) for immediate screen reader announcement. Ensure UI string tests account for exact typographical characters used in the application.
