@@ -218,6 +218,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                     onClick={(e) => e.stopPropagation()}
                                     onKeyDown={handleSearchKeyDown}
+                                    maxLength={100}
                                     aria-activedescendant={focusedOptionId}
                                     aria-autocomplete="list"
                                     aria-controls={listboxId}

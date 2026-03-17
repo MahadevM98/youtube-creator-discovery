@@ -174,6 +174,7 @@ export default function ChannelAnalysisPage() {
                                     placeholder="@MrBeast, UCX6OQ3DkcsbYNE6H8uQQuVA, or a YouTube URL"
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
+                                    maxLength={255}
                                     required
                                 />
                             </div>
