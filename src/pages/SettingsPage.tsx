@@ -236,6 +236,7 @@ export default function SettingsPage() {
                                             animate={{ opacity: 1, height: 'auto' }}
                                             exit={{ opacity: 0, height: 0 }}
                                             className={`p-3 text-sm rounded-lg ${profileMessage.type === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}
+                                            role={profileMessage.type === 'error' ? 'alert' : 'status'}
                                         >
                                             {profileMessage.text}
                                         </motion.div>
@@ -321,6 +322,7 @@ export default function SettingsPage() {
                                             animate={{ opacity: 1 }}
                                             exit={{ opacity: 0 }}
                                             className={`text-sm ${keyMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}
+                                            role={keyMessage.type === 'error' ? 'alert' : 'status'}
                                         >
                                             {keyMessage.text}
                                         </motion.p>

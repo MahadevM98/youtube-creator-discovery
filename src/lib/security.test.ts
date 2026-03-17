@@ -57,8 +57,8 @@ describe('security', () => {
     describe('validateSearchQuery', () => {
         it('should return empty string for null/undefined/empty input', () => {
             expect(validateSearchQuery('')).toBe('');
-            expect(validateSearchQuery(null as any)).toBe('');
-            expect(validateSearchQuery(undefined as any)).toBe('');
+            expect(validateSearchQuery(null as unknown as string)).toBe('');
+            expect(validateSearchQuery(undefined as unknown as string)).toBe('');
         });
 
         it('should throw error if query exceeds maxLength', () => {
@@ -112,8 +112,8 @@ describe('security', () => {
 
         it('should invalidate empty or null key', () => {
             expect(validateGoogleApiKey('')).toBe(false);
-            expect(validateGoogleApiKey(null as any)).toBe(false);
-            expect(validateGoogleApiKey(undefined as any)).toBe(false);
+            expect(validateGoogleApiKey(null as unknown as string)).toBe(false);
+            expect(validateGoogleApiKey(undefined as unknown as string)).toBe(false);
         });
     });
 });

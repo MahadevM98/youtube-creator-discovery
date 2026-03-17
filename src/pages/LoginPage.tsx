@@ -108,14 +108,14 @@ export default function LoginPage() {
 
                     <form className="space-y-5" onSubmit={handleAuth}>
                         {error && (
-                            <div className="rounded-lg bg-red-50 p-3.5 border border-red-200 flex items-start gap-3">
+                            <div className="rounded-lg bg-red-50 p-3.5 border border-red-200 flex items-start gap-3" role="alert">
                                 <AlertCircle className="h-4 w-4 text-red-400 mt-0.5 shrink-0" />
                                 <p className="text-sm text-red-600">{error}</p>
                             </div>
                         )}
 
                         {message && (
-                            <div className="rounded-lg bg-green-50 p-3.5 border border-green-200 flex items-start gap-3">
+                            <div className="rounded-lg bg-green-50 p-3.5 border border-green-200 flex items-start gap-3" role="status">
                                 <AlertCircle className="h-4 w-4 text-green-400 mt-0.5 shrink-0" />
                                 <p className="text-sm text-green-600">{message}</p>
                             </div>
