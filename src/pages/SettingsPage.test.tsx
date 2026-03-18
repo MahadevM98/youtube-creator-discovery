@@ -48,8 +48,8 @@ describe('SettingsPage', () => {
     // The key might be hidden (type="password") but we can find by placeholder
     const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
 
-    expect(fullNameInput).toHaveAttribute('maxLength', '100');
-    expect(apiKeyInput).toHaveAttribute('maxLength', '64');
+    expect(fullNameInput).toHaveAttribute('maxlength', '100');
+    expect(apiKeyInput).toHaveAttribute('maxlength', '64');
   });
 
   it('shows error for invalid API key format', async () => {
@@ -62,7 +62,7 @@ describe('SettingsPage', () => {
     );
 
     const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
-    const saveButton = screen.getByRole('button', { name: /Save API Key/i });
+    const saveButton = screen.getByRole('button', { name: /Save key/i });
 
     // Enter invalid key
     fireEvent.change(apiKeyInput, { target: { value: 'invalid-key' } });
@@ -73,7 +73,7 @@ describe('SettingsPage', () => {
     // But since we update tests first, we expect this failure if we ran it now.
     // However, the task is to update the test file.
     await waitFor(() => {
-        expect(screen.getByText(/Invalid API Key format/i)).toBeInTheDocument();
+        expect(screen.getByText(/Invalid API key format\. Must start with AIza and be 39 characters\./i)).toBeInTheDocument();
     });
   });
 });
