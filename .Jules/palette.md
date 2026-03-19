@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2024-03-19 - Improve Input Clear Button UX & Accessibility
+**Learning:** Absolute-positioned interactive elements inside inputs (like clear buttons or toggles) often suffer from tiny hit areas (e.g., just the icon size) which are hard to click, especially on mobile. Additionally, generic `p-1 rounded-full` styling often lacks proper keyboard focus indication, making them invisible to keyboard navigation users. Applying standard `focus` styling can create jarring persistent rings after a mouse click.
+**Action:** Replace tiny `p-1` hit areas with full-height targets using `absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg`. Always use `focus-visible:ring-2 focus-visible:outline-none` instead of basic `focus` so that keyboard users get clear indicators while mouse users do not see persistent focus rings. Ensure the underlying input has sufficient right padding (e.g., `pr-10`) to prevent text overlap.
