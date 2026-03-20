@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2024-05-15 - Focus styling on absolutely positioned elements in inputs
+**Learning:** When adding interactable elements like toggles (password visibility) or action buttons (clear input) inside text inputs, they should not trigger jarring visual changes. Standard `focus` outlines on icons can look broken when placed inside a larger input field. However, to support keyboard navigation successfully, they must still have a visible indicator.
+**Action:** When implementing absolutely positioned elements inside inputs, add `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-inset` to provide visual feedback specifically for keyboard navigators without compromising mouse interactions. Ensure sufficient hit area (padding) is implemented natively on the icon button.

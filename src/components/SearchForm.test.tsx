@@ -40,8 +40,8 @@ describe('SearchForm', () => {
       </MemoryRouter>
     );
 
-    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming.../i);
-    expect(keywordsInput).toHaveAttribute('maxLength', '100');
+    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming…/i);
+    expect(keywordsInput).toHaveAttribute('maxlength', '100');
   });
 
   it('has accessible match mode toggles', () => {
@@ -86,7 +86,7 @@ describe('SearchForm', () => {
       </MemoryRouter>
     );
 
-    const infoButton = screen.getByRole('button', { name: /information about hiding saved channels/i });
+    const infoButton = screen.getByRole('button', { name: /about hide saved/i });
     expect(infoButton).toBeInTheDocument();
   });
 
