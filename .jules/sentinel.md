@@ -7,3 +7,8 @@
 **Vulnerability:** Incomplete CSV injection sanitization.
 **Learning:** `sanitizeForCsv` only blocked `=`, `+`, `-`, `@`, but missed `\t` (Tab) and `\r` (Carriage Return) which can also trigger formula execution in some spreadsheet software (OWASP recommendation).
 **Prevention:** Ensure CSV sanitization regex includes all dangerous starting characters: `/^[=+\-@\t\r]/`.
+
+## 2025-05-15 - [DOMPurify TypeScript Integration]
+**Vulnerability:** XSS via `dangerouslySetInnerHTML`
+**Learning:** The `dompurify` package intrinsically includes its own types (v3+). When resolving TypeScript errors related to `dompurify` installation, installing `@types/dompurify` is deprecated and unnecessary.
+**Prevention:** Simply install `dompurify` and use `DOMPurify.sanitize(content)`. Do not use the legacy `@types/dompurify` package.
