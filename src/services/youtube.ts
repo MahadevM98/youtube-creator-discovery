@@ -95,7 +95,20 @@ export class YouTubeService {
         if (!this.apiKey) throw new Error('API Key is required');
 
         // Sanitize and Validate Query
-        const safeQuery = validateSearchQuery(filters.q);
+        let query = validateSearchQuery(filters.q);
+
+        // Query Construction based on Mode
+        if (filters.mode === 'specific') {
+            // Specific: "tech uk" -> YouTube finds items with BOTH (implied AND)
+            // We ensure no commas, just spaces. AND explicitly NO PIPES to prevent OR logic bypass.
+            query = query.replace(/[|,]/g, ' ').replace(/\s+/g, ' ').trim();
+        } else {
+            // Broad: "tech|uk" -> YouTube finds items with EITHER
+            // Existing logic usually passed "tech|uk" directly, but let's ensure it
+            if (!query.includes('|') && query.includes(',')) {
+                query = query.split(',').map(s => s.trim()).join('|');
+            }
+        }
 
         const targetResults = filters.maxResults || 50;
         let collectedChannels: YouTubeChannel[] = [];
@@ -125,19 +138,6 @@ export class YouTubeService {
             searchUrl.searchParams.append('maxResults', '50'); // Always fetch max per batch
             searchUrl.searchParams.append('key', this.apiKey);
 
-            // Query Construction based on Mode
-            let query = safeQuery;
-            if (filters.mode === 'specific') {
-                // Specific: "tech uk" -> YouTube finds items with BOTH (implied AND)
-                // We ensure no commas, just spaces. AND explicitly NO PIPES to prevent OR logic bypass.
-                query = safeQuery.replace(/[|,]/g, ' ').replace(/\s+/g, ' ').trim();
-            } else {
-                // Broad: "tech|uk" -> YouTube finds items with EITHER
-                // Existing logic usually passed "tech|uk" directly, but let's ensure it
-                if (!query.includes('|') && query.includes(',')) {
-                    query = query.split(',').map(s => s.trim()).join('|');
-                }
-            }
             searchUrl.searchParams.append('q', query);
 
 
