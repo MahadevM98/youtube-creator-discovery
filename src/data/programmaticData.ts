@@ -48,11 +48,43 @@ export const languages: ProgrammaticPageData[] = [
   { slug: 'korean', label: 'Korean', type: 'language', count: '450K+' },
 ];
 
+// Pre-index data for O(1) lookups
+const countriesMap = new Map(countries.map(c => [c.slug, c]));
+const nichesMap = new Map(niches.map(n => [n.slug, n]));
+const languagesMap = new Map(languages.map(l => [l.slug, l]));
+
+// Pre-compute related items
+const countriesRelatedMap = new Map(countries.map(c => [c.slug, countries.filter(x => x.slug !== c.slug).slice(0, 6)]));
+const nichesRelatedMap = new Map(niches.map(n => [n.slug, niches.filter(x => x.slug !== n.slug).slice(0, 6)]));
+const languagesRelatedMap = new Map(languages.map(l => [l.slug, languages.filter(x => x.slug !== l.slug).slice(0, 6)]));
+
 export const getAllProgrammaticPages = () => [...countries, ...niches, ...languages];
 
 export const getProgrammaticPage = (slug: string, type: 'country' | 'niche' | 'language') => {
-  if (type === 'country') return countries.find((c) => c.slug === slug);
-  if (type === 'niche') return niches.find((n) => n.slug === slug);
-  if (type === 'language') return languages.find((l) => l.slug === slug);
+  if (type === 'country') return countriesMap.get(slug);
+  if (type === 'niche') return nichesMap.get(slug);
+  if (type === 'language') return languagesMap.get(slug);
   return null;
+};
+
+export const getProgrammaticPageWithRelated = (slug: string, type: 'country' | 'niche' | 'language') => {
+  if (type === 'country') {
+    return {
+      data: countriesMap.get(slug),
+      related: countriesRelatedMap.get(slug) || []
+    };
+  }
+  if (type === 'niche') {
+    return {
+      data: nichesMap.get(slug),
+      related: nichesRelatedMap.get(slug) || []
+    };
+  }
+  if (type === 'language') {
+    return {
+      data: languagesMap.get(slug),
+      related: languagesRelatedMap.get(slug) || []
+    };
+  }
+  return { data: undefined, related: [] };
 };

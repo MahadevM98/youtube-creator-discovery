@@ -5,7 +5,7 @@ import SEO from '../components/SEO';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { fadeInUp, staggerContainer } from '../lib/animations';
-import { countries, niches, languages, type ProgrammaticPageData } from '../data/programmaticData';
+import { getProgrammaticPageWithRelated } from '../data/programmaticData';
 
 interface ProgrammaticSEOPageProps {
   type: 'country' | 'niche' | 'language';
@@ -14,19 +14,7 @@ interface ProgrammaticSEOPageProps {
 export default function ProgrammaticSEOPage({ type }: ProgrammaticSEOPageProps) {
   const { slug } = useParams<{ slug: string }>();
 
-  let data: ProgrammaticPageData | undefined;
-  let related: ProgrammaticPageData[] = [];
-
-  if (type === 'country') {
-    data = countries.find((c) => c.slug === slug);
-    related = countries.filter((c) => c.slug !== slug).slice(0, 6);
-  } else if (type === 'niche') {
-    data = niches.find((n) => n.slug === slug);
-    related = niches.filter((n) => n.slug !== slug).slice(0, 6);
-  } else if (type === 'language') {
-    data = languages.find((l) => l.slug === slug);
-    related = languages.filter((l) => l.slug !== slug).slice(0, 6);
-  }
+  const { data, related } = getProgrammaticPageWithRelated(slug || '', type);
 
   if (!data) {
     return <Navigate to="/" replace />;
