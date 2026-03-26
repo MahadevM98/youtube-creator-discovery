@@ -62,18 +62,15 @@ describe('SettingsPage', () => {
     );
 
     const apiKeyInput = await screen.findByPlaceholderText('AIzaVy...');
-    const saveButton = screen.getByRole('button', { name: /Save API Key/i });
+    const saveButton = screen.getByRole('button', { name: /Save key/i });
 
     // Enter invalid key
     fireEvent.change(apiKeyInput, { target: { value: 'invalid-key' } });
     fireEvent.click(saveButton);
 
     // Expect error message
-    // Note: This test will fail until the implementation is updated in SettingsPage.tsx
-    // But since we update tests first, we expect this failure if we ran it now.
-    // However, the task is to update the test file.
     await waitFor(() => {
-        expect(screen.getByText(/Invalid API Key format/i)).toBeInTheDocument();
+        expect(screen.getByText(/Invalid API key format/i)).toBeInTheDocument();
     });
   });
 });

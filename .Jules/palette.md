@@ -21,3 +21,6 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+## 2026-03-26 - Added accessibility attributes to search panel toggle
+**Learning:** Collapsible sections and accordions (like the Search panel in Dashboard) need explicit `aria-expanded` and `aria-controls` attributes to properly communicate their state and related content container to screen reader users.
+**Action:** Ensure all future collapsible UI elements explicitly bind their open/closed state to `aria-expanded` and link their trigger button to the content container using `aria-controls`.
