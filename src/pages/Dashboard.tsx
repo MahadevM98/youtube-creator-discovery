@@ -447,7 +447,9 @@ export default function Dashboard() {
             <motion.div variants={fadeInUp}>
                 <button
                     onClick={() => setSearchOpen(!searchOpen)}
-                    className="w-full flex items-center justify-between bg-white border border-slate-200 rounded-xl px-5 py-3.5 hover:border-slate-300 transition-colors"
+                    aria-expanded={searchOpen}
+                    aria-controls="search-form-panel"
+                    className="w-full flex items-center justify-between bg-white border border-slate-200 rounded-xl px-5 py-3.5 hover:border-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
                 >
                     <div className="flex items-center gap-3">
                         <TrendingUp className="h-4 w-4 text-orange-500" />
@@ -464,6 +466,7 @@ export default function Dashboard() {
                 <AnimatePresence>
                     {searchOpen && (
                         <motion.div
+                            id="search-form-panel"
                             initial={{ opacity: 0, height: 0, overflow: 'hidden' }}
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
