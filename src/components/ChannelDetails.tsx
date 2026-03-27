@@ -23,6 +23,7 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
 
     const [historicalGrowth, setHistoricalGrowth] = useState<number | null>(null);
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [agencyInsights, setAgencyInsights] = useState<any | null>(null);
     const [isLoadingAgency, setIsLoadingAgency] = useState(false);
 
