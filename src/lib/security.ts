@@ -9,6 +9,7 @@
 export function sanitizeForCsv(value: unknown): unknown {
     if (typeof value === 'string') {
         // Regex checks for strings starting with =, +, -, @, Tab, or CR
+        // eslint-disable-next-line no-useless-escape
         if (/^[=+\-@\t\r]/.test(value)) {
             return `'${value}`;
         }
