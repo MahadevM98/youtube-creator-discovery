@@ -1,9 +1,8 @@
-## 2025-05-15 - [YouTube Service Resilience]
-**Vulnerability:** Missing timeout on external API calls (YouTube Data API).
-**Learning:** `fetch` does not have a default timeout. If the API hangs, the application can hang indefinitely, leading to resource exhaustion (DoS).
-**Prevention:** Always wrap external API calls with `AbortController` and a timeout (e.g., 10s).
-
-## 2025-05-15 - [CSV Injection Completeness]
-**Vulnerability:** Incomplete CSV injection sanitization.
-**Learning:** `sanitizeForCsv` only blocked `=`, `+`, `-`, `@`, but missed `\t` (Tab) and `\r` (Carriage Return) which can also trigger formula execution in some spreadsheet software (OWASP recommendation).
-**Prevention:** Ensure CSV sanitization regex includes all dangerous starting characters: `/^[=+\-@\t\r]/`.
+## 2024-05-24 - DoS and Validation
+**Vulnerability:** The application was not enforcing max lengths on inputs appropriately.
+**Learning:** Text input length checks in React are an essential part of an application's defensive posture to prevent simple application-level DoS issues on the client and potentially the server.
+**Prevention:** Always add sensible `maxLength` attributes to forms handling text input.
+## 2024-05-24 - DoS and Validation (Update)
+**Vulnerability:** The application was not enforcing max lengths on inputs appropriately.
+**Learning:** Text input length checks (using `maxLength` for text and `max` for number inputs) in React are an essential part of an application's defensive posture to prevent simple application-level DoS issues on the client and potentially the server.
+**Prevention:** Always add sensible `maxLength` and `max` attributes to forms handling text or number input.

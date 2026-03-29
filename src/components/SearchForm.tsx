@@ -243,6 +243,7 @@ export function SearchForm({
                                     id="minSubs"
                                     type="number"
                                     min="0"
+                                    max="1000000000"
                                     placeholder="0"
                                     className="block w-full rounded-lg border border-slate-200 py-2.5 pl-3.5 pr-10 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100 bg-white transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                     value={minSubs}
@@ -271,6 +272,7 @@ export function SearchForm({
                                     id="maxSubs"
                                     type="number"
                                     min="0"
+                                    max="1000000000"
                                     placeholder="100000"
                                     className="block w-full rounded-lg border border-slate-200 py-2.5 pl-3.5 pr-10 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100 bg-white transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                     value={maxSubs}
@@ -334,7 +336,7 @@ export function SearchForm({
                                         <button
                                             type="button"
                                             className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-                                            aria-label="About hide saved"
+                                            aria-label="Information about hiding saved channels"
                                         >
                                             <AlertCircle className="h-3.5 w-3.5 text-orange-400 cursor-help" />
                                         </button>
