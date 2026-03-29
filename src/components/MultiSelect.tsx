@@ -212,6 +212,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Se
                                 <input
                                     ref={searchInputRef}
                                     type="text"
+                                    maxLength={100}
                                     className="w-full pl-8 pr-3 py-2 text-base md:text-sm bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                     placeholder="Search..."
                                     value={searchTerm}

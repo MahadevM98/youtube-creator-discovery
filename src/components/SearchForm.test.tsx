@@ -40,7 +40,7 @@ describe('SearchForm', () => {
       </MemoryRouter>
     );
 
-    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming.../i);
+    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming…/i);
     expect(keywordsInput).toHaveAttribute('maxLength', '100');
   });
 
@@ -75,6 +75,8 @@ describe('SearchForm', () => {
 
     expect(minSubsInput).toHaveAttribute('min', '0');
     expect(maxSubsInput).toHaveAttribute('min', '0');
+    expect(minSubsInput).toHaveAttribute('max', '1000000000');
+    expect(maxSubsInput).toHaveAttribute('max', '1000000000');
     expect(minSubsInput).toHaveAttribute('placeholder', '0');
     expect(maxSubsInput).toHaveAttribute('placeholder', '100000');
   });
