@@ -1,4 +1,5 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
@@ -73,7 +74,8 @@ export default function BlogPost() {
 
                     <div
                         className="blog-content prose prose-slate max-w-none text-slate-700 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: post.content }}
+                        // Sanitize raw HTML to prevent XSS attacks
+                        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }}
                     />
 
                     <div className="mt-14 pt-8 border-t border-slate-200">
