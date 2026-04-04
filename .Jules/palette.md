@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-02-21 - Clear Button Form Submission Prevention
+**Learning:** When adding functional buttons (like clear or toggle) inside form elements, they can accidentally trigger form submissions if not explicitly typed.
+**Action:** Always specify `type="button"` on internal action buttons within forms to prevent unwanted submission behavior while retaining accessibility.
