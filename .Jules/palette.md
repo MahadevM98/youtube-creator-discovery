@@ -21,3 +21,7 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+
+## 2026-04-10 - Recovery Actions in Empty States Focus Visibility
+**Learning:** Recovery actions (such as clear filter buttons or registration links) inside empty states and placeholder components often lack explicit focus-visible styles. This creates a critical accessibility issue where keyboard users cannot easily navigate to or identify the action to unblock themselves when reaching a dead end.
+**Action:** Always ensure that interactive elements within empty states, error fallbacks, and activation placeholders have explicit `focus-visible` styles (e.g., `focus-visible:ring-2 focus-visible:ring-offset-2`) and descriptive `aria-label`s to support keyboard navigation.
