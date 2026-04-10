@@ -7,3 +7,8 @@
 **Vulnerability:** Incomplete CSV injection sanitization.
 **Learning:** `sanitizeForCsv` only blocked `=`, `+`, `-`, `@`, but missed `\t` (Tab) and `\r` (Carriage Return) which can also trigger formula execution in some spreadsheet software (OWASP recommendation).
 **Prevention:** Ensure CSV sanitization regex includes all dangerous starting characters: `/^[=+\-@\t\r]/`.
+
+## 2025-05-15 - [React dangerouslySetInnerHTML XSS]
+**Vulnerability:** Unsanitized use of `dangerouslySetInnerHTML` in `src/pages/BlogPost.tsx` for blog content.
+**Learning:** Even internal content from data files could potentially be an attack vector if data sources change or become dynamic.
+**Prevention:** Always sanitize any input being passed to `dangerouslySetInnerHTML` using `DOMPurify.sanitize()`.
