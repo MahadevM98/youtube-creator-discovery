@@ -50,7 +50,8 @@ export default function ActivationPlaceholder() {
                                 href="https://forms.gle/tbjhDPKdMvAuSV1h9"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700 transition-colors"
+                                aria-label="Complete your registration"
+                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2.5 text-sm font-bold text-white shadow-sm hover:bg-orange-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                             >
                                 <ExternalLink className="h-4 w-4" />
                                 Complete Registration

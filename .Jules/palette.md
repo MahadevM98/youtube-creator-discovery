@@ -21,3 +21,6 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+## 2024-04-16 - Add focus states and aria labels to EmptyState and ActivationPlaceholder
+**Learning:** `EmptyState` and `ActivationPlaceholder` lacked explicit focus states for their primary actions, making keyboard navigation difficult. The `ActivationPlaceholder` also had an inconsistent hover state (`hover:bg-blue-700` on a `bg-primary` element, which is orange).
+**Action:** Always verify keyboard navigation by tabbing through interactive elements in empty states and placeholders. Ensure `focus-visible` styles are explicit and match the element's primary color scheme. Ensure hover states match the element's background color.
