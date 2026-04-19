@@ -22,7 +22,8 @@ export function EmptyState({ title = "No results found", description = "Try adju
             {onReset && (
                 <button
                     onClick={onReset}
-                    className="text-sm font-bold text-primary hover:text-orange-700 hover:underline transition-colors uppercase tracking-wide"
+                    className="text-sm font-bold text-primary hover:text-orange-700 hover:underline transition-colors uppercase tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm"
+                    aria-label="Clear all filters to see results"
                 >
                     Clear all filters
                 </button>
