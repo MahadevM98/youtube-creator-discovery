@@ -1,0 +1,4 @@
+
+## 2024-04-20 - Empty State Recovery Actions Accessibility
+**Learning:** Recovery actions inside empty states (like "Clear all filters") are critical interactive elements but often lack adequate focus visibility and proper semantic markup since they visually look like plain text links. Without explicit `focus-visible` styles, keyboard users may not easily tell when they're focused, and without `type="button"`, they might mistakenly trigger form submissions when placed within a larger form.
+**Action:** Always apply explicit `focus-visible` ring styles (with appropriate offsets and small rounded corners so the ring looks correct on text-only elements) and set `type="button"` for text-styled buttons inside empty states. Add descriptive `aria-label`s to give context on what the recovery action does.
