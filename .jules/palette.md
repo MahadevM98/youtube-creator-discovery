@@ -1,0 +1,4 @@
+
+## 2024-05-18 - Improve accessibility and hit area for embedded inputs
+**Learning:** For embedded interactive elements inside input fields (like password visibility toggles or clear buttons), using `focus-visible` (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-inset`) is better than default `focus` to prevent jarring permanent focus rings upon mouse clicks. Additionally, ensuring a large enough hit area (`absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg`) drastically improves usability. Ensure that `aria-label` values are accurate and descriptive as test suites depend on them.
+**Action:** When creating clear buttons or toggle buttons inside inputs, use full height (`inset-y-0`) and explicit `focus-visible` styles with correct inner padding.
