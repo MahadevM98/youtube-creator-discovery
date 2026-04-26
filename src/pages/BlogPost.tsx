@@ -5,6 +5,7 @@ import SEO from '../components/SEO';
 import { blogPosts } from '../data/blogPosts';
 import { ArrowLeft } from 'lucide-react';
 import { useEffect } from 'react';
+import DOMPurify from 'dompurify';
 
 export default function BlogPost() {
     const { slug } = useParams<{ slug: string }>();
@@ -73,7 +74,8 @@ export default function BlogPost() {
 
                     <div
                         className="blog-content prose prose-slate max-w-none text-slate-700 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: post.content }}
+                        // 🛡️ Sentinel: Sanitize HTML to prevent XSS. Allow iframes for embedded videos.
+                        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content, { ADD_TAGS: ['iframe'] }) }}
                     />
 
                     <div className="mt-14 pt-8 border-t border-slate-200">
