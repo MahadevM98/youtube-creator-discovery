@@ -40,8 +40,8 @@ describe('SearchForm', () => {
       </MemoryRouter>
     );
 
-    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming.../i);
-    expect(keywordsInput).toHaveAttribute('maxLength', '100');
+    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming…/i);
+    expect(keywordsInput).toHaveAttribute('maxlength', '100');
   });
 
   it('has accessible match mode toggles', () => {
