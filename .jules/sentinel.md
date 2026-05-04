@@ -1,9 +1,4 @@
-## 2025-05-15 - [YouTube Service Resilience]
-**Vulnerability:** Missing timeout on external API calls (YouTube Data API).
-**Learning:** `fetch` does not have a default timeout. If the API hangs, the application can hang indefinitely, leading to resource exhaustion (DoS).
-**Prevention:** Always wrap external API calls with `AbortController` and a timeout (e.g., 10s).
-
-## 2025-05-15 - [CSV Injection Completeness]
-**Vulnerability:** Incomplete CSV injection sanitization.
-**Learning:** `sanitizeForCsv` only blocked `=`, `+`, `-`, `@`, but missed `\t` (Tab) and `\r` (Carriage Return) which can also trigger formula execution in some spreadsheet software (OWASP recommendation).
-**Prevention:** Ensure CSV sanitization regex includes all dangerous starting characters: `/^[=+\-@\t\r]/`.
+## 2025-02-24 - Fix XSS Vulnerability in Blog Posts
+**Vulnerability:** The application was vulnerable to Cross-Site Scripting (XSS) in the blog post rendering logic (`src/pages/BlogPost.tsx`) because it directly injected un-sanitized content into the DOM using `dangerouslySetInnerHTML`.
+**Learning:** Even static content from predefined data files must be sanitized when rendered with `dangerouslySetInnerHTML` to protect against potential XSS attacks, especially if the data source might ever change to user-generated input or an external CMS.
+**Prevention:** Always use `DOMPurify.sanitize()` when utilizing `dangerouslySetInnerHTML`.
