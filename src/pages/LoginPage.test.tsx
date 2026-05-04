@@ -55,15 +55,15 @@ describe('LoginPage', () => {
     );
 
     // Switch to sign up to see full name input
-    const switchButton = screen.getByRole('button', { name: /Create one now/i });
+    const switchButton = screen.getByRole('button', { name: /Create one/i });
     fireEvent.click(switchButton);
 
-    const fullNameInput = screen.getByLabelText(/Full Name/i);
-    const emailInput = screen.getByLabelText(/Email address/i);
-    const passwordInput = screen.getByLabelText(/^Password$/);
+    const fullNameInput = screen.getByLabelText(/Full name/i);
+    const emailInput = screen.getByLabelText(/^Email$/i);
+    const passwordInput = screen.getByLabelText(/^Password$/i);
 
-    expect(fullNameInput).toHaveAttribute('maxLength', '100');
-    expect(emailInput).toHaveAttribute('maxLength', '254');
-    expect(passwordInput).toHaveAttribute('maxLength', '128');
+    expect(fullNameInput).toHaveAttribute('maxlength', '100');
+    expect(emailInput).toHaveAttribute('maxlength', '254');
+    expect(passwordInput).toHaveAttribute('maxlength', '128');
   });
 });
