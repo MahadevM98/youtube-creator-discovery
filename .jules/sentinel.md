@@ -7,3 +7,8 @@
 **Vulnerability:** Incomplete CSV injection sanitization.
 **Learning:** `sanitizeForCsv` only blocked `=`, `+`, `-`, `@`, but missed `\t` (Tab) and `\r` (Carriage Return) which can also trigger formula execution in some spreadsheet software (OWASP recommendation).
 **Prevention:** Ensure CSV sanitization regex includes all dangerous starting characters: `/^[=+\-@\t\r]/`.
+
+## 2025-05-15 - [Blog Post XSS Prevention]
+**Vulnerability:** XSS vulnerability through `dangerouslySetInnerHTML` in `src/pages/BlogPost.tsx` displaying unsanitized post content.
+**Learning:** `dangerouslySetInnerHTML` renders raw HTML and exposes the app to XSS if the content isn't explicitly trusted or sanitized.
+**Prevention:** Always sanitize dynamically rendered HTML content using `DOMPurify.sanitize()`. If iframes are needed for embedded content, explicitly allow them using the configuration: `{ ADD_TAGS: ['iframe'], ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling'] }`.
