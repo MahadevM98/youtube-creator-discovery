@@ -55,11 +55,11 @@ describe('LoginPage', () => {
     );
 
     // Switch to sign up to see full name input
-    const switchButton = screen.getByRole('button', { name: /Create one now/i });
+    const switchButton = screen.getByText(/Create one/i);
     fireEvent.click(switchButton);
 
     const fullNameInput = screen.getByLabelText(/Full Name/i);
-    const emailInput = screen.getByLabelText(/Email address/i);
+    const emailInput = screen.getByLabelText(/^Email$/i);
     const passwordInput = screen.getByLabelText(/^Password$/);
 
     expect(fullNameInput).toHaveAttribute('maxLength', '100');
