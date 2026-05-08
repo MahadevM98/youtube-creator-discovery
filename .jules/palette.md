@@ -1,0 +1,4 @@
+
+## 2024-05-18 - Missing focus styles and accessibility attributes on EmptyState recovery action
+**Learning:** The "Clear all filters" recovery action in `EmptyState.tsx` was implemented as an inline text link without explicit keyboard focus styles (`focus-visible`), a `type="button"` attribute, or a descriptive `aria-label`. This makes it difficult for keyboard users to identify when the element is focused and may cause accidental form submissions if placed within a form.
+**Action:** Always ensure that recovery actions in empty states or placeholder components have explicit `focus-visible` styles (e.g., `focus-visible:ring-2 focus-visible:ring-offset-2`), `type="button"` to prevent accidental form submissions, and descriptive `aria-label`s to support keyboard navigation and accessibility.
