@@ -21,3 +21,6 @@
 ## 2026-02-20 - Clear Button for Search Inputs
 **Learning:** Search inputs often require users to modify queries frequently. A dedicated "Clear" button improves efficiency and reduces friction compared to manual backspacing.
 **Action:** Implement clear buttons for search/filter inputs using `absolute` positioning within a `relative` container, ensuring the button is keyboard accessible and has a descriptive `aria-label`.
+## 2024-05-09 - Accessible Skeleton Loaders
+**Learning:** Skeleton loaders that use CSS animations for a "pulse" effect are purely visual by default and invisible to screen readers, leaving visually impaired users without feedback during async operations.
+**Action:** Always add `role="status"` and `aria-label="Loading [content]"` to the root element of custom skeleton loaders.
