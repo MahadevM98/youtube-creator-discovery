@@ -1,0 +1,3 @@
+## 2024-05-10 - Adding Focus State to EmptyState Action Button
+**Learning:** Adding explicit `focus-visible` styling is essential to make components highly keyboard-accessible in React without introducing jarring focus outlines for mouse clicks. Additionally, secondary utility action buttons typically missing form semantic context should explicitly declare `type="button"` to avoid unexpected default `submit` behavior if mistakenly embedded inside a form.
+**Action:** When adding or auditing buttons, check for explicit `type="button"` values, ensuring correct `aria-label` context, and use `focus-visible` ring combinations, particularly within Tailwind frameworks.
