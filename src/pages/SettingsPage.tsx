@@ -74,7 +74,7 @@ export default function SettingsPage() {
         setKeyMessage({ type: '', text: '' });
 
         if (!validateGoogleApiKey(apiKey)) {
-            setKeyMessage({ type: 'error', text: 'Invalid API key format. Must start with AIza and be 39 characters.' });
+            setKeyMessage({ type: 'error', text: 'Invalid API Key format. Must start with AIza and be 39 characters.' });
             setKeyLoading(false);
             return;
         }
