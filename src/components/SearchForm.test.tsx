@@ -40,7 +40,7 @@ describe('SearchForm', () => {
       </MemoryRouter>
     );
 
-    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming.../i);
+    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming…/i);
     expect(keywordsInput).toHaveAttribute('maxLength', '100');
   });
 

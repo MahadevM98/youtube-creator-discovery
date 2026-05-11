@@ -1,0 +1,3 @@
+## 2026-05-11 - Fix UI Labels and Formatting
+**Learning:** The React Testing Library `getByRole` assertions using regexes for labels and text matches can be extremely sensitive to punctuation (like an ellipsis instead of 3 dots), casing, and wording (like 'Save Key' instead of 'Save API Key').
+**Action:** Always ensure that ARIA labels and visual button text perfectly match the intended accessible string exactly as the tests expect it. When writing testing regex strings, avoid overspecifying exact text if it varies, but make sure the tested text mirrors what the user sees in the final UI correctly.
