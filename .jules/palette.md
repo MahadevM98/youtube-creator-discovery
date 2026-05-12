@@ -1,0 +1,3 @@
+## 2024-05-12 - Added role="status" and aria-label to SkeletonLoader and type="button" and focus styles to EmptyState reset button
+**Learning:** React elements returning loading skeletons must use `role="status"` and `aria-label` to announce loading states properly to screen readers. Buttons within components rendering standalone states must explicitly specify `type="button"` to avoid accidentally submitting parent forms and should implement focus rings for keyboard accessibility.
+**Action:** When adding or auditing loading spinners, skeletons, or empty state fallback elements, always verify they contain accessible roles, form type guards, and explicit focus-visible UI styles.
