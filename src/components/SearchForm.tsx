@@ -334,7 +334,7 @@ export function SearchForm({
                                         <button
                                             type="button"
                                             className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-                                            aria-label="About hide saved"
+                                            aria-label="Information about hiding saved channels"
                                         >
                                             <AlertCircle className="h-3.5 w-3.5 text-orange-400 cursor-help" />
                                         </button>
