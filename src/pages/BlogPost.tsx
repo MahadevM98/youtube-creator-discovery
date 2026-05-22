@@ -1,5 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import Header from '../components/Header';
+import DOMPurify from 'dompurify';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import { blogPosts } from '../data/blogPosts';
@@ -73,7 +74,7 @@ export default function BlogPost() {
 
                     <div
                         className="blog-content prose prose-slate max-w-none text-slate-700 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: post.content }}
+                        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content, { ADD_TAGS: ['iframe'], ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling'] }) }}
                     />
 
                     <div className="mt-14 pt-8 border-t border-slate-200">
