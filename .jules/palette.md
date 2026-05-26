@@ -1,0 +1,3 @@
+## 2024-05-19 - EmptyState Component Action Buttons
+**Learning:** Found an accessibility issue pattern specific to empty states/recovery components in this app where recovery action buttons (like the 'Clear all filters' button in EmptyState.tsx) lacked proper focus visibility for keyboard navigation and did not explicitly specify `type="button"`, creating potential risks if used within forms.
+**Action:** Always ensure that recovery actions in empty states or placeholder components have explicit `focus-visible` styles (e.g., `focus-visible:ring-2 focus-visible:ring-offset-2`), `type="button"` to prevent accidental form submissions, and descriptive `aria-label`s to support keyboard navigation and accessibility.
