@@ -1,0 +1,3 @@
+## $(date +%Y-%m-%d) - Enhance EmptyState action button accessibility
+**Learning:** Empty states with action buttons (like "Clear all filters") often lack context for screen readers when removed from their parent form context, and can accidentally trigger form submissions if they omit the `type="button"` attribute. They also frequently miss keyboard focus states because they are stylized as simple text links.
+**Action:** Always add explicit `type="button"`, descriptive `aria-label`s, and `focus-visible` styles to recovery actions within empty states to ensure keyboard navigation and robust usability.
