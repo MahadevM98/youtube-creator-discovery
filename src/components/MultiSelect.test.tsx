@@ -103,4 +103,17 @@ describe('MultiSelect', () => {
         });
         expect(combobox).toHaveFocus();
     });
+
+    it('clears all selections when the clear button is clicked', () => {
+        const onChange = vi.fn();
+        render(<MultiSelect {...defaultProps} value={['opt1', 'opt2']} onChange={onChange} />);
+
+        const clearButton = screen.getByRole('button', { name: /clear all selections/i });
+        fireEvent.click(clearButton);
+
+        expect(onChange).toHaveBeenCalledWith([]);
+        // Ensure dropdown didn't toggle (which would happen if stopPropagation failed)
+        const combobox = screen.getByRole('combobox');
+        expect(combobox).toHaveAttribute('aria-expanded', 'false');
+    });
 });
