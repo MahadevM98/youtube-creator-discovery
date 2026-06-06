@@ -1,0 +1,3 @@
+## 2024-06-06 - Empty State and Loading Placeholder Accessibility
+**Learning:** Empty states with recovery actions (like a "Clear filters" button) often lack `focus-visible` styles, making keyboard navigation difficult. Furthermore, visual loading placeholders (like SkeletonLoaders) are ignored by screen readers unless explicitly marked with `role="status"` and an `aria-label`.
+**Action:** Always ensure recovery actions in empty states have explicit focus rings (`focus-visible:ring-2 focus-visible:ring-offset-2`). Always add `role="status"` and an `aria-label` to the root element of SkeletonLoader components.
