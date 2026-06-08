@@ -21,8 +21,10 @@ export function EmptyState({ title = "No results found", description = "Try adju
             <p className="text-slate-500 max-w-sm mx-auto mb-6">{description}</p>
             {onReset && (
                 <button
+                    type="button"
+                    aria-label="Clear all applied filters"
                     onClick={onReset}
-                    className="text-sm font-bold text-primary hover:text-orange-700 hover:underline transition-colors uppercase tracking-wide"
+                    className="text-sm font-bold text-primary hover:text-orange-700 hover:underline transition-colors uppercase tracking-wide focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-orange-400 rounded px-2 py-1"
                 >
                     Clear all filters
                 </button>
