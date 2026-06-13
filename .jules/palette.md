@@ -1,0 +1,3 @@
+## 2024-06-13 - Add Accessible Status Role to Skeleton Loader
+**Learning:** Loading skeleton components utilizing CSS animations (like `animate-pulse`) represent a visual state change that is typically hidden from screen readers. This leaves users relying on assistive technologies unaware that content is actively being fetched or rendered.
+**Action:** When implementing visual loading placeholders (e.g., `SkeletonLoader`), always apply `role="status"` and a descriptive `aria-label` (like "Loading content") to the root element. This ensures the loading state is announced semantically as an active update without interrupting the user unnecessarily.
