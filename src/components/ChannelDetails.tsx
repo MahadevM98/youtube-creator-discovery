@@ -23,7 +23,7 @@ export function ChannelDetails({ channel, isLoading }: ChannelDetailsProps) {
 
     const [historicalGrowth, setHistoricalGrowth] = useState<number | null>(null);
 
-    const [agencyInsights, setAgencyInsights] = useState<any | null>(null);
+    const [agencyInsights, setAgencyInsights] = useState<Record<string, unknown> | null>(null);
     const [isLoadingAgency, setIsLoadingAgency] = useState(false);
 
     useEffect(() => {
