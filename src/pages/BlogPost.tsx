@@ -5,6 +5,7 @@ import SEO from '../components/SEO';
 import { blogPosts } from '../data/blogPosts';
 import { ArrowLeft } from 'lucide-react';
 import { useEffect } from 'react';
+import DOMPurify from 'dompurify';
 
 export default function BlogPost() {
     const { slug } = useParams<{ slug: string }>();
@@ -71,9 +72,10 @@ export default function BlogPost() {
                         </h1>
                     </header>
 
+                    {/* Sanitize raw HTML from blog posts to prevent XSS attacks */}
                     <div
                         className="blog-content prose prose-slate max-w-none text-slate-700 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: post.content }}
+                        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }}
                     />
 
                     <div className="mt-14 pt-8 border-t border-slate-200">
