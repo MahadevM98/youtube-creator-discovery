@@ -40,7 +40,7 @@ describe('SearchForm', () => {
       </MemoryRouter>
     );
 
-    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming.../i);
+    const keywordsInput = screen.getByPlaceholderText(/vlog, tech, gaming…/i);
     expect(keywordsInput).toHaveAttribute('maxLength', '100');
   });
 
@@ -70,8 +70,8 @@ describe('SearchForm', () => {
       </MemoryRouter>
     );
 
-    const minSubsInput = screen.getByLabelText(/min subs/i);
-    const maxSubsInput = screen.getByLabelText(/max subs/i);
+    const minSubsInput = screen.getByLabelText(/Min subscribers/i);
+    const maxSubsInput = screen.getByLabelText(/Max subscribers/i);
 
     expect(minSubsInput).toHaveAttribute('min', '0');
     expect(maxSubsInput).toHaveAttribute('min', '0');
@@ -86,7 +86,7 @@ describe('SearchForm', () => {
       </MemoryRouter>
     );
 
-    const infoButton = screen.getByRole('button', { name: /information about hiding saved channels/i });
+    const infoButton = screen.getByRole('button', { name: /About hide saved/i });
     expect(infoButton).toBeInTheDocument();
   });
 
