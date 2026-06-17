@@ -29,13 +29,14 @@ describe('YouTubeService Security', () => {
         // If the implementation is vulnerable, it will contain '|'.
         // If fixed, it should NOT contain '|'.
         expect(q).not.toContain('|');
+        expect(q).toBe('cat dog'); // Should replace pipe with space
     });
 
     it('should throw error for overly long queries', async () => {
         const service = new YouTubeService('test-key');
         const longQuery = 'a'.repeat(501);
 
-        // Currently, the service allows any length. After fix, it should throw.
+        // Service should now throw an error
         await expect(service.searchChannels({
             q: longQuery
         })).rejects.toThrow('Search query too long');

@@ -97,6 +97,10 @@ export class YouTubeService {
         // Sanitize and Validate Query
         const safeQuery = validateSearchQuery(filters.q);
 
+        if (safeQuery.length > 500) {
+            throw new Error('Search query too long');
+        }
+
         const targetResults = filters.maxResults || 50;
         let collectedChannels: YouTubeChannel[] = [];
         let nextTokenToReturn: string | undefined = undefined;
@@ -130,6 +134,7 @@ export class YouTubeService {
             if (filters.mode === 'specific') {
                 // Specific: "tech uk" -> YouTube finds items with BOTH (implied AND)
                 // We ensure no commas, just spaces. AND explicitly NO PIPES to prevent OR logic bypass.
+                // Replace pipes and commas with spaces to enforce AND logic
                 query = safeQuery.replace(/[|,]/g, ' ').replace(/\s+/g, ' ').trim();
             } else {
                 // Broad: "tech|uk" -> YouTube finds items with EITHER
