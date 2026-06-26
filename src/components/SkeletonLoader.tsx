@@ -1,6 +1,10 @@
 export function SkeletonLoader() {
     return (
-        <div className="glass-panel rounded-xl overflow-hidden animate-pulse">
+        <div
+            className="glass-panel rounded-xl overflow-hidden animate-pulse"
+            role="status"
+            aria-label="Loading content"
+        >
              {/* Header */}
             <div className="border-b border-slate-200 bg-slate-50 px-4 md:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="h-5 w-32 bg-slate-200 rounded"></div>
