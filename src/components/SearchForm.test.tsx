@@ -79,7 +79,7 @@ describe('SearchForm', () => {
     expect(maxSubsInput).toHaveAttribute('placeholder', '100000');
   });
 
-  it('has accessible hide saved info button', () => {
+  it('has accessible Information about hiding saved channels button', () => {
     render(
       <MemoryRouter>
         <SearchForm {...defaultProps} />
